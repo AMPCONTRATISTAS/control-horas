@@ -1427,6 +1427,28 @@ html[data-amp-theme="dark"] #ampV3Compromisos #amp37TablaScroll .amp3-grid-table
 @media(max-width:800px){#ampV3Compromisos .amp37-revision{padding:12px}#ampV3Compromisos .amp37-filtros-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#ampV3Compromisos .amp37-buscador{grid-column:1/-1}}
 @media(max-width:520px){#ampV3Compromisos .amp37-filtros-grid{grid-template-columns:1fr}#ampV3Compromisos .amp37-buscador{grid-column:1}#ampV3Compromisos .amp37-paginador{align-items:flex-start}}
 </style>
+
+<style id="amp38EdicionActividadesStyles">
+/* AMP v3.8: edición administrativa de compromisos, sin modificar horas registradas. */
+#amp38EditarModal .amp3-modal-card{max-width:790px;width:min(790px,100%);max-height:92dvh;overflow-y:auto}
+#amp38EditarModal .amp3-formgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#amp38EditarModal .amp3-formgrid label{display:flex;flex-direction:column;gap:6px;min-width:0;color:#516782;font-size:13px;font-weight:700}
+#amp38EditarModal .amp3-formgrid :is(select,input,textarea){width:100%;min-height:42px;font-size:14px;padding:9px 11px}
+#amp38EditarModal .amp38-wide{grid-column:1/-1}
+#amp38EditarModal .amp38-intro{margin:0 0 15px;font-size:13px;line-height:1.6;color:#465c7b}
+#amp38EditarModal .amp38-ayuda{font-size:12px;line-height:1.5;color:#64748b;margin:5px 0}
+#amp38EditarModal .amp38-alerta{background:#fff7e6;border:1px solid #fbbf24;border-radius:9px;padding:11px 13px;color:#92400e;font-size:12px;line-height:1.55;margin:10px 0}
+#amp38EditarModal .amp38-footer{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:17px}
+#amp38EditarModal .amp38-footer button{min-height:42px}
+#amp38EditarModal .amp38-hidden{display:none!important}
+#amp38EditarModal .amp38-titulo{margin:0;font-weight:800}
+#ampV3Compromisos .amp38-btn-editar{background:#e5f0ff;color:#174ea6;border-color:#9bc5ff;font-weight:800}
+html[data-amp-theme="dark"] #amp38EditarModal .amp3-formgrid label,html[data-amp-theme="dark"] #amp38EditarModal .amp38-intro{color:#c3d3e8}
+html[data-amp-theme="dark"] #amp38EditarModal .amp38-ayuda{color:#adbed5}
+html[data-amp-theme="dark"] #amp38EditarModal .amp38-alerta{background:#422006;color:#fde68a;border-color:#a16207}
+html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c406b;color:#dbeafe;border-color:#3973b7}
+@media(max-width:650px){#amp38EditarModal .amp3-formgrid{grid-template-columns:1fr}#amp38EditarModal .amp38-footer button{flex:1 1 130px}#amp38EditarModal .amp3-modal-card{padding:15px}}
+</style>
 </head>
 
 <body>
@@ -2557,6 +2579,30 @@ html[data-amp-theme="dark"] #ampV3Compromisos #amp37TablaScroll .amp3-grid-table
  <div class="amp3-overflow" id="amp37TablaScroll" tabindex="0" aria-label="Tabla de compromisos con desplazamiento horizontal y vertical"><table class="amp3-grid-table"><thead><tr><th>Responsable</th><th>Proyecto / entregable</th><th>Actividad</th><th>Asignación</th><th>Compromiso</th><th>Horas estimadas</th><th>Avance</th><th>Estado</th><th>Cumplimiento</th><th>Acción</th></tr></thead><tbody id="amp3CompTabla"><tr><td colspan="10">Consulta las actividades.</td></tr></tbody></table></div>
  <details class="amp3-details"><summary>Ver bitácora de asignaciones y cambios</summary><div class="amp3-overflow" id="amp37HistorialScroll" tabindex="0"><table class="amp3-grid-table"><thead><tr><th>Fecha y hora</th><th>Actividad</th><th>Responsable</th><th>Evento</th><th>Estado anterior → nuevo</th><th>Registrado por</th></tr></thead><tbody id="amp3CompHistorial"></tbody></table></div></details>
  </section>
+
+
+<!-- AMP v3.8: ventana de edición real de asignaciones existentes (UPDATE, no INSERT). -->
+<div id="amp38EditarModal" class="amp3-modal hidden" role="dialog" aria-modal="true" aria-labelledby="amp38EditTitulo">
+ <div class="amp3-modal-card">
+  <div class="amp3-head"><div><h3 id="amp38EditTitulo" class="amp38-titulo">Editar actividad asignada</h3><p id="amp38EditSubtitulo">Corrige la asignación existente y guarda los cambios.</p></div><button type="button" class="btn-secondary" id="amp38EditCerrar" aria-label="Cerrar edición">✕ Cerrar</button></div>
+  <div class="amp38-intro">Los cambios se guardan directamente en Supabase, sin borrar el compromiso ni crear otro. <strong>La fecha de compromiso es el día programado de trabajo</strong>; la fecha de creación original permanece como historial.</div>
+  <form id="amp38EditarFormulario">
+   <div class="amp3-formgrid">
+    <label>Responsable<select id="amp38EditPersona" required></select></label>
+    <label>Proyecto<select id="amp38EditProyecto" required></select></label>
+    <label>Actividad<select id="amp38EditActividad" required></select></label>
+    <label id="amp38EditEntregableWrap">Entregable<select id="amp38EditEntregable"></select><small class="amp38-ayuda">Para modificar un plano específico, usa «Editar» en ese plano.</small></label>
+    <label>Fecha compromiso / día de trabajo<input id="amp38EditFecha" type="date" required></label>
+    <label><span id="amp38EditHorasLabel">Horas estimadas</span><input id="amp38EditHoras" type="number" min="0" max="99999" step="0.01" required><small id="amp38EditHorasAyuda" class="amp38-ayuda"></small></label>
+    <label id="amp38EditTituloWrap" class="amp38-wide">Título de actividad<input id="amp38EditNombre" maxlength="140" required></label>
+    <label class="amp38-wide">Indicaciones / alcance<textarea id="amp38EditNotas" maxlength="700" rows="3" placeholder="Indicaciones para la persona responsable"></textarea></label>
+   </div>
+   <div class="amp38-alerta" id="amp38EditAviso">Las horas que el colaborador ya haya capturado no se modifican ni se trasladan automáticamente al cambiar una asignación.</div>
+   <div id="amp38EditMensaje" class="amp3-msg" role="status" aria-live="polite"></div>
+   <div class="amp38-footer"><button type="button" class="btn-secondary" id="amp38EditCancelar">Descartar cambios</button><button type="submit" class="btn-primary" id="amp38EditGuardar">Guardar cambios</button></div>
+  </form>
+ </div>
+</div>
 
 <!-- AMP v3: modal de selección múltiple de entregables de captura semanal -->
 <div id="amp3MultiModal" class="amp3-modal hidden" role="dialog" aria-modal="true" aria-label="Seleccionar entregables"><div class="amp3-modal-card"><div class="amp3-head"><h3>Entregables de la actividad</h3><button type="button" id="amp3MultiCerrar" class="btn-secondary">Cerrar</button></div><p class="amp3-sub">Selecciona varios; el tiempo se distribuye entre ellos sin multiplicarse.</p><input id="amp3MultiBuscar" type="search" placeholder="Buscar código o nombre..." autocomplete="off"><div id="amp3MultiLista" class="amp3-multi-list"></div><button type="button" id="amp3MultiListo" class="btn-primary">Listo</button></div></div>
@@ -8228,7 +8274,7 @@ function amp36AvanceGrupo(grupo){
  return Math.round(total>0?weighted/total:grupo.reduce((n,c)=>n+(Number(c.avance)||0),0)/grupo.length);
 }
 function amp36AccionesIndividuales(c){
- return '<button type="button" class="amp3-small-btn" data-task="'+esc(c.id)+'" data-act="due">Fecha</button>'+
+ return '<button type="button" class="amp3-small-btn amp38-btn-editar" data-task="'+esc(c.id)+'" data-act="edit">✎ Editar</button>'+
   (['pendiente','en_curso'].includes(c.estado)?
     '<button type="button" class="amp3-small-btn" data-task="'+esc(c.id)+'" data-act="cancel">Cancelar</button>':
     '<button type="button" class="amp3-small-btn" data-task="'+esc(c.id)+'" data-act="reopen">Reabrir</button>');
@@ -8255,6 +8301,7 @@ function amp36FilaGrupo(grupo){
  }
  if(admin()){
   if(multi){
+   botones+='<button type="button" class="amp3-small-btn amp38-btn-editar" data-task-group="'+esc(grupo.map(x=>x.id).join(','))+'" data-act="editgroup">✎ Editar toda la asignación</button>';
    botones+='<details class="amp36-admin"><summary>Editar cada plano</summary>'+
     grupo.map(x=>'<div class="amp36-admin-line"><strong>'+esc(x.entregable||'Sin entregable')+'</strong><span class="amp3-actions">'+amp36AccionesIndividuales(x)+'</span></div>').join('')+'</details>';
   }else botones+=amp36AccionesIndividuales(c);
@@ -8374,7 +8421,163 @@ function amp36RegistrarCompromisos(grupo){
  }
  document.getElementById('hoursForm').scrollIntoView({behavior:'smooth',block:'start'});
 }
+// --- AMP v3.8: edición de asignaciones sin borrar sus registros ---
+let amp38EditorIds=[],amp38EditorOriginal=[],amp38Guardando=false;
+const amp38Val=id=>$(id)?.value??'';
+function amp38Opciones(id,items,selected,placeholder='Seleccionar...'){
+ const sel=$(id),uniq=[...new Set(items.map(v=>String(v??'')).filter(Boolean))];
+ if(selected&&!uniq.includes(String(selected)))uniq.unshift(String(selected));
+ sel.replaceChildren();
+ if(placeholder!==null){const o=document.createElement('option');o.value='';o.textContent=placeholder;sel.appendChild(o)}
+ for(const x of uniq){const o=document.createElement('option');o.value=x;o.textContent=x;sel.appendChild(o)}
+ sel.value=String(selected??'');
+}
+function amp38ActualizarEntregable(conservar=true){
+ const group=amp38EditorIds.length>1,req=requires(amp38Val('amp38EditActividad'));
+ $('amp38EditEntregableWrap').classList.toggle('amp38-hidden',group||!req);
+ if(group)return;
+ const previo=conservar?amp38Val('amp38EditEntregable'):(amp38EditorOriginal[0]?.entregable||'');
+ const nuevos=entregableNames(amp38Val('amp38EditProyecto'));
+ amp38Opciones('amp38EditEntregable',nuevos,previo,'Selecciona un entregable');
+ $('amp38EditEntregable').required=req;
+ $('amp38EditEntregable').disabled=!req;
+}
+function amp38CerrarEditor(){
+ if(amp38Guardando)return;
+ $('amp38EditarModal').classList.add('hidden');
+ amp38EditorIds=[];amp38EditorOriginal=[];
+ msg('amp38EditMensaje','');
+}
+function amp38AbrirEditor(grupo){
+ if(!admin()||!current())return;
+ if(!grupo.length)return;
+ const c=grupo[0],multi=grupo.length>1;
+ if(multi&&grupo.some(x=>String(x.usuario_id)!==String(c.usuario_id)||x.proyecto!==c.proyecto||x.actividad!==c.actividad||x.fecha_objetivo!==c.fecha_objetivo)){
+   msg('amp3CompMensaje','La selección incluye actividades diferentes. Edítalas por separado.','error');return;
+ }
+ amp38EditorIds=grupo.map(x=>String(x.id));
+ amp38EditorOriginal=grupo.map(x=>({...x}));
+ $('amp38EditTitulo').textContent=multi?'Editar '+grupo.length+' compromisos juntos':'Editar actividad asignada';
+ $('amp38EditSubtitulo').textContent=multi?grupo.length+' planos del mismo responsable · un solo guardado para todos':employeeName(c.usuario_id)+' · '+(c.entregable||'Sin entregable');
+ const empleados=[...new Set(empleadosParaPermisos.map(x=>String(x.usuario_id)).filter(Boolean))];
+ amp38Opciones('amp38EditPersona',empleados,c.usuario_id,'Seleccionar responsable');
+ for(const o of $('amp38EditPersona').options){if(o.value)o.textContent=employeeName(o.value)}
+ amp38Opciones('amp38EditProyecto',proyectoNames(),c.proyecto,'Seleccionar proyecto');
+ amp38Opciones('amp38EditActividad',actividadNames(),c.actividad,'Seleccionar actividad');
+ amp38Opciones('amp38EditEntregable',entregableNames(c.proyecto),c.entregable,'Seleccionar entregable');
+ $('amp38EditFecha').value=String(c.fecha_objetivo||'').slice(0,10);
+ $('amp38EditHorasLabel').textContent=multi?'Horas por entregable (opcional)':'Horas estimadas';
+ const iguales=grupo.every(x=>Number(x.horas_estimadas)===Number(c.horas_estimadas));
+ $('amp38EditHoras').value=multi&&!iguales?'':String(c.horas_estimadas??0);
+ $('amp38EditHoras').required=!multi;
+ $('amp38EditHoras').placeholder=multi&&!iguales?'Mantener horas individuales':'';
+ $('amp38EditHorasAyuda').textContent=multi?'Si dejas vacío este campo, conservas las horas diferentes de cada plano. Si colocas un valor, se aplicará a cada uno.':'';
+ $('amp38EditTituloWrap').classList.toggle('amp38-hidden',multi);
+ $('amp38EditNombre').value=multi?amp36TituloBase(c):String(c.titulo||'');
+ $('amp38EditNombre').required=!multi;
+ $('amp38EditNotas').value=String(c.descripcion||'');
+ $('amp38EditAviso').textContent=multi?
+   'Editar toda la asignación actualiza los '+grupo.length+' compromisos al mismo tiempo, respetando los entregables y los títulos individuales. Las horas ya capturadas no se cambian. Para sustituir un plano o editar su título, abre «Editar cada plano».':
+   'Este cambio modifica la asignación, no las horas ya capturadas. Si cambias responsable, proyecto, actividad o entregable, los registros históricos de horas no se transfieren automáticamente.';
+ amp38ActualizarEntregable(true);
+ msg('amp38EditMensaje','');
+ $('amp38EditarModal').classList.remove('hidden');
+ $('amp38EditFecha').focus();
+}
+function amp38FechaValida(v){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;
+ const d=new Date(v+'T12:00:00Z');
+ return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===v;
+}
+function amp38EsDosDecimales(v){return Number.isFinite(v)&&v>=0&&v<=99999&&Math.abs(v*100-Math.round(v*100))<0.00001}
+async function amp38GuardarEditor(ev){
+ ev.preventDefault();
+ if(amp38Guardando||!admin()||!current()||!amp38EditorIds.length)return;
+ const ids=amp38EditorIds.slice(),grupo=amp38EditorOriginal.slice(),primero=grupo[0],multi=ids.length>1;
+ const responsable=amp38Val('amp38EditPersona'),proyecto=amp38Val('amp38EditProyecto'),actividad=amp38Val('amp38EditActividad');
+ const fecha=amp38Val('amp38EditFecha'),titulo=amp38Val('amp38EditNombre').trim(),notas=amp38Val('amp38EditNotas').trim();
+ const requiere=requires(actividad),entregable=requiere?amp38Val('amp38EditEntregable'):'';
+ const horasTexto=amp38Val('amp38EditHoras').trim(),horas=horasTexto===''?null:Number(horasTexto);
+ const error=s=>{msg('amp38EditMensaje',s,'error');return false};
+ if(!responsable||!proyecto||!actividad||!amp38FechaValida(fecha))return error('Selecciona responsable, proyecto, actividad y una fecha real.');
+ if(!multi&&!titulo)return error('Escribe el título de la actividad.');
+ if(!multi&&requiere&&!entregable)return error('Selecciona el entregable de la actividad.');
+ if(notas.length>700||(titulo.length>140&&!multi))return error('El título o las indicaciones superan la longitud permitida.');
+ if((!multi&&horas===null)||(horas!==null&&!amp38EsDosDecimales(horas)))return error('Las horas deben estar entre 0 y 99,999, con máximo dos decimales.');
+ const codigos=grupo.map(x=>multi?x.entregable:(requiere?entregable:null));
+ const cambioEstructural=grupo.some((c,i)=>String(c.usuario_id)!==responsable||c.proyecto!==proyecto||c.actividad!==actividad||amp32Norm(c.entregable)!==amp32Norm(codigos[i]));
+ if(multi&&!requiere)return error('No se puede convertir una asignación de varios planos en una actividad sin entregable. Usa la edición individual.');
+ // Un catálogo archivado se tolera cuando no se cambia la identidad de la tarea.
+ if(cambioEstructural){
+   if(!proyectoNames().includes(proyecto)||!actividadNames().includes(actividad))return error('Para cambiar proyecto o actividad, selecciona una opción activa en los catálogos.');
+   const disponibles=new Set(entregableNames(proyecto));
+   if(requiere&&codigos.some(x=>!x||!disponibles.has(x)))return error('Uno o varios entregables no pertenecen al proyecto seleccionado. Corrige el proyecto o edita cada plano.');
+ }
+ const patch={};
+ if(String(primero.usuario_id)!==responsable)patch.usuario_id=responsable;
+ if(primero.proyecto!==proyecto)patch.proyecto=proyecto;
+ if(primero.actividad!==actividad)patch.actividad=actividad;
+ if(String(primero.fecha_objetivo||'').slice(0,10)!==fecha)patch.fecha_objetivo=fecha;
+ if(String(primero.descripcion||'')!==notas)patch.descripcion=notas;
+ if(horas!==null&&(multi?grupo.some(x=>Number(x.horas_estimadas)!==horas):Number(primero.horas_estimadas)!==horas))patch.horas_estimadas=horas;
+ if(!multi){
+   if(String(primero.titulo||'')!==titulo)patch.titulo=titulo;
+   if(amp32Norm(primero.entregable)!==amp32Norm(codigos[0]))patch.entregable=codigos[0]||null;
+ }
+ if(!Object.keys(patch).length)return error('No hay cambios que guardar. Modifica algún campo o pulsa «Descartar cambios».');
+ if(cambioEstructural&&!confirm('Vas a cambiar el responsable, el proyecto, la actividad o el entregable.\n\nLos registros de horas ya capturados NO se trasladarán automáticamente. ¿Confirmas el cambio?'))return;
+ amp38Guardando=true;
+ const boton=$('amp38EditGuardar');boton.disabled=true;boton.textContent='Guardando...';
+ msg('amp38EditMensaje','Validando y guardando cambios en Supabase...');
+ try{
+   // Lectura fresca para prevenir sobreescribir una actividad modificada por otro administrador.
+   const {data:actuales,error:lecturaError}=await supabaseClient.from('amp_compromisos_v3')
+     .select('id,usuario_id,proyecto,actividad,entregable,fecha_objetivo,titulo,descripcion,horas_estimadas,actualizado_en')
+     .in('id',ids);
+   if(lecturaError)throw lecturaError;
+   if(!actuales||actuales.length!==ids.length)throw Error('No puedes acceder a todas las actividades. Actualiza la tabla y vuelve a intentarlo.');
+   for(const prev of grupo){
+     const vigente=actuales.find(x=>String(x.id)===String(prev.id));
+     if(!vigente||['usuario_id','proyecto','actividad','entregable','fecha_objetivo','titulo','descripcion','horas_estimadas','actualizado_en']
+       .some(k=>String(vigente[k]??'')!==String(prev[k]??'')))
+       throw Error('Una asignación fue modificada por otra persona. Actualiza el listado antes de editar.');
+   }
+   // Aplica las mismas reglas de no duplicación que el alta de compromisos.
+   const {data:existentes,error:errorConsulta}=await supabaseClient.from('amp_compromisos_v3')
+     .select('id,entregable,fecha_objetivo').eq('usuario_id',responsable).eq('proyecto',proyecto)
+     .eq('actividad',actividad).in('estado',['pendiente','en_curso']).limit(10000);
+   if(errorConsulta)throw errorConsulta;
+   const propios=new Set(ids);
+   const ajenos=(existentes||[]).filter(c=>!propios.has(String(c.id)));
+   for(const code of codigos){
+     if(amp32YaExiste(ajenos,code||'',fecha))
+       throw Error('Ya existe un compromiso activo de ese responsable, proyecto, actividad y entregable'+(amp32EsRecurrente(code)?' en el mismo día':'')+'. Selecciona otro día o revisa el compromiso existente.');
+   }
+   patch.actualizado_en=new Date().toISOString();
+   // Un UPDATE por IDs: los cambios de un grupo se escriben en una sola operación.
+   const {data:actualizados,error:errorGuardar}=await supabaseClient.from('amp_compromisos_v3')
+     .update(patch).in('id',ids).select('id');
+   if(errorGuardar)throw errorGuardar;
+   if(!actualizados||actualizados.length!==ids.length)
+     throw Error('El servidor no confirmó todos los cambios ('+(actualizados?.length||0)+'/'+ids.length+'). Actualiza la tabla y verifica los permisos RLS.');
+   amp38Guardando=false;amp38CerrarEditor();
+   await loadCompromisos(true);
+   msg('amp3CompMensaje','Cambios guardados: '+ids.length+' compromiso'+(ids.length===1?'':'s')+' actualizado'+(ids.length===1?'':'s')+' en Supabase. Las horas históricas permanecen intactas.','ok');
+ }catch(e){
+   msg('amp38EditMensaje','No se pudieron confirmar los cambios: '+e.message,'error');
+ }finally{
+   amp38Guardando=false;boton.disabled=false;boton.textContent='Guardar cambios';
+ }
+}
+
 async function taskAction(ev){const b=ev.target.closest('button[data-task],button[data-task-group]');if(!b)return;
+ if(b.dataset.act==='editgroup'){
+  if(!admin())return;
+  const ids=(b.dataset.taskGroup||'').split(',').filter(Boolean);
+  const tasks=ids.map(id=>compRows.find(c=>String(c.id)===id));
+  if(!ids.length||tasks.some(x=>!x)){msg('amp3CompMensaje','La asignación cambió. Actualiza la tabla antes de editar.','error');return;}
+  amp38AbrirEditor(tasks);return;
+ }
  if(b.dataset.act==='fillgroup'){
   const ids=new Set((b.dataset.taskGroup||'').split(',').filter(Boolean));
   const tasks=compRows.filter(c=>ids.has(String(c.id)));
@@ -8383,7 +8586,9 @@ async function taskAction(ev){const b=ev.target.closest('button[data-task],butto
  }
  const c=compRows.find(x=>x.id===b.dataset.task);if(!c)return;
  if(b.dataset.act==='fill'){amp36RegistrarCompromisos([c]);return;}
- if(!admin())return;let patch;
+ if(!admin())return;
+ if(b.dataset.act==='edit'||b.dataset.act==='due'){amp38AbrirEditor([c]);return;}
+ let patch;
  if(b.dataset.act==='due'){
    const date=prompt('Nueva fecha compromiso (AAAA-MM-DD)',c.fecha_objetivo);if(date===null)return;
    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){msg('amp3CompMensaje','La fecha debe estar en formato AAAA-MM-DD.','error');return;}
@@ -8592,6 +8797,13 @@ function init(){
  $('amp37Siguiente').addEventListener('click',()=>{amp37Pagina+=1;renderComp();$('amp37TablaScroll').scrollTop=0;});
  $('amp37Semana').value=amp37SemanaISO(today());amp37MostrarCampos();
  $('amp3CompTabla').addEventListener('click',taskAction);
+ $('amp38EditarFormulario').addEventListener('submit',amp38GuardarEditor);
+ $('amp38EditCerrar').addEventListener('click',amp38CerrarEditor);
+ $('amp38EditCancelar').addEventListener('click',amp38CerrarEditor);
+ $('amp38EditProyecto').addEventListener('change',()=>amp38ActualizarEntregable(false));
+ $('amp38EditActividad').addEventListener('change',()=>amp38ActualizarEntregable(true));
+ $('amp38EditarModal').addEventListener('click',ev=>{if(ev.target===$('amp38EditarModal'))amp38CerrarEditor();});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!$('amp38EditarModal').classList.contains('hidden'))amp38CerrarEditor();});
  $('amp3ExportarComp').addEventListener('click',exportComp);
  $('amp3ExtraSemana').addEventListener('change',()=>{amp35SeleccionExtra='';renderExtras();});
  $('amp3ExtraExcel').addEventListener('click',amp35ExportExtras);
