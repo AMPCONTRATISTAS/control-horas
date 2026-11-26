@@ -1449,7 +1449,7 @@ html[data-amp-theme="dark"] #amp38EditarModal .amp38-alerta{background:#422006;c
 html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c406b;color:#dbeafe;border-color:#3973b7}
 @media(max-width:650px){#amp38EditarModal .amp3-formgrid{grid-template-columns:1fr}#amp38EditarModal .amp38-footer button{flex:1 1 130px}#amp38EditarModal .amp3-modal-card{padding:15px}}
 </style>
-</head>
+<style>#ampVacaciones .vac-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#ampVacaciones .vac-head h2{margin:0;font-size:26px}#ampVacaciones p{font-size:14px;line-height:1.5;color:var(--text-muted,#64748b)}#ampVacaciones .vac-panel{border:1px solid #cbd5e1;border-radius:12px;padding:18px;margin:16px 0}#ampVacaciones h3{margin:0 0 10px}#ampVacaciones .vac-info{font-size:14px;line-height:1.6;margin:12px 0;color:var(--text-muted,#475569)}#ampVacaciones summary{cursor:pointer;font-weight:700}#vacPersonaLabel{display:block;max-width:450px}#vacKpis .summary-card:first-child{border-color:#60a5fa}html[data-amp-theme="dark"] #ampVacaciones .vac-panel{border-color:#475569}@media(max-width:700px){#ampVacaciones .vac-panel{padding:12px}}</style><style>.vc-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.vc-toolbar input,.vc-toolbar select{width:auto;flex:1;min-width:130px}.vc-scroll{overflow:auto;margin-top:12px}.vc-grid{display:grid;grid-template-columns:repeat(7,minmax(105px,1fr));gap:4px;min-width:760px}.vc-day,.vc-empty{min-height:108px;border:1px solid #cbd5e1;border-radius:7px;padding:7px;background:transparent;color:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;font-weight:400}.vc-day:hover{border-color:#2563eb}.vc-day.vc-now{border:2px solid #2563eb}.vc-day.vc-selected{outline:2px solid #2563eb;outline-offset:-2px}.vc-week{text-align:center;font-weight:700;padding:6px}.vc-name{display:block;border-radius:4px;padding:4px 6px;font-size:12px;overflow-wrap:anywhere;color:#fff}.vc-date{font-weight:700}.vc-holiday{font-size:11px;color:#b45309}.vc-count{font-size:11px;color:inherit}.vc-empty{opacity:.35}html[data-amp-theme="dark"] .vc-day,html[data-amp-theme="dark"] .vc-empty{border-color:#475569}html[data-amp-theme="dark"] .vc-holiday{color:#fcd34d}</style></head>
 
 <body>
 
@@ -1563,6 +1563,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
   <nav id="mainTabs" class="main-tabs" aria-label="Secciones de la aplicación">
     <button type="button" id="tabMisHoras" class="main-tab-button active" aria-selected="true">Mis horas</button>
     <button type="button" id="tabCompromisos" class="main-tab-button" aria-selected="false">📋 Mis actividades</button>
+    <button type="button" id="tabVacaciones" class="main-tab-button" aria-selected="false">Vacaciones</button>
     <button type="button" id="tabAdministracion" class="main-tab-button" aria-selected="false" style="display:none">Administración / entregables</button>
     <button type="button" id="tabIndicadores" class="main-tab-button" style="display:none">📈 Indicadores</button>
     <button type="button" id="tabResumenAdmin" class="main-tab-button" style="display:none">📊 Resumen de administrador</button>
@@ -1570,7 +1571,16 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
      <button type="button" id="tabCalculadoraElectrica" class="main-tab-button" aria-selected="false">Calculadora eléctrica</button>
   </nav>
 
-  <section id="indicadoresCard" class="card tab-view-hidden amp-meta-page" aria-label="Indicadores de horas por entregable">
+  <section class="card tab-view-hidden" id="ampVacaciones">
+<div class="vac-head"><div><h2>Vacaciones</h2><p>Consulta tus días disponibles y programa tu descanso.</p></div><button class="btn-secondary" id="vacRefresh">Actualizar</button></div>
+<div id="vacMsg" class="message info">Consulta de saldo y registro de días.</div>
+<label id="vacPersonaLabel">Empleado<select id="vacPersona"></select></label><div id="vacEmpleadoInfo" class="vac-info"></div>
+<div id="vacKpis" class="summary-grid" style="margin:15px 0"></div>
+<div class="vac-panel"><h3>Programar vacaciones</h3><p>Selecciona el primer y último día. Las horas se registran automáticamente en Mis horas.</p><div class="form-grid"><label>Desde<input type="date" id="vacDesde"></label><label>Hasta<input type="date" id="vacHasta"></label><label>Notas (opcional)<input id="vacNota" maxlength="500"></label></div><div id="vacPreview" class="vac-info"></div><div class="buttons"><button class="btn-primary" id="vacGuardar">Registrar vacaciones</button></div></div>
+<div id="vacAdmin" class="hidden"><div class="vac-panel"><h3>Administrar empleado</h3><p>Selecciona a la persona arriba. Ingresa su fecha de contratación para calcular automáticamente sus días.</p><div class="form-grid"><label>Fecha de ingreso<input type="date" id="vacIngreso"></label><label>Días disponibles reales<input type="number" min="0" step="1" id="vacSaldo"></label></div><div id="vacCalculo" class="vac-info"></div><p id="vacSaldoAyuda"></p><details><summary>Configuración avanzada</summary><div class="form-grid" style="margin-top:12px"><label>Fecha de corte<input type="date" id="vacCorte"></label><label>Del saldo, días del periodo anterior<input type="number" min="0" step="1" id="vacAnterior"></label><label>Días anuales adicionales<input type="number" min="0" step="1" id="vacExtra"></label><label>Horas lunes a domingo<input id="vacJornada"></label></div><button class="btn-secondary" id="vacSugerir">Restablecer cálculo teórico</button></details><div class="buttons"><button class="btn-primary" id="vacConfigGuardar">Guardar configuración</button></div></div>
+<details class="vac-panel"><summary>Calendario de días festivos</summary><div class="form-grid" style="margin-top:12px"><label>Fecha<input type="date" id="vacFestFecha"></label><label>Motivo (vacío para eliminar)<input id="vacFestMotivo"></label></div><button class="btn-secondary" id="vacFestGuardar">Guardar fecha</button><p id="vacFeriados"></p></details></div>
+<div class="vac-panel" id="vacCalendar"><h3>Calendario general de vacaciones</h3><p>Consulta las ausencias del equipo. Los saldos y notas personales permanecen privados.</p><div class="vc-toolbar"><button class="btn-secondary" id="vcPrev" aria-label="Mes anterior">‹</button><input type="month" id="vcMonth" aria-label="Mes del calendario"><button class="btn-secondary" id="vcNext" aria-label="Mes siguiente">›</button><button class="btn-secondary" id="vcToday">Hoy</button><select id="vcPerson" aria-label="Filtrar persona"><option value="">Todas las personas</option></select><button class="btn-primary hidden" id="vcExcel">Exportar calendario</button></div><p id="vcStatus" role="status"></p><div class="vc-scroll"><div id="vcGrid" class="vc-grid"></div></div><div id="vcDetail" class="vac-info" aria-live="polite"></div></div><div class="vac-panel"><h3>Historial de vacaciones</h3><div class="form-grid"><label>Periodo<select id="vacPeriodo"><option value="todo">Todo</option><option value="mes">Mes actual</option><option value="semana">Semana actual</option></select></label><label>Desde<input type="date" id="vacFiltroDesde"></label><label>Hasta<input type="date" id="vacFiltroHasta"></label></div><div class="buttons"><button class="btn-primary" id="vacExcel">Exportar Excel</button></div><div class="table-container"><table style="min-width:700px"><thead><tr><th>Persona</th><th>Fecha</th><th>Horas</th><th>Estado</th><th>Notas</th><th>Acción</th></tr></thead><tbody id="vacHist"></tbody></table></div></div></section>
+<section id="indicadoresCard" class="card tab-view-hidden amp-meta-page" aria-label="Indicadores de horas por entregable">
     <div class="amp-meta-heading">
       <div>
         <h2>Indicadores · Horas por entregable</h2>
@@ -3358,7 +3368,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
       const adminIds = new Set(["adminEntregablesCard", "adminGeneralCard"]);
       // v3.4: las vistas incorporadas NUNCA pertenecen a "Mis horas" por defecto.
       // Antes la rama genérica las destapaba al iniciar sesión y al pulsar F5.
-      const vistasNuevas = new Set(["amp3CentroIngenieria", "ampV3Semanal", "ampV3Compromisos"]);
+      const vistasNuevas = new Set(["amp3CentroIngenieria", "ampV3Semanal", "ampV3Compromisos", "ampVacaciones"]);
       main.querySelectorAll(":scope > section.card").forEach(card => {
         if (vistasNuevas.has(card.id)) {
           card.classList.add("tab-view-hidden");
@@ -7869,7 +7879,7 @@ function updateDirectorTab(){
 let amp3RutaActual='horas';
 function amp3SincronizarPestanas(){
  const nav=$('mainTabs');if(!nav)return;
- const objetivo={horas:'tabMisHoras',semanal:'tabMisHoras',compromisos:'tabCompromisos',
+ const objetivo={vacaciones:'tabVacaciones',horas:'tabMisHoras',semanal:'tabMisHoras',compromisos:'tabCompromisos',
                   admin:'tabAdministracion',indicadores:'tabIndicadores',
                   resumen:'tabResumenAdmin',centro:'tabCentroIngenieria',calculadora:'tabCalculadoraElectrica'}[amp3RutaActual]||'tabMisHoras';
  for(const boton of nav.querySelectorAll('.main-tab-button')){
@@ -7885,18 +7895,19 @@ function setupNavigation(){const old=cambiarPestanaPrincipal;
   document.documentElement.dataset.amp3Authorized=director()?'true':'false';
   document.documentElement.dataset.amp3Route=p;
   amp3RutaActual=p;
-  const semanal=p==='semanal',comp=p==='compromisos',centro=p==='centro',special=semanal||comp||centro;
+  const semanal=p==='semanal',comp=p==='compromisos',centro=p==='centro',vac=p==='vacaciones',special=semanal||comp||centro||vac;
   old(special?'horas':p);
   // Solo puede mostrarse una de las tres vistas nuevas, en la misma página.
-  ['ampV3Semanal','ampV3Compromisos','amp3CentroIngenieria'].forEach(id=>$(id)?.classList.add('tab-view-hidden'));
+  ['ampV3Semanal','ampV3Compromisos','amp3CentroIngenieria','ampVacaciones'].forEach(id=>$(id)?.classList.add('tab-view-hidden'));
   if(special){
    document.querySelectorAll('#appScreen main.container > section.card').forEach(e=>e.classList.add('tab-view-hidden'));
-   $(semanal?'ampV3Semanal':comp?'ampV3Compromisos':'amp3CentroIngenieria')?.classList.remove('tab-view-hidden');
+   $(vac?'ampVacaciones':semanal?'ampV3Semanal':comp?'ampV3Compromisos':'amp3CentroIngenieria')?.classList.remove('tab-view-hidden');
   }
   updateDirectorTab();
   amp3SincronizarPestanas();
   // Reaplicar luego de cualquier cambio visual del navegador original.
   requestAnimationFrame(amp3SincronizarPestanas);
+  if(vac)window.ampVacLoad?.();
   if(semanal)loadWeekly().catch(e=>msg('amp3SemanaMensaje',e.message,'error'));
   if(comp)loadCompromisos().catch(e=>msg('amp3CompMensaje',e.message,'error'));
   if(centro){
@@ -7908,7 +7919,7 @@ function setupNavigation(){const old=cambiarPestanaPrincipal;
  const nav=$('mainTabs');
  if(nav){
    const observer=new MutationObserver(()=>{
-     const deseada={horas:'tabMisHoras',semanal:'tabMisHoras',compromisos:'tabCompromisos',admin:'tabAdministracion',
+     const deseada={vacaciones:'tabVacaciones',horas:'tabMisHoras',semanal:'tabMisHoras',compromisos:'tabCompromisos',admin:'tabAdministracion',
        indicadores:'tabIndicadores',resumen:'tabResumenAdmin',centro:'tabCentroIngenieria',calculadora:'tabCalculadoraElectrica'}[amp3RutaActual]||'tabMisHoras';
      const botones=nav.querySelectorAll('.main-tab-button');
      if([...botones].some(b=>b.classList.contains('active')!==(b.id===deseada)))amp3SincronizarPestanas();
@@ -7922,7 +7933,7 @@ function setupHooks(){
   document.documentElement.dataset.amp3Authorized='false';
   document.documentElement.dataset.amp3Route='horas';
   amp3RutaActual='horas';
-  ['amp3CentroIngenieria','ampV3Semanal','ampV3Compromisos'].forEach(id=>$(id)?.classList.add('tab-view-hidden'));
+  ['amp3CentroIngenieria','ampV3Semanal','ampV3Compromisos','ampVacaciones'].forEach(id=>$(id)?.classList.add('tab-view-hidden'));
   updateDirectorTab();
   return await origLogout(...args);
  };
@@ -8746,7 +8757,7 @@ function init(){
  if(!$('amp3FechaSemana'))return;
  document.documentElement.dataset.amp3Authorized='false';
  document.documentElement.dataset.amp3Route='horas';
- ['amp3CentroIngenieria','ampV3Semanal','ampV3Compromisos'].forEach(id=>$(id)?.classList.add('tab-view-hidden'));
+ ['amp3CentroIngenieria','ampV3Semanal','ampV3Compromisos','ampVacaciones'].forEach(id=>$(id)?.classList.add('tab-view-hidden'));
  setupNavigation();setupTabs();setupHooks();
  // Arranque: 'Mis horas' por defecto, nunca un panel con datos administrativos.
  cambiarPestanaPrincipal('horas');
@@ -8826,6 +8837,54 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.amp3EstaInstalado=()=>({extraInstalado,compInstalado,proyeccionInstalada});
+})();
+
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data=null, busy=false, owner=null;
+const today=()=>obtenerFechaLocal();
+const rpc=async(n,p)=>{const r=await supabaseClient.rpc('amp_vac_'+n,p);if(r.error)throw Error(r.error.message);return r.data;};
+const msg=(s,err=false)=>{$('vacMsg').textContent=s;$('vacMsg').className='message '+(err?'error':'info');};
+const uid=()=>$('vacPersona').value||usuarioActual?.id;
+const name=u=>data?.personas.find(p=>p.id===u)?.nombre||u;
+const profile=()=>data?.perfiles.find(p=>p.usuario_id===uid());
+const filtered=()=> (data?.dias||[]).filter(d=>(!$('vacPersona').value||d.usuario_id===uid())&&(!$('vacFiltroDesde').value||d.fecha>=$('vacFiltroDesde').value)&&(!$('vacFiltroHasta').value||d.fecha<=$('vacFiltroHasta').value));
+function render(){if(!data)return;const p=profile(), all=data.dias.filter(d=>d.usuario_id===uid()&&!d.cancelado), taken=all.filter(d=>d.fecha<=today()).length; $('vacKpis').innerHTML=[['Días disponibles hoy',p?.saldo??'Sin configurar'],['Días registrados tomados',taken],['Reservados futuros',p?.reservados??0],['Periodo actual',p?.balance?.actual??'—'],['Periodo anterior',p?.balance?.anterior??'—'],['Vencidos desde corte',p?.balance?.vencidos??0]].map(([a,b])=>`<div class="summary-card"><div class="summary-label">${a}</div><div class="summary-value">${b}</div></div>`).join(''); $('vacHist').innerHTML=filtered().map(d=>`<tr><td>${esc(name(d.usuario_id))}</td><td>${esc(d.fecha)}</td><td>${d.horas}</td><td>${d.cancelado?'Cancelada':d.fecha>today()?'Programada':'Registrada'}</td><td>${esc(d.nota)}</td><td>${!d.cancelado&&(data.admin||d.fecha>=today())?`<button class="btn-danger btn-small" data-vac-cancel="${esc(d.id)}">Cancelar</button>`:''}</td></tr>`).join('')||'<tr><td colspan="6">Sin registros</td></tr>'; $('vacFeriados').textContent=data.feriados.map(x=>x.fecha+' '+x.motivo).join(' · ')||'Sin feriados configurados';}
+const anniversary=(a,y)=>{const [yy,m,d]=a.split('-').map(Number);const last=new Date(Date.UTC(yy+y,m,0)).getUTCDate();return `${yy+y}-${String(m).padStart(2,'0')}-${String(Math.min(d,last)).padStart(2,'0')}`;};
+const years=(a,b)=>{if(!a||!b||a>b)return 0;let n=Number(b.slice(0,4))-Number(a.slice(0,4));return n-(anniversary(a,n)>b?1:0);};
+const entitlement=(n,extra=0)=>n<1?0:(n<=5?10+2*n:20+2*Math.floor((n-1)/5))+extra;
+function calc(reset=false){const a=$('vacIngreso').value,b=$('vacCorte').value,extra=Number($('vacExtra').value)||0;if(!a||!b||a>b){$('vacCalculo').textContent='Indica una fecha de ingreso válida.';return;}const n=years(a,b),cur=entitlement(n,extra),prev=entitlement(n-1,extra);$('vacCalculo').textContent=`Antigüedad al corte: ${n} años cumplidos · Derecho anual: ${cur} días · Periodo anterior: ${prev} días · Máximo teórico: ${cur+prev} días. Próximo aniversario: ${anniversary(a,years(a,today())+1)}.`;if(reset){$('vacSaldo').value=cur+prev;$('vacAnterior').value=prev;}}
+function preview(){const p=profile(),a=$('vacDesde').value,b=$('vacHasta').value;if(!p||!a||!b||b<a){$('vacPreview').textContent='';return;}let n=0,h=0;const start=new Date(a+'T12:00:00Z'),end=new Date(b+'T12:00:00Z');if((end-start)/86400000>366){$('vacPreview').textContent='Selecciona un rango de hasta 366 días.';return;}for(let d=start;d<=end;d.setUTCDate(d.getUTCDate()+1)){const f=d.toISOString().slice(0,10),v=Number(p.jornada[(d.getUTCDay()+6)%7]);if(v>0&&!data.feriados.some(x=>x.fecha===f)){n++;h+=v;}}$('vacPreview').textContent=`${n} días laborables · ${h} horas de ausencia. El servidor comprobará el saldo y los registros existentes.`;}
+function config(){const p=profile();$('vacIngreso').value=p?.ingreso||'';$('vacIngreso').max=today();$('vacCorte').value=today();$('vacSaldo').value=p?.saldo??0;$('vacExtra').value=p?.extra_anual??0;$('vacAnterior').value=p?.balance?.anterior??0;$('vacJornada').value=(p?.jornada||[8,8,8,8,8,8,0]).join(',');$('vacSaldoAyuda').textContent=p?'Edita el saldo disponible a hoy. Se conservará el historial.':'El cálculo supone que no tomó vacaciones en los dos últimos periodos. Escribe el saldo real si ya tomó días.';$('vacCorte').disabled=!!p;$('vacEmpleadoInfo').textContent=p?`Ingreso: ${p.ingreso} · ${years(p.ingreso,today())} años cumplidos · Próximo aniversario: ${anniversary(p.ingreso,years(p.ingreso,today())+1)}`:'Administración debe configurar la fecha de ingreso y el saldo inicial.';$('vacGuardar').disabled=!p;calc(false);render();preview();}
+async function load(){if(!usuarioActual)return;const id=usuarioActual.id;const result=await rpc('leer');if(usuarioActual?.id!==id)return;const prior=owner===id?$('vacPersona').value:id;owner=id;data=result;$('vacAdmin').classList.toggle('hidden',!data.admin);$('vacPersonaLabel').classList.toggle('hidden',!data.admin);$('vacPersona').innerHTML=data.personas.map(p=>`<option value="${esc(p.id)}">${esc(p.nombre)}</option>`).join('');$('vacPersona').value=data.personas.some(p=>p.id===prior)?prior:id;config();await vcLoad();}
+async function run(fn){if(busy)return;busy=true;try{await fn();}catch(e){msg(e.message,true);}finally{busy=false;}}
+
+let vcRows=[],vcRequest=0,vcSelected='',vcOwner=null;
+const vcColors=['#1d4ed8','#047857','#7e22ce','#b45309','#be123c','#0e7490','#475569','#4338ca'];
+function vcColor(id){let h=0;for(const c of String(id))h=(h*31+c.charCodeAt(0))|0;return vcColors[(h>>>0)%vcColors.length];}
+function vcRange(){const m=$('vcMonth').value;if(!/^\d{4}-\d{2}$/.test(m))return null;const [y,n]=m.split('-').map(Number);if(y<1900||y>9998||n<1||n>12)return null;return {m,y,n,last:new Date(Date.UTC(y,n,0)).getUTCDate(),offset:(new Date(Date.UTC(y,n-1,1)).getUTCDay()+6)%7};}
+function vcVisible(){return vcRows.filter(r=>!$('vcPerson').value||r.usuario_id===$('vcPerson').value);}
+function vcRender(){const r=vcRange();if(!r)return;const rows=vcVisible();const cells=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(x=>`<div class="vc-week">${x}</div>`);for(let i=0;i<Math.ceil((r.offset+r.last)/7)*7;i++){const d=i-r.offset+1;if(d<1||d>r.last){cells.push('<div class="vc-empty"></div>');continue;}const f=r.m+'-'+String(d).padStart(2,'0'), people=rows.filter(x=>x.fecha===f), fest=data?.feriados.find(x=>x.fecha===f);cells.push(`<button type="button" class="vc-day ${f===today()?'vc-now':''} ${f===vcSelected?'vc-selected':''}" data-vc-date="${f}"><span class="vc-date">${d}</span>${fest?`<span class="vc-holiday">${esc(fest.motivo)}</span>`:''}${people.map(x=>`<span class="vc-name" style="background:${vcColor(x.usuario_id)}">${esc(x.nombre)}</span>`).join('')}${people.length>1?`<span class="vc-count">${people.length} personas</span>`:''}</button>`);} $('vcGrid').innerHTML=cells.join('');const selected=rows.filter(x=>x.fecha===vcSelected);$('vcDetail').textContent=vcSelected?vcSelected+': '+(selected.length?selected.map(x=>x.nombre).join(', '):'Sin vacaciones registradas'):'Selecciona un día para consultar sus ausencias.';}
+async function vcLoad(){if(!usuarioActual||!data)return;const id=usuarioActual.id, token=++vcRequest;if(vcOwner!==id){vcOwner=id;$('vcMonth').value=today().slice(0,7);$('vcPerson').value='';vcSelected='';}const r=vcRange();if(!r)return;vcRows=[];vcRender();$('vcStatus').textContent='Cargando calendario…';$('vcExcel').disabled=true;$('vcExcel').classList.toggle('hidden',!data.admin);let fallback=false;try{vcRows;const result=await rpc('calendario',{desde:r.m+'-01',hasta:r.m+'-'+r.last});if(token!==vcRequest||usuarioActual?.id!==id)return;vcRows=Array.isArray(result)?result:[];}catch(e){if(token!==vcRequest||usuarioActual?.id!==id)return;fallback=true;vcRows=data.dias.filter(d=>!d.cancelado&&d.fecha.startsWith(r.m)).map(d=>({usuario_id:d.usuario_id,nombre:name(d.usuario_id),fecha:d.fecha}));}const prior=$('vcPerson').value, people=new Map(vcRows.map(x=>[x.usuario_id,x.nombre]));$('vcPerson').innerHTML='<option value="">Todas las personas</option>'+[...people].sort((a,b)=>a[1].localeCompare(b[1])).map(([id,n])=>`<option value="${esc(id)}">${esc(n)}</option>`).join('');$('vcPerson').value=people.has(prior)?prior:'';$('vcStatus').textContent=(fallback?(data.admin?'Calendario con registros disponibles.':'Solo tus registros: ejecuta 03_CALENDARIO.sql para habilitar la vista general.'):'Calendario del equipo actualizado.')+' · '+vcRows.length+' días-persona.';$('vcExcel').disabled=false;vcRender();}
+function vcShift(n){const r=vcRange();if(!r)return;const d=new Date(Date.UTC(r.y,r.n-1+n,1));$('vcMonth').value=d.toISOString().slice(0,7);vcSelected='';vcLoad();}
+$('vcPrev').onclick=()=>vcShift(-1);$('vcNext').onclick=()=>vcShift(1);$('vcToday').onclick=()=>{$('vcMonth').value=today().slice(0,7);vcSelected='';vcLoad();};$('vcMonth').onchange=()=>{vcSelected='';vcLoad();};$('vcPerson').onchange=vcRender;$('vcGrid').onclick=e=>{const b=e.target.closest('[data-vc-date]');if(b){vcSelected=b.dataset.vcDate;vcRender();}};$('vcExcel').onclick=()=>{if(!data?.admin)return;const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(vcVisible().map(x=>({Fecha:x.fecha,Persona:x.nombre})),{header:['Fecha','Persona']}),'Calendario');XLSX.writeFile(wb,'AMP_Calendario_'+$('vcMonth').value+'.xlsx');};
+
+$('tabVacaciones').addEventListener('click',()=>cambiarPestanaPrincipal('vacaciones'));
+window.ampVacLoad=()=>run(async()=>{msg('Consultando vacaciones...');await load();msg('Datos actualizados.');});
+$('vacPersona').onchange=config; $('vacFiltroDesde').onchange=render;$('vacFiltroHasta').onchange=render;
+$('vacGuardar').onclick=()=>run(async()=>{if(!confirm('Registrar vacaciones y generar horas automáticamente?'))return;const n=await rpc('registrar',{u:uid(),desde:$('vacDesde').value,hasta:$('vacHasta').value,nota:$('vacNota').value});await load();await cargarHoras();msg(n+' días registrados y sincronizados.');});
+$('vacHist').onclick=e=>{const k=e.target.dataset.vacCancel;if(k&&confirm('Cancelar este día y retirar sus horas?'))run(async()=>{await rpc('cancelar',{k});await load();await cargarHoras();msg('Día cancelado.');});};
+$('vacRefresh').onclick=()=>window.ampVacLoad();
+$('vacDesde').onchange=()=>{if(!$('vacHasta').value||$('vacHasta').value<$('vacDesde').value)$('vacHasta').value=$('vacDesde').value;preview();};$('vacHasta').onchange=preview;
+for(const id of ['vacIngreso','vacCorte','vacExtra'])$(id).onchange=()=>calc(!profile());
+$('vacSugerir').onclick=()=>{if(confirm('¿Restablecer el saldo al máximo teórico sin consumos?'))calc(true);};
+$('vacSaldo').oninput=()=>{const v=Number($('vacSaldo').value);$('vacAnterior').value=Math.min(Math.max(0,v),Number($('vacAnterior').value)||0);};
+$('vacConfigGuardar').onclick=()=>run(async()=>{const p=profile(),a=$('vacIngreso').value,c=$('vacCorte').value, saldo=Number($('vacSaldo').value),anterior=Number($('vacAnterior').value),extra=Number($('vacExtra').value),jornada=$('vacJornada').value.split(',').map(Number);if(!a||a>today()||!c||c<a||!Number.isInteger(saldo)||saldo<0||!Number.isInteger(anterior)||anterior<0||anterior>saldo)throw Error('Revisa la fecha de ingreso y el saldo.');if(p){await rpc('ajustar',{u:uid(),ingreso:a,saldo,anterior,jornada,extra});}else{await rpc('config',{u:uid(),ingreso:a,corte:c,saldo,anterior,jornada,extra});}await load();msg('Configuración guardada.');});
+$('vacFestGuardar').onclick=()=>run(async()=>{await rpc('festivo',{f:$('vacFestFecha').value,motivo:$('vacFestMotivo').value});await load();msg('Calendario actualizado.');});
+$('vacExcel').onclick=()=>run(async()=>{if(!data)return;const wb=XLSX.utils.book_new(), rows=filtered().map(d=>({Persona:name(d.usuario_id),Fecha:d.fecha,Semana:raPeriodoSemana(d.fecha),Mes:d.fecha.slice(0,7),Horas:d.horas,Estado:d.cancelado?'Cancelada':d.fecha>today()?'Programada':'Registrada',Nota:d.nota}));XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Historial');XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data.perfiles.filter(p=>p.usuario_id===uid()).map(p=>({Persona:name(p.usuario_id),Ingreso:p.ingreso,Corte:p.corte,Saldo:p.saldo,Actual:p.balance?.actual,Anterior:p.balance?.anterior,Vencidos:p.balance?.vencidos,Reservados:p.reservados}))),'Saldo');XLSX.writeFile(wb,'AMP_Vacaciones_'+today()+'.xlsx');});
+$('vacPeriodo').onchange=()=>{const d=new Date(today()+'T12:00:00');const iso=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;if($('vacPeriodo').value==='mes'){d.setDate(1);$('vacFiltroDesde').value=iso(d);d.setMonth(d.getMonth()+1,0);$('vacFiltroHasta').value=iso(d);}else if($('vacPeriodo').value==='semana'){d.setDate(d.getDate()-((d.getDay()+6)%7));$('vacFiltroDesde').value=iso(d);d.setDate(d.getDate()+6);$('vacFiltroHasta').value=iso(d);}else{$('vacFiltroDesde').value='';$('vacFiltroHasta').value='';}render();};
 })();
 
 </script>
