@@ -2546,7 +2546,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
  <div id="amp3CompMensaje" class="amp3-msg"></div>
  <div class="amp3-kpis"><div><small>Actividades pendientes</small><strong id="amp3CompPendientes">—</strong></div><div><small>Horas estimadas pendientes</small><strong id="amp3CompHoras">—</strong></div><div><small>Vencidas</small><strong id="amp3CompVencidos">—</strong></div><div><small>Completadas históricas</small><strong id="amp3CompCompletados">—</strong></div></div>
  <details id="amp37AsignarColapsable" class="amp37-asignar" style="display:none"><summary>＋ Nueva asignación de actividades (abrir formulario)</summary>
- <div id="amp3AsignarPanel" class="amp3-panel" style="display:none"><div class="amp3-head"><div><h3>Asignar actividades a varios entregables</h3><p>Los planos con clave se asignan una sola vez mientras estén activos. SKETCH (sin número de plano) y las actividades sin entregable se pueden repetir en fechas diferentes. Cada compromiso se registra de manera individual y auditada en Supabase. Solo administradores pueden asignar.</p></div></div>
+ <div id="amp3AsignarPanel" class="amp3-panel" style="display:none"><div class="amp3-head"><div><h3>Asignar actividades a varios entregables</h3><p>Los planos con clave se asignan una sola vez mientras estén activos. SKETCH (sin número de plano) y las actividades sin entregable se pueden repetir en fechas diferentes. Cada compromiso se registra de manera individual y auditada en Supabase. Solo los administradores pueden asignar actividades a otras personas.</p></div></div>
    <form id="amp3FormularioAsignar"><div class="amp3-formgrid">
    <label>Responsable<select id="amp3AsignarPersona" required><option value="">Seleccionar persona</option></select></label>
    <label>Proyecto<select id="amp3AsignarProyecto" required><option value="">Seleccionar proyecto</option></select></label>
@@ -8080,6 +8080,24 @@ function exportWeek(){const a=[];for(const r of rows)r.horas.forEach((h,i)=>{if(
 // ------- ACTIVIDADES Y COMPROMISOS: datos compartidos, RLS y bitácora -------
 const employeeName=id=>personaLabels.get(String(id))||String(id||'—');
 function upsertOptions(id,list,first){const sel=$(id);if(!sel)return;const prev=sel.value;sel.innerHTML=selectHTML(list,prev,first);if(list.includes(prev))sel.value=prev;}
+function configureAssignment(){
+ const user=current(),manager=admin(),sel=$('amp3AsignarPersona'),box=$('amp37AsignarColapsable');
+ const key=String(user?.id||'')+'|'+manager;
+ if(box.dataset.account!==key){
+   box.dataset.account=key;box.open=false;
+   $('amp3FormularioAsignar').reset();amp32Elegidos.clear();amp32CerrarLista();
+   $('amp3AsignarFecha').value=today();
+   sel.replaceChildren(new Option('Seleccionar persona',''));
+   $('amp3CompPersona').replaceChildren(new Option('Todas las personas',''));
+ }
+ sel.disabled=!manager;
+ if(!manager&&user)sel.replaceChildren(new Option(user.email||'Mi cuenta',user.id,true,true));
+ box.querySelector('summary').textContent=manager?'＋ Nueva asignación de actividades (abrir formulario)':'＋ Asignarme actividades';
+ $('amp3AsignarPanel').querySelector('h3').textContent=manager?'Asignar actividades a varios entregables':'Crear actividades para mí';
+ box.style.display=user?'block':'none';
+ $('amp3AsignarPanel').style.display=user?'block':'none';
+ $('amp3FiltroPersonaWrap').style.display=manager?'flex':'none';
+}
 async function getEmployees(){if(!admin()){
   // La vista del empleado también debe mostrar su nombre, no su UUID.
   const u=current(),uid=String(u?.id||'');
@@ -8088,10 +8106,12 @@ async function getEmployees(){if(!admin()){
     const {data,error}=await supabaseClient.from('EMPLEADOS').select('id,NOMBRE').eq('id',uid).maybeSingle();
     if(!error&&data?.NOMBRE)nombre=String(data.NOMBRE);
   }catch(e){console.warn('Nombre del empleado:',e)}}
+  if(uid!==current()?.id||admin())return;
+  $('amp3AsignarPersona').replaceChildren(new Option(nombre,uid,true,true));
   personaLabels=new Map([[uid,nombre]]);
   return;
 }
- try{await cargarEmpleadosParaPermisos();personaLabels=new Map(empleadosParaPermisos.map(x=>[String(x.usuario_id),x.NOMBRE||x.usuario_id]));
+ try{await cargarEmpleadosParaPermisos();if(!current()||!admin())return;personaLabels=new Map(empleadosParaPermisos.map(x=>[String(x.usuario_id),x.NOMBRE||x.usuario_id]));
  if(!personaLabels.has(current()?.id))personaLabels.set(current().id,current().email);
  const old=$('amp3AsignarPersona').value;
  $('amp3AsignarPersona').innerHTML='<option value="">Seleccionar persona</option>'+empleadosParaPermisos.map(e=>'<option value="'+esc(e.usuario_id)+'">'+esc(e.NOMBRE||e.usuario_id)+'</option>').join('');
@@ -8142,8 +8162,8 @@ function amp32RenderResumen(){
  try{
   const cents=count>0?amp32HorasPorCompromiso(count):[];
   const total=cents.reduce((s,x)=>s+x,0)/100;
-  $('amp32VistaAsignacion').textContent=!p||!a?'Elige primero proyecto y actividad.':requerido&&!chosen.length?'Selecciona al menos un entregable para preparar la asignación.':count+' compromiso'+(count===1?'':'s')+' individual'+(count===1?'':'es')+' · '+fmt(total)+' h estimadas en total · '+($('amp32ModoHoras').value==='cada'?fmt(n($('amp3AsignarHoras').value))+' h por entregable':'distribuidas entre los entregables')+'. Todos tendrán la misma fecha; después puedes modificarla por separado.';
-  $('amp3CrearComp').textContent='Asignar '+(count||1)+' actividad'+(count===1?'':'es');
+  $('amp32VistaAsignacion').textContent=!p||!a?'Elige primero proyecto y actividad.':requerido&&!chosen.length?'Selecciona al menos un entregable para preparar la asignación.':count+' compromiso'+(count===1?'':'s')+' individual'+(count===1?'':'es')+' · '+fmt(total)+' h estimadas en total · '+($('amp32ModoHoras').value==='cada'?fmt(n($('amp3AsignarHoras').value))+' h por entregable':'distribuidas entre los entregables')+'. Todos tendrán la misma fecha objetivo.';
+  $('amp3CrearComp').textContent=(admin()?'Asignar ':'Asignarme ')+(count||1)+' actividad'+(count===1?'':'es');
  }catch(e){$('amp32VistaAsignacion').textContent=e.message;}
 }
 function assignmentUpdate(){
@@ -8156,7 +8176,7 @@ function assignmentUpdate(){
 }
 async function loadCompromisos(silent=false){if(!current())return;
  if(!silent)msg('amp3CompMensaje','Consultando actividades autorizadas...');
- $('amp3AsignarPanel').style.display=admin()?'block':'none';$('amp37AsignarColapsable').style.display=admin()?'block':'none';$('amp3FiltroPersonaWrap').style.display=admin()?'flex':'none';
+ configureAssignment();
  projectOptions();assignmentUpdate();
  await getEmployees();
  try{compRows=await fetchPaged('amp_compromisos_v3','*',q=>q.order('fecha_asignacion',{ascending:false}),50000);
@@ -8352,11 +8372,13 @@ function renderComp(){if(!$('amp3CompTabla'))return;
  const historialFiltrado=histRows.filter(h=>ids.has(String(h.compromiso_id)));
  $('amp3CompHistorial').innerHTML=historialFiltrado.slice(0,1200).map(h=>{const c=map.get(String(h.compromiso_id));return '<tr><td>'+esc(localDateTime(h.fecha_evento))+'</td><td>'+esc(c?.titulo||h.compromiso_id)+'</td><td>'+esc(employeeName(c?.usuario_id))+'</td><td>'+esc(h.tipo)+'</td><td>'+esc((h.estado_anterior||'—')+' → '+(h.estado_nuevo||'—'))+'</td><td>'+esc(employeeName(h.usuario_accion))+'</td></tr>'}).join('')||'<tr><td colspan="6">Sin eventos en los compromisos filtrados.</td></tr>';
 }
-async function createTask(ev){ev.preventDefault();if(!admin()||!current())return;
+async function createTask(ev){ev.preventDefault();
+ const uid=current()?.id,manager=admin();
+ if(!uid||$('amp3CrearComp').disabled)return;
  const p=$('amp3AsignarProyecto').value,act=$('amp3AsignarActividad').value,necesita=requires(act);
  const selected=necesita?amp32Seleccion():[''];
  if(!selected.length){msg('amp3CompMensaje','Selecciona uno o varios entregables para asignar la actividad.','error');return;}
- const responsable=$('amp3AsignarPersona').value,baseTitulo=$('amp3AsignarTitulo').value.trim(),fecha=$('amp3AsignarFecha').value,notas=$('amp3AsignarNotas').value.trim();
+ const responsable=manager?$('amp3AsignarPersona').value:uid,baseTitulo=$('amp3AsignarTitulo').value.trim(),fecha=$('amp3AsignarFecha').value,notas=$('amp3AsignarNotas').value.trim();
  if(!responsable||!p||!act||!baseTitulo||!fecha){msg('amp3CompMensaje','Completa responsable, proyecto, actividad, título y fecha objetivo.','error');return;}
  const horasInput=Number($('amp3AsignarHoras').value);
  if(!Number.isFinite(horasInput)||horasInput<0||horasInput>99999||!/^\d{4}-\d{2}-\d{2}$/.test(fecha)){
@@ -8379,7 +8401,8 @@ async function createTask(ev){ev.preventDefault();if(!admin()||!current())return
    }
    // Horas se calculan sobre todos los entregables seleccionados antes de excluir duplicados;
    // evita redistribuir presupuestos previstos para actividades ya asignadas.
-   const payload=selected.map((d,i)=>({usuario_id:responsable,asignado_por:current().id,proyecto:p,actividad:act,
+   if(uid!==current()?.id||manager!==admin())throw Error('La sesión cambió. Vuelve a abrir Mis actividades.');
+   const payload=selected.map((d,i)=>({usuario_id:responsable,asignado_por:uid,proyecto:p,actividad:act,
      entregable:d||null,titulo:(selected.length>1?baseTitulo+' · '+d:baseTitulo).slice(0,140),descripcion:notas,
      fecha_objetivo:fecha,horas_estimadas:porEntregable[i]/100})).filter(row=>!amp32YaExiste(enCurso,row.entregable,fecha));
    if(!payload.length)return;
@@ -8388,7 +8411,7 @@ async function createTask(ev){ev.preventDefault();if(!admin()||!current())return
    amp32Elegidos.clear();$('amp3AsignarTitulo').value='';$('amp3AsignarNotas').value='';$('amp32BuscarAsignar').value='';amp32CerrarLista();
    await loadCompromisos(true);
    msg('amp3CompMensaje','Se asignaron '+payload.length+' actividades independientes a '+employeeName(responsable)+'. Cada una conserva su propio seguimiento y fecha de cierre.'+(repetidos.length?' Se omitieron '+repetidos.length+' ya asignadas.':''),'ok');
- }catch(e){msg('amp3CompMensaje','No se crearon las asignaciones nuevas: '+e.message+'. Revisa si ya existen compromisos activos o si tienes permisos.','error');}
+ }catch(e){if(!manager&&e.code==='42501')msg('amp3CompMensaje','No se pudo guardar. Pide al administrador que revise tu alta como empleado activo y el permiso de autoasignación en Supabase.','error');else msg('amp3CompMensaje','No se crearon las asignaciones nuevas: '+e.message+'. Revisa si ya existen compromisos activos o si tienes permisos.','error');}
  finally{btn.disabled=false;amp32RenderResumen();}
 }
 function amp36RegistrarCompromisos(grupo){
