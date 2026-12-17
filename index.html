@@ -1899,6 +1899,10 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
     <div id="amp36ContextoAsignacion" class="amp36-contexto hidden" role="status" aria-live="polite"></div>
 
     <form id="hoursForm">
+      <section id="edicionHH" hidden style="background:#eff6ff;color:#143e71;border:1px solid #bfdbfe;border-radius:10px;padding:12px 16px;margin-bottom:12px;line-height:1.6">
+        <strong id="tituloHH"></strong><div id="avisoHH"></div>
+        <div id="anterioresHH" style="max-height:220px;overflow:auto"></div>
+      </section>
 
       <div class="form-grid">
 
@@ -4195,11 +4199,6 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
           check.checked = entregablesSeleccionadosHoras.has(nombre);
           check.addEventListener("change", () => {
             if (check.checked) {
-              if (registroEditando && entregablesSeleccionadosHoras.size > 0 && !entregablesSeleccionadosHoras.has(nombre)) {
-                check.checked = false;
-                mostrarMensaje("formMessage", "Al editar un registro existente solo puedes seleccionar un entregable. Para una carga múltiple usa una captura nueva.", "info");
-                return;
-              }
               entregablesSeleccionadosHoras.add(nombre);
             } else {
               entregablesSeleccionadosHoras.delete(nombre);
@@ -4214,12 +4213,12 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
       }
       const total = document.getElementById("totalEntregablesHoras");
       if (total) total.textContent = `${entregablesSeleccionadosHoras.size} seleccionados de ${nombres.length} · ${visibles.length} visibles`;
-      document.getElementById("seleccionarVisiblesHoras").disabled = !!registroEditando || !visibles.length;
+      document.getElementById("seleccionarVisiblesHoras").disabled = !visibles.length;
       actualizarVistaRepartoHoras();
     }
 
     function seleccionarEntregablesVisiblesHoras(activar) {
-      if (registroEditando && activar) return;
+      
       const busqueda = String(document.getElementById("buscarEntregableHoras")?.value || "").trim().toLocaleLowerCase("es-MX");
       const visibles = nombresEntregablesHoras().filter(n => n.toLocaleLowerCase("es-MX").includes(busqueda));
       if (activar) visibles.forEach(n => entregablesSeleccionadosHoras.add(n));
@@ -4248,12 +4247,17 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
         const tabla = document.createElement("table");
         tabla.className = "amp-horas-reparto-tabla";
         const head = tabla.createTHead().insertRow();
-        ["Entregable", "Horas"].forEach(x => {const cell = document.createElement("th");cell.textContent=x;head.appendChild(cell);});
+        ["Entregable", "Horas", "Acción"].forEach(x => {const cell = document.createElement("th");cell.textContent=x;head.appendChild(cell);});
         const cuerpo = tabla.createTBody();
         [...entregablesSeleccionadosHoras].forEach((nombre, i) => {
           const fila = cuerpo.insertRow();
           fila.insertCell().textContent = nombre;
           fila.insertCell().textContent = partes[i].toFixed(2) + " h";
+          const quitar=document.createElement('button');
+          quitar.type='button';quitar.className='btn-secondary btn-small';quitar.textContent='Quitar';
+          quitar.setAttribute('aria-label','Quitar '+nombre);
+          quitar.onclick=()=>{entregablesSeleccionadosHoras.delete(nombre);renderEntregablesHoras();};
+          fila.insertCell().append(quitar);
         });
         detalle.appendChild(tabla);
       } catch (err) {
@@ -5228,7 +5232,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
                   class="btn-warning btn-small"
                   onclick="editarRegistro(${r.id})"
                 >
-                  Editar
+                  ${r.amp_captura ? "Editar captura" : "Editar"}
                 </button>
 
                 <button
@@ -5299,7 +5303,77 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
        GUARDAR HORAS
     =================================================== */
 
-    async function guardarHoras() {
+        let origenHH=[], guardandoHH=false, secuenciaHH=0;
+    const elHH=id=>document.getElementById(id);
+    function cerrarGrupoHH(){
+      secuenciaHH++;origenHH=[];elHH('detalleRepartoHoras').open=false;
+      elHH('edicionHH').hidden=true;elHH('anterioresHH').replaceChildren();
+    }
+    function cargarGrupoHH(filas){
+      origenHH=filas.slice();
+      const total=filas.reduce((a,r)=>a+Math.round(Number(r.horas)*100),0)/100;
+      elHH('horas').value=total.toFixed(2);
+      elHH('tituloHH').textContent='Captura original · '+total.toFixed(2)+' h · '+filas.length+' fila(s)';
+      elHH('edicionHH').hidden=false;
+      const lista=filas.map(r=>r.entregable?.trim()).filter(Boolean);
+      establecerEntregablesHoras(actividadRequiereEntregable(elHH('actividad').value)?lista:[]);
+      elHH('avisoHH').textContent=lista.some(n=>!entregablesSeleccionadosHoras.has(n))?
+        'Hay entregables fuera del catálogo activo. Revisa la selección antes de sustituirlos.':
+        'Marca o desmarca entregables. Las horas totales se reparten entre los seleccionados al guardar.';
+    }
+    function ofrecerAnterioresHH(r,filas){
+      const box=elHH('anterioresHH');box.replaceChildren();
+      if(r.amp_captura||!r.entregable||!actividadRequiereEntregable(r.actividad))return;
+      const campos=['usuario_id','fecha','proyecto','actividad','notas','fecha_inicio','fecha_vencimiento','porcentaje_completado','estado','cumple_objetivo','es_hora_extra'];
+      const compatibles=filas.filter(x=>!x.amp_captura&&x.id!==r.id&&x.entregable&&x.entregable!==r.entregable&&campos.every(k=>r[k]===x[k]));
+      if(!compatibles.length)return;
+      const det=document.createElement('details'),sum=document.createElement('summary');
+      sum.textContent='Reunir otras filas antiguas del mismo día ('+compatibles.length+')';sum.style.cursor='pointer';
+      det.append(sum);box.append(det);
+      const aviso=document.createElement('p');aviso.textContent='Solo si eran parte de esta misma captura, elige las filas que quieres sumar antes de editar. Al reunirlas se restablecen las horas y la selección del formulario.';det.append(aviso);
+      const checks=compatibles.map(x=>{
+        const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.style.width='auto';
+        l.style.display='block';l.append(c,document.createTextNode(' '+x.entregable+' · '+Number(x.horas).toFixed(2)+' h · #'+x.id));det.append(l);return c;
+      });
+      const btn=document.createElement('button');btn.type='button';btn.textContent='Aplicar filas elegidas';btn.className='btn-secondary';
+      btn.onclick=()=>{
+        if(elHH('proyecto').value!==r.proyecto||elHH('actividad').value!==r.actividad||elHH('fecha').value!==r.fecha)return alert('Primero vuelve a la fecha, proyecto y actividad originales.');
+        cargarGrupoHH([r,...compatibles.filter((x,i)=>checks[i].checked)]);det.open=false;
+      };det.append(btn);
+    }
+    async function editarRegistro(id){
+      if(guardandoHH||!usuarioActual)return;
+      const r=registros.find(x=>x.id===id);if(!r)return;
+      const ticket=++secuenciaHH,uid=usuarioActual.id;
+      try{
+        let filas=[r],candidatas=registros;
+        if(r.amp_captura){
+          filas=[];
+          for(;;){
+            const {data,error,count}=await supabaseClient.from('horas').select('*',{count:'exact'}).eq('usuario_id',uid).eq('amp_captura',r.amp_captura).order('id').range(filas.length,filas.length+499);
+            if(error)throw error;
+            if(!data?.length)throw Error('La captura cambió. Recarga Mis horas.');
+            filas.push(...data);if(filas.length===count)break;
+            if(count==null||filas.length>count)throw Error('No se pudo leer la captura completa.');
+          }
+          if(!filas.some(f=>f.id===id&&f.amp_version_hh===r.amp_version_hh))throw Error('La captura cambió. Recarga Mis horas.');
+        }
+        if(ticket!==secuenciaHH||uid!==usuarioActual?.id||guardandoHH)return;
+        abrirRegistroHH(id);
+        if(elHH('amp3ExtraDia'))elHH('amp3ExtraDia').checked=!!r.es_hora_extra;
+        cargarGrupoHH(filas);ofrecerAnterioresHH(r,candidatas);
+        elHH('btnGuardar').textContent='Actualizar captura';
+        elHH('detalleRepartoHoras').open=filas.length>1;
+      }catch(e){mostrarMensaje('formMessage',e.message,'error');}
+    }
+    async function guardarHoras(){
+      if(guardandoHH)return;
+      guardandoHH=true;secuenciaHH++;
+      const form=elHH('hoursForm');form.inert=true;elHH('btnGuardar').disabled=true;
+      try{await guardarCapturaHH();}
+      finally{guardandoHH=false;form.inert=false;elHH('btnGuardar').disabled=false;}
+    }
+    async function guardarCapturaHH() {
 
       if (!usuarioActual) {
         return;
@@ -5352,12 +5426,6 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
         mostrarMensaje("formMessage", "La selección tiene entregables ajenos al proyecto o que ya no están activos. Actualiza los catálogos.", "error");
         return;
       }
-      if (registroEditando && entregablesCaptura.length > 1) {
-        mostrarMensaje("formMessage", "La edición es individual. Selecciona un solo entregable o crea una captura nueva para varios.", "error");
-        return;
-      }
-
-
       const fechaInicio =
         document
           .getElementById("fechaInicio")
@@ -5557,22 +5625,18 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
 
       let resultado;
       try {
-        if (registroEditando) {
-          // Nunca convertir silenciosamente un registro previo en varios.
-          resultado = await supabaseClient.from("horas")
-            .update(registro)
-            .eq("id", registroEditando)
-            .eq("usuario_id", usuarioActual.id);
-        } else {
-          // Una sola petición de inserción con todas las filas: cada una recibe
-          // únicamente sus horas proporcionales y los demás datos son idénticos.
-          const filas = entregablesCaptura.map((nombre, i) => ({
-            ...registro,
-            entregable: nombre || null,
-            horas: horasRepartidas[i]
-          }));
-          resultado = await supabaseClient.from("horas").insert(filas);
+        const filas=entregablesCaptura.map((nombre,i)=>({...registro,entregable:nombre||null,horas:horasRepartidas[i]}));
+        if(registroEditando){
+          if(!origenHH.some(r=>r.id===registroEditando))throw Error('Vuelve a abrir la captura.');
+          const bajas=origenHH.filter(r=>r.entregable&&!entregablesCaptura.includes(r.entregable));
+          if((bajas.length||origenHH.length>1&&!origenHH[0].amp_captura)&&!confirm('Actualizar '+origenHH.length+' fila(s) con '+horas.toFixed(2)+' h en total. '+(bajas.length?'Se quitarán del reparto '+bajas.map(r=>r.entregable).join(', ')+'. ':'')+'¿Guardar cambios?'))return;
+          resultado=await supabaseClient.rpc('amp_editar_captura',{p_antes:origenHH.map(r=>({id:String(r.id),version:r.amp_version_hh||null})),p_filas:filas,p_total:horas});
+          if(!resultado.error&&resultado.data!==filas.length)throw Error('Verifica la captura en Mis horas antes de reintentar.');
+        }else{
+          const grupo=crypto.randomUUID();
+          resultado=await supabaseClient.from('horas').insert(filas.map(r=>({...r,amp_captura:grupo})));
         }
+        if(resultado.error&&/amp_captura|amp_editar_captura/.test(resultado.error.message||''))throw Error('Verifica que esté instalado 01_Edicion_multiple.sql en Supabase. '+resultado.error.message);
       } catch (error) {
         resultado = { error };
       } finally {
@@ -5603,7 +5667,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
       mostrarMensaje(
         "formMessage",
         registroEditando
-          ? "Registro actualizado correctamente."
+          ? "Captura actualizada. Total guardado de " + horas.toFixed(2) + " h" + (requiereEntregable ? " en "+entregablesCaptura.length+" entregable(s)." : ".")
           : entregablesCaptura.length > 1
             ? `${horas.toFixed(2)} h distribuidas entre ${entregablesCaptura.length} entregables y guardadas correctamente. El resumen sumará ${horas.toFixed(2)} h.`
             : "Horas guardadas correctamente.",
@@ -5627,7 +5691,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
        EDITAR
     =================================================== */
 
-    function editarRegistro(
+    function abrirRegistroHH(
       id
     ) {
 
@@ -5747,6 +5811,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
     =================================================== */
 
     function copiarRegistro(id) {
+      if(guardandoHH)return;cerrarGrupoHH();
       const registro = registros.find(function(r) {
         return String(r.id) === String(id);
       });
@@ -5795,6 +5860,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
     =================================================== */
 
     function cancelarEdicion() {
+      if(guardandoHH)return;cerrarGrupoHH();
 
       registroEditando =
         null;
@@ -5833,7 +5899,8 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
         mostrarMensaje('formMessage', 'Tu sesión no está activa. Cierra sesión e inicia de nuevo.', 'error');
         return;
       }
-      const confirmar = confirm('¿Seguro que quieres eliminar este registro? Esta acción no se puede deshacer.');
+      if(guardandoHH)return;
+      const confirmar = confirm('Se eliminarán las horas de esta fila. Para conservar el total y repartirlo, cancela y usa Editar. ¿Eliminar la fila? Esta acción no se puede deshacer.');
       if (!confirmar) return;
 
       try {
@@ -5875,6 +5942,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
     =================================================== */
 
     function limpiarFormulario() {
+      cerrarGrupoHH();
 
       registroEditando =
         null;
@@ -7954,7 +8022,7 @@ function setupHooks(){
  raRender=function(...args){const x=origRaRender(...args);renderExecutive();return x;};
  // El registro diario puede editarse o copiarse desde el historial original.
  const origEditar=editarRegistro;
- editarRegistro=function(id){const v=origEditar(id);const r=registros.find(x=>String(x.id)===String(id));if($('amp3ExtraDia'))$('amp3ExtraDia').checked=!!r?.es_hora_extra;return v;};
+ editarRegistro=function(id){return origEditar(id);};
  const origCopiar=copiarRegistro;
  copiarRegistro=function(id){const v=origCopiar(id);const r=registros.find(x=>String(x.id)===String(id));if($('amp3ExtraDia'))$('amp3ExtraDia').checked=!!r?.es_hora_extra;return v;};
 }
@@ -8041,6 +8109,7 @@ async function saveWeekly(){if(saving||!current())return;const filled=rows.filte
      if(!h)continue;const total=Math.round(h*100);if(total<1||Math.abs(h*100-total)>.0001)throw new Error('Fila '+(i+1)+': usa máximo dos decimales.');
      if(total<codes.length)throw new Error('Fila '+(i+1)+': son demasiados entregables para repartir '+h+' h en centésimas.');
      cents+=total;const fecha=ds[day],base=Math.floor(total/codes.length),remainder=total%codes.length;
+     const gruposHH=new Map();
      for(const [j,code] of codes.entries()){
        const c=base+(j<remainder?1:0);if(!c)continue;
        const task=matchComp(r,code,fecha);
@@ -8050,6 +8119,8 @@ async function saveWeekly(){if(saving||!current())return;const filled=rows.filte
          porcentaje_completado:n(r.porcentaje),estado:n(r.porcentaje)===100?'TERMINADO':r.estado||'EN CURSO',
          cumple_objetivo:calcularCumplimiento({fecha,fecha_vencimiento:due,porcentaje_completado:n(r.porcentaje),estado:n(r.porcentaje)===100?'TERMINADO':r.estado||'EN CURSO'}),semana:obtenerSemanaISO(fecha)};
        if(extraInstalado)obj.es_hora_extra=!!r.extra;
+       if(!gruposHH.has(due))gruposHH.set(due,crypto.randomUUID());
+       obj.amp_captura=gruposHH.get(due);
        inserts.push(obj);
      }
    }
