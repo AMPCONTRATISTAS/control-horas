@@ -1611,7 +1611,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
         <div>
           <div class="amp-meta-eyebrow">CONSUMO ACUMULADO POR ENTREGABLE · SEGÚN ETAPA</div>
           <div class="amp-meta-primary-value" id="ampMetaPromedio">—</div><div id="ampMetaHeroOrigen" class="amp-hh-split"></div>
-          <div class="amp-meta-primary-caption">horas equivalentes en proyectos con etapa configurada: anteriores asumidas + horas reales y estimadas acumuladas</div>
+          <div class="amp-meta-primary-caption">horas equivalentes en proyectos históricos y documentales: anteriores asumidas + horas reales y estimadas acumuladas</div>
         </div>
         <div class="amp-meta-hero-aside">
           <span class="amp-meta-status" id="ampMetaEstado">Sin datos</span>
@@ -1624,7 +1624,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
       </div>
       <div class="amp-meta-smallcards">
         <div class="amp-meta-smallcard"><span>Consumo válido del período</span><strong id="ampMetaHoras">0 h</strong><div id="ampMetaHHOrigen"></div><small id="ampMetaHHEstAviso" class="amp-hh-est"></small></div>
-        <div class="amp-meta-smallcard"><span>Entregables con etapa configurada</span><strong id="ampMetaEntregables">0</strong></div>
+        <div class="amp-meta-smallcard"><span>Entregables considerados en el indicador</span><strong id="ampMetaEntregables">0</strong></div>
         <div class="amp-meta-smallcard"><span>Personas diferentes</span><strong id="ampMetaPersonas">—</strong></div>
       </div>
       <div class="amp-meta-breakdown" id="ampMetaDesglose" aria-live="polite"></div>
@@ -1632,7 +1632,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
       <div class="amp-meta-table-heading"><h3>Promedio por proyecto</h3><div class="amp-meta-proyectos-actions"><span id="ampMetaContador">—</span><button type="button" class="btn-secondary" id="ampMetaExcelProyectos" title="Exportar tabla de proyectos con el período y filtros actuales">Exportar proyectos a Excel</button></div></div>
       <div class="amp-meta-table-wrap">
         <table class="amp-meta-table">
-          <thead><tr><th>Proyecto</th><th>Horas del período</th><th>Directas</th><th>Indirectas</th><th>Entregables del proyecto</th><th>Personas</th><th>Etapa actual</th><th>Previas asumidas / plano</th><th>Real + estimado acumulado / plano</th><th>Consumo equivalente / plano</th><th>Disponible / plano</th><th>Vs. 21 h</th></tr></thead>
+          <thead><tr><th>Proyecto</th><th>Horas del período</th><th>Directas</th><th>Indirectas</th><th>Entregables del proyecto</th><th>Personas</th><th>Etapa actual / BIM</th><th>Previas asumidas / plano</th><th>Real + estimado acumulado / plano</th><th>Consumo equivalente / plano</th><th>Disponible / plano</th><th>Vs. 21 h</th></tr></thead>
           <tbody id="ampMetaFilas"><tr><td colspan="12">Selecciona un período para consultar el promedio.</td></tr></tbody>
         </table>
       </div>
@@ -1753,8 +1753,8 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
         <details class="amp-hitos-history"><summary>Ver historial del presupuesto global</summary><div class="table-container"><table class="amp-presupuesto-historial"><thead><tr><th>Fecha</th><th>R1</th><th>R2</th><th>R3</th><th>As Built</th><th>Motivo</th></tr></thead><tbody id="ampPresupuestoHistorial"><tr><td colspan="6">Sin cambios.</td></tr></tbody></table></div></details>
       </details>
       <details class="amp-hitos-config" id="ampHitosConfig" hidden>
-        <summary>Configurar o avanzar la etapa de un proyecto (administradores)</summary>
-        <p class="amp-hitos-help">La <strong>etapa inicial del control</strong> determina las revisiones anteriores que se dan por consumidas. Al avanzar de revisión conserva la misma etapa inicial, para no contar dos veces las horas ya registradas.</p>
+        <summary>Configurar etapas de proyectos históricos (administradores)</summary>
+        <p class="amp-hitos-help">Solo los proyectos históricos conservan <strong>horas previas asumidas</strong>. Para los nuevos, las revisiones se leen desde Control de Entregables y el consumo se calcula sin horas ficticias.</p>
         <div class="amp-hitos-form">
           <label>Proyecto<select id="ampHitosProyecto"></select></label>
           <label>Etapa inicial del control<select id="ampHitosInicio"><option value="R1">Revisión 1</option><option value="R2">Revisión 2</option><option value="R3">Revisión 3</option><option value="ASBUILT">As Built</option></select></label>
@@ -1766,8 +1766,8 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
         <div class="amp-hitos-actions"><button type="button" class="btn-primary" id="ampHitosGuardar">Guardar etapa en Supabase</button><small id="ampHitosGuardado" role="status"></small></div>
 
         <section class="amp-lote" id="ampLotePanel" aria-label="Actualizar etapas desde Excel">
-          <h4>Actualizar etapas de varios proyectos con Excel</h4>
-          <p><strong>1.</strong> Descarga la lista completa de proyectos. <strong>2.</strong> Edita las etapas y fechas en Excel. <strong>3.</strong> Sube el archivo para revisar los cambios antes de guardarlos. Las filas sin cambios se omiten automáticamente.</p>
+          <h4>Actualizar etapas históricas con Excel</h4>
+          <p><strong>1.</strong> Descarga la lista de proyectos históricos. <strong>2.</strong> Edita las etapas y fechas en Excel. <strong>3.</strong> Sube el archivo para revisar los cambios antes de guardarlos. Las filas sin cambios se omiten automáticamente.</p>
           <div class="amp-lote-bar">
             <button type="button" class="btn-primary" id="ampLoteDescargar">1. Descargar proyectos a Excel</button>
             <label for="ampLoteArchivo" style="font-weight:600;margin:0">2. Seleccionar Excel (.xlsx)
@@ -7104,7 +7104,7 @@ async function ipCargar(){
   const cargar=(fn)=>typeof fn==='function'?Promise.resolve().then(fn):Promise.resolve();
   const auxiliares=Promise.allSettled([
    cargar(window.ampMetaCargarPersonas),cargar(ipCargarCriterios),
-   cargar(window.ampHitosGlobalCargar),cargar(window.ampHitosCargar)
+   cargar(window.ampHitosGlobalCargar),cargar(window.ampHitosCargar),cargar(window.ampHitosDocumentalesCargar)
   ]).then(()=>{
    ipAuxPendientes=false;
    ipActualizarEstadoCarga();ipRender();
@@ -7315,6 +7315,62 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
   }
 
   const fasesMap=new Map();
+  // Los proyectos indicados por Administración siempre se rigen por evidencia documental,
+  // aun cuando exista una etapa histórica guardada (no se cambia ni se borra ese registro).
+  const proyectosNuevosFijos=new Set(['PUNTOCENTRALF5','PUNTOCENTRALFASE5','DHL3','NEXXUSDHL3','2026NEXXUSDHL3','LF5','MULTII','MULTI1','COSMOPOLIS']);
+  const claveProyectoNuevo=p=>key(p).replace(/[^A-Z0-9]/g,'');
+  const fasesDocumentales=new Map();
+  let fasesDocumentalesConectadas=false,fasesDocumentalesError='';
+  function esDocumental(p){
+    if(proyectosNuevosFijos.has(claveProyectoNuevo(p)))return true;
+    const fila=fasesDocumentales.get(key(p));
+    if(fila)return fila.modo==='documental';
+    // No conviertas proyectos antiguos si la consulta de etapas históricas falló.
+    return fasesConectadas&&!fasesMap.has(key(p));
+  }
+  const etiquetaHito={R1:'Revisión 1',R2:'Revisión 2',R3:'Revisión 3',ASBUILT:'As Built',CIERRE:'Cierre de diseño'};
+  function etapaDoc(p,codigo){
+    const fila=fasesDocumentales.get(key(p));
+    return fila?.documentos.get(key(codigo))||null;
+  }
+  function resumenDocumental(p,entregables){
+    const cuenta={R1:0,R2:0,R3:0,ASBUILT:0,CIERRE:0},bim={con:0,sin:0,desconocido:0};
+    for(const e of entregables.values()){
+      const d=etapaDoc(p,e.codigo);
+      if(!d||d.duplicado||!d.etapa){bim.desconocido++;continue;}
+      cuenta[d.etapa]=(cuenta[d.etapa]||0)+1;
+      d.tiene_bim?bim.con++:bim.sin++;
+    }
+    const etiquetas={R1:'R1',R2:'R2',R3:'R3',ASBUILT:'AB',CIERRE:'Cierre'};
+    const partes=Object.keys(cuenta).filter(k=>cuenta[k]).map(k=>etiquetas[k]+' '+cuenta[k]);
+    let resumen=partes.join(' · ')||(!entregables.size?'Sin entregables':'Pendiente de lectura');
+    if(bim.desconocido&&partes.length)resumen+=' · Sin datos '+bim.desconocido;
+    return {resumen,cuenta,bim};
+  }
+  async function cargarEtapasDocumentales(){
+    fasesDocumentales.clear();fasesDocumentalesConectadas=false;fasesDocumentalesError='';
+    try{
+      const {data,error}=await ampHHRpc('amp_indicadores_etapas_documentales_v44',{},20000);
+      if(error)throw error;
+      if(!Array.isArray(data?.proyectos))throw new Error('Respuesta documental inválida.');
+      for(const p of data.proyectos){
+        if(!p.proyecto||!['documental','historico'].includes(p.modo)||!Array.isArray(p.documentos))throw new Error('Catálogo documental inválido.');
+        const docs=new Map();
+        for(const d of p.documentos){
+          if(!d.nombre||!etiquetaHito[d.etapa])throw new Error('Hito documental inválido.');
+          const k=key(d.nombre);
+          // Un nombre idéntico duplicado no permite seleccionar una revisión con certeza.
+          if(docs.has(k))docs.set(k,{nombre:d.nombre,etapa:null,duplicado:true,tiene_bim:false});
+          else docs.set(k,d);
+        }
+        fasesDocumentales.set(key(p.proyecto),{...p,documentos:docs});
+      }
+      fasesDocumentalesConectadas=true;
+    }catch(e){fasesDocumentales.clear();fasesDocumentalesError=e?.message||String(e);console.warn('Etapas documentales:',fasesDocumentalesError);}
+    fasesProyectoFormulario='';actualizarUIEtapas();
+  }
+  window.ampHitosDocumentalesCargar=cargarEtapasDocumentales;
+
   let fasesHistorial=[],fasesConectadas=false,fasesError='',fasesProyectoFormulario='';
   function fechaUltima(tipo,fecha){
     if(tipo==='total')return '9999-12-31';
@@ -7342,7 +7398,9 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     return !(ex.proyectos||[]).some(x=>key(x)===key(r.proyecto))&&!(ex.actividades||[]).some(x=>key(x)===key(r.actividad));
   }
   function evaluarEtapa(p,cierre){
-    const cfg=normalizarConfig(p.nombre),inicio=cfg?.fecha_inicio_control||primeraCaptura(p.nombre),base=cfg?fase(cfg.etapa_inicio).previas:0;
+    const automatico=esDocumental(p.nombre),historica=normalizarConfig(p.nombre);
+    const cfg=automatico?{proyecto:p.nombre,etapa_inicio:'R1',etapa_actual:'R1',modo:'documental'}:historica;
+    const inicio=automatico?primeraCaptura(p.nombre):(cfg?.fecha_inicio_control||primeraCaptura(p.nombre)),base=automatico?0:cfg?fase(cfg.etapa_inicio).previas:0;
     const antes=Boolean(cfg&&cierre<inicio);
     const historicos=typeof ipDatos==='undefined'?[]:ipDatos.filter(r=>key(r.proyecto)===key(p.nombre)&&texto(r.fecha).slice(0,10)>=inicio&&texto(r.fecha).slice(0,10)<=cierre&&noExcluidaHistorica(r));
     const mapa=repartir(historicos,[p.nombre]).get(key(p.nombre));
@@ -7352,7 +7410,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     const promedioReal=n?reales/n:null;
     const equivalente=n&&!antes&&cfg?base+(promedioReal||0)+(promedioEstimado||0):null;
     const disponible=equivalente===null?null:21-equivalente;
-    return {config:cfg,inicio,base,reales,estimadas,promedioReal,promedioEstimado,equivalente,disponible,
+    return {config:cfg,automatico,documental:automatico?resumenDocumental(p.nombre,p.entregables):null,inicio,base,reales,estimadas,promedioReal,promedioEstimado,equivalente,disponible,
       totalBase:n*base,totalEquivalente:equivalente===null?0:equivalente*n,antes,
       fin:cierre,entregables:mapa.entregables};
   }
@@ -7366,7 +7424,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       fasesHistorial=Array.isArray(data.historial)?data.historial:[];
       fasesConectadas=true;
     }catch(e){fasesError=e?.message||String(e);console.warn('Configurar etapas requiere SQL AMP:',fasesError);}
-    actualizarUIEtapas();
+    fasesProyectoFormulario='';actualizarUIEtapas();
   }
   window.ampHitosCargar=cargarEtapas;
   function actualizarUIEtapas(){
@@ -7374,11 +7432,11 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     const admin=typeof ipEsAdmin!=='undefined'&&ipEsAdmin;
     config.hidden=!admin;const presupuestoConfig=$('ampEtapasGlobalConfig');if(presupuestoConfig)presupuestoConfig.hidden=!admin;
     const activos=[...$('ipInformeProyecto')?.selectedOptions||[]].map(o=>o.value);
-    const sin=activos.filter(p=>!normalizarConfig(p));
+    const auto=activos.filter(esDocumental),historicos=activos.filter(p=>!esDocumental(p));
     if(ipAuxPendientes){estado.textContent='Consultando la configuración de etapas guardada en Supabase…';estado.classList.remove('amp-hitos-warning');}
     else if(!fasesConectadas){estado.textContent='⚠ No se pudo leer la configuración de etapas en Supabase. '+(fasesError?'Detalle: '+fasesError:'');estado.classList.add('amp-hitos-warning');}
-    else if(sin.length){estado.textContent='Etapas sin configurar: '+sin.join(', ')+'. Mientras no se configuren, se calcula sin consumo previo asumido.';estado.classList.add('amp-hitos-warning');}
-    else{estado.textContent='Presupuesto de etapas conectado. Las horas anteriores a la etapa inicial se toman como consumidas; no se insertan horas ficticias.';estado.classList.remove('amp-hitos-warning');}
+    else if(fasesDocumentalesError&&auto.length){estado.textContent='No se pudo consultar las revisiones de Entregables: '+fasesDocumentalesError+'. Los proyectos automáticos conservan preconsumo de 0 h.';estado.classList.add('amp-hitos-warning');}
+    else{estado.textContent=historicos.length+' proyecto(s) históricos con etapas guardadas · '+auto.length+' automático(s) desde Entregables, sin horas previas asumidas. Las revisiones son las últimas sincronizadas.';estado.classList.remove('amp-hitos-warning');}
     if(admin){
       const sel=$('ampHitosProyecto'),prev=sel.value;
       const nombres=[...new Set([...(typeof ipProyectos!=='undefined'?ipProyectos:[]).filter(x=>typeof x==='string'),
@@ -7393,7 +7451,8 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
   function rellenarFormularioEtapas(){
     const proyecto=$('ampHitosProyecto')?.value;if(!proyecto)return;
     fasesProyectoFormulario=proyecto;
-    const cfg=normalizarConfig(proyecto);
+    const cfg=normalizarConfig(proyecto),automatico=esDocumental(proyecto);
+    for(const id of ['ampHitosInicio','ampHitosActual','ampHitosFecha','ampHitosMotivo'])$(id).disabled=automatico;
     $('ampHitosInicio').value=cfg?.etapa_inicio||'R1';
     $('ampHitosActual').value=cfg?.etapa_actual||cfg?.etapa_inicio||'R1';
     $('ampHitosFecha').value=cfg?.fecha_inicio_control||primeraCaptura(proyecto);
@@ -7401,9 +7460,15 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     pintarPreviaEtapas();
     const historial=fasesHistorial.filter(x=>key(x.proyecto)===key(proyecto)).slice(0,30);
     $('ampHitosHistorial').innerHTML=historial.map(x=>'<tr><td>'+escapeHtml(new Date(x.cambiado_en).toLocaleString('es-MX'))+'</td><td>'+escapeHtml(fase(x.etapa_inicio).nombre)+'</td><td>'+escapeHtml(fase(x.etapa_actual).nombre)+'</td><td>'+escapeHtml(x.fecha_inicio_control)+'</td><td>'+escapeHtml(x.motivo)+'</td></tr>').join('')||'<tr><td colspan="5">Aún sin cambios registrados.</td></tr>';
-    $('ampHitosGuardado').textContent=cfg?'Último ajuste guardado: '+texto(cfg.actualizado_en).slice(0,10):'Proyecto sin configurar';
+    $('ampHitosGuardado').textContent=automatico?'Automático · las revisiones se sincronizan en Control de Entregables. No se asignan horas por cambiar etapa.':cfg?'Último ajuste guardado: '+texto(cfg.actualizado_en).slice(0,10):'Proyecto sin configurar';
   }
   function pintarPreviaEtapas(){
+    const proyecto=$('ampHitosProyecto')?.value;
+    if(proyecto&&esDocumental(proyecto)){
+      const fila=fasesDocumentales.get(key(proyecto));
+      $('ampHitosPrevista').innerHTML='<strong>Modo automático desde Entregables.</strong> Las etapas se leen por documento. Preconsumo: <strong>0 h</strong>. Consumo = HH reales + HH estimadas acumuladas. '+(fila?'Documentos activos: '+fila.documentos.size+'.':'Pendiente de consultar catálogo documental.');
+      $('ampHitosGuardar').disabled=true;return;
+    }
     const inicial=fase($('ampHitosInicio').value),actual=fase($('ampHitosActual').value),permitido=ETAPAS.indexOf(actual)>=ETAPAS.indexOf(inicial),previas=inicial.previas,resto=21-previas;
     $('ampHitosPrevista').innerHTML='<strong>Plan global:</strong> '+ETAPAS.map(e=>fmt(e.horas,e.horas%1?2:0)+' h ('+escapeHtml(e.nombre)+')').join(' + ')+' = '+META_HORAS+' h por entregable.<br>'+(!permitido?'<strong>La etapa actual no puede ser anterior a la inicial.</strong>':
       'Si el control inicia en <strong>'+escapeHtml(inicial.nombre)+'</strong>, las revisiones anteriores cuentan como <strong>'+previas+' h ya consumidas</strong> por entregable. Restan <strong>'+resto+' h</strong> para las etapas desde '+escapeHtml(inicial.nombre)+'. La etapa actual es <strong>'+escapeHtml(actual.nombre)+'</strong> (presupuesto propio de '+actual.horas+' h).<br>Las horas <strong>reales</strong> registradas desde la fecha indicada se SUMAN a ese preconsumo, sin duplicar capturas.');
@@ -7413,6 +7478,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     if(!fasesConectadas)return alert('Primero ejecuta el SQL de etapas en Supabase.');
     const proyecto=$('ampHitosProyecto').value,inicio=$('ampHitosInicio').value,actual=$('ampHitosActual').value,fecha=$('ampHitosFecha').value,motivo=$('ampHitosMotivo').value.trim();
     if(!proyecto||!/^\d{4}-\d{2}-\d{2}$/.test(fecha))return alert('Selecciona un proyecto y una fecha de inicio.');
+    if(esDocumental(proyecto))return alert('Este proyecto utiliza etapas automáticas desde Entregables.');
     if(ETAPAS.findIndex(e=>e.id===actual)<ETAPAS.findIndex(e=>e.id===inicio))return alert('La etapa actual no puede estar antes de la etapa inicial.');
     const previo=normalizarConfig(proyecto);
     if(previo&&(previo.etapa_inicio!==inicio||previo.fecha_inicio_control!==fecha)){
@@ -7437,7 +7503,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       ...(typeof ipCatalogo!=='undefined'&&Array.isArray(ipCatalogo)?ipCatalogo.map(x=>x.proyecto):[]),
       ...[...fasesMap.values()].map(x=>x.proyecto)];
     const map=new Map();
-    for(const nombre of todos){if(typeof nombre==='string'&&texto(nombre)&&!map.has(key(nombre)))map.set(key(nombre),texto(nombre));}
+    for(const nombre of todos){if(typeof nombre==='string'&&texto(nombre)&&!esDocumental(nombre)&&!map.has(key(nombre)))map.set(key(nombre),texto(nombre));}
     return [...map.values()].sort((a,b)=>a.localeCompare(b,'es'));
   }
   function ampLoteEstado(msg){const el=$('ampLoteEstado');if(el)el.textContent=msg;}
@@ -7576,6 +7642,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     if(ampLote.guardando||!ampLote.cambios.length||ampLote.errores.length)return;
     if(!fasesConectadas||!ipEsAdmin)return alert('No tienes permiso para guardar etapas.');
     const cambios=[...ampLote.cambios];
+    if(cambios.some(x=>esDocumental(x.proyecto||x.nombre)))return alert('Vuelve a descargar el Excel: algunos proyectos ya utilizan etapas automáticas.');
     const peligros=cambios.filter(x=>x.riesgo).length;
     if(!confirm('¿Guardar '+cambios.length+' proyecto(s) en Supabase?'+(peligros?'\nATENCIÓN: '+peligros+' cambiarán preconsumo o fecha inicial.':'')+'\nSe mantendrá un historial de cambios y no se tocarán los registros de horas.'))return;
     ampLote.guardando=true;$('ampLoteGuardar').disabled=true;$('ampLoteCancelar').disabled=true;
@@ -7686,8 +7753,14 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
   // No depende de qué entregables recibieron horas directas durante el mes elegido.
   function obtenerAlcanceCompleto(nombre){
     const mapa=new Map(),alta=codigo=>{if(entregableOk(codigo)&&!mapa.has(key(codigo)))mapa.set(key(codigo),texto(codigo));};
+    const documental=esDocumental(nombre),fila=fasesDocumentales.get(key(nombre));
+    if(documental&&fila?.modo==='documental'){
+      for(const d of fila.documentos.values())alta(d.nombre);
+      return mapa;
+    }
     if(typeof ipCatalogo!=='undefined'&&Array.isArray(ipCatalogo))
       for(const e of ipCatalogo)if(key(e.proyecto)===key(nombre))alta(e.nombre);
+    if(documental)return mapa;
     if(typeof ipDatos!=='undefined'&&Array.isArray(ipDatos))
       for(const r of ipDatos)if(key(r.proyecto)===key(nombre)&&esDirecta(r))alta(r.entregable);
     return mapa;
@@ -7698,7 +7771,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     const salida=new Map(proyectos.map(nombre=>{
       const catalogo=obtenerAlcanceCompleto(nombre);
       const entregables=new Map([...catalogo].map(([id,codigo])=>[id,{codigo,directas:0,indirectas:0,estimadas:0,reales:0,total:0,autores:new Map(),autoresCompletos:false}]));
-      return [key(nombre),{nombre,horas:0,directas:0,indirectas:0,estimadas:0,estimadasGenerales:0,pendientes:0,entregables,capturas:0,personas:new Set()}];
+      return [key(nombre),{nombre,automatico:esDocumental(nombre),horas:0,directas:0,indirectas:0,desvinculadas:0,estimadas:0,estimadasGenerales:0,pendientes:0,entregables,capturas:0,personas:new Set()}];
     }));
     for(const r of rows){
       const p=salida.get(key(r.proyecto));if(!p)continue;
@@ -7708,19 +7781,19 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       const uid=texto(r.usuario_id);if(uid)p.personas.add(uid);
       if(ampHHEs(r)){
         p.estimadas+=h;
-        if(entregableOk(r.entregable)){
+        if(entregableOk(r.entregable)&&(!p.automatico||p.entregables.has(key(r.entregable)))){
           const cod=key(r.entregable);
           if(!p.entregables.has(cod))p.entregables.set(cod,{codigo:texto(r.entregable),directas:0,indirectas:0,estimadas:0,reales:0,total:0,autores:new Map(),autoresCompletos:false});
           p.entregables.get(cod).estimadas+=h;
         }else p.estimadasGenerales+=h;
         continue;
       }
-      if(esDirecta(r)){
+      if(esDirecta(r)&&(!p.automatico||p.entregables.has(key(r.entregable)))){
         p.directas+=h;
         const cod=key(r.entregable);
         if(!p.entregables.has(cod))p.entregables.set(cod,{codigo:texto(r.entregable),directas:0,indirectas:0,estimadas:0,reales:0,total:0,autores:new Map(),autoresCompletos:false});
         p.entregables.get(cod).directas+=h;
-      }else{p.indirectas+=h;}
+      }else{p.indirectas+=h;if(p.automatico&&esDirecta(r))p.desvinculadas+=h;}
     }
     for(const p of salida.values()){
       const n=p.entregables.size;
@@ -7774,11 +7847,11 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     const filas=desgloseActual.filter(e=>!busqueda||key(e.proyecto).includes(busqueda)||key(e.codigo).includes(busqueda)||[...e.autores.values()].some(a=>key(a.nombre).includes(busqueda)));
     $('ampMetaDetalleFilas').innerHTML=filas.map(e=>{
       const eq=e.consumoEquivalente,resto=e.disponible,dif=eq===null?null:eq-META_HORAS;
-      return '<tr><td>'+escapeHtml(e.proyecto)+'</td><td><strong>'+escapeHtml(e.codigo)+'</strong></td><td class="amp-meta-authors-cell">'+resumenAutores(e)+'</td><td>'+fmt(e.directas)+' h</td><td>'+fmt(e.indirectas)+' h</td><td>'+fmt(e.total)+' h'+ampHHBreak(e.reales,e.estimadas)+'</td><td>'+fmt(e.preconsumo)+' h</td><td>'+fmt(e.acumulado)+' h'+ampHHBreak(e.acumuladoReal,e.acumuladoEstimado)+'</td><td><strong>'+(eq===null?'—':fmt(eq)+' h')+'</strong></td><td>'+(resto===null?'—':fmt(resto)+' h')+'</td><td><span class="amp-meta-pill'+(dif===null?'':dif<=.00000001?' ok':' over')+'">'+(dif===null?'Sin etapa vigente':dif<=.00000001?'En meta':'+'+fmt(dif)+' h')+'</span></td></tr>';
+      return '<tr><td>'+escapeHtml(e.proyecto)+'</td><td><strong>'+escapeHtml(e.codigo)+'</strong>'+(e.automatico?'<small style="display:block;margin-top:4px;color:#60a5fa">'+escapeHtml(e.etapaActual)+(e.abReal?' · AB '+escapeHtml(e.abReal)+(String(e.abFuente||'').toUpperCase()==='BIM'?' (BIM)':' (registrado)')+(e.revisionBim?' · última diseño '+escapeHtml(e.revisionBim):''):e.revisionBim?' · REV '+escapeHtml(e.revisionBim):e.tieneBim?' · AB en BIM':' · sin revisión BIM registrada')+'</small>':'')+'</td><td class="amp-meta-authors-cell">'+resumenAutores(e)+'</td><td>'+fmt(e.directas)+' h</td><td>'+fmt(e.indirectas)+' h</td><td>'+fmt(e.total)+' h'+ampHHBreak(e.reales,e.estimadas)+'</td><td>'+fmt(e.preconsumo)+' h</td><td>'+fmt(e.acumulado)+' h'+ampHHBreak(e.acumuladoReal,e.acumuladoEstimado)+'</td><td><strong>'+(eq===null?'—':fmt(eq)+' h')+'</strong></td><td>'+(resto===null?'—':fmt(resto)+' h')+'</td><td><span class="amp-meta-pill'+(dif===null?'':dif<=.00000001?' ok':' over')+'">'+(dif===null?'Sin etapa vigente':dif<=.00000001?'En meta':'+'+fmt(dif)+' h')+'</span></td></tr>';
     }).join('')||'<tr><td colspan="11">Sin entregables coincidentes.</td></tr>';
   }
   function exportarDetalle(){
-    if((ipEstimadasPendientes||ipAuxPendientes||ipEstimadasError)&&!confirm("El informe todavía no tiene todos los datos. ¿Exportar los totales parciales?"))return;
+    if((ipEstimadasPendientes||ipAuxPendientes||ipEstimadasError||fasesDocumentalesError)&&!confirm("El informe todavía no tiene todos los datos. ¿Exportar los totales parciales?"))return;
     if(typeof XLSX==='undefined')return alert('No se pudo cargar la biblioteca Excel.');
     if(!desgloseActual.length)return alert('No hay entregables con capturas en la selección.');
     const filas=desgloseActual.map(e=>({'Proyecto':e.proyecto,'Entregable':e.codigo,
@@ -7786,7 +7859,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       'Horas directas período':Number(e.directas.toFixed(6)),
       'Horas indirectas período':Number(e.indirectas.toFixed(6)),
       'Horas reales período':Number(e.reales.toFixed(6)),'Horas estimadas período':Number(e.estimadas.toFixed(6)),'Total período':Number(e.total.toFixed(6)),
-      'Etapa actual':e.etapaActual,'Etapa inicial seguimiento':e.etapaInicial,
+      'Modo de seguimiento':e.automatico?'Documental / sin preconsumo':'Histórico','Etapa actual':e.etapaActual,'Última revisión BIM de diseño':e.revisionBim||'','Fecha AB':e.abReal||'','Origen AB':e.abFuente||'','BIM registrado':e.automatico?(e.tieneBim?'Sí':'No'):'No aplica','Etapa inicial seguimiento':e.etapaInicial,
       'Fecha inicio de seguimiento':e.fechaInicio,
       'Horas etapas anteriores asumidas':e.preconsumo,
       'Horas reales acumuladas por entregable':Number(e.acumuladoReal.toFixed(6)),'Horas estimadas acumuladas por entregable':Number(e.acumuladoEstimado.toFixed(6)),
@@ -7797,7 +7870,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     XLSX.writeFile(libro,'AMP_horas_entregables_por_etapa.xlsx');
   }
   function exportarProyectos(){
-    if((ipEstimadasPendientes||ipAuxPendientes||ipEstimadasError)&&!confirm("El informe todavía no tiene todos los datos. ¿Exportar los totales parciales?"))return;
+    if((ipEstimadasPendientes||ipAuxPendientes||ipEstimadasError||fasesDocumentalesError)&&!confirm("El informe todavía no tiene todos los datos. ¿Exportar los totales parciales?"))return;
     if(typeof XLSX==='undefined')return alert('No se pudo cargar la biblioteca de Excel.');
     if(!resumenProyectosActual.length)return alert('No hay proyectos con horas para exportar.');
     const archivo=XLSX.utils.book_new();
@@ -7809,8 +7882,9 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       'Horas sin alcance':Number(p.pendientes.toFixed(6)),
       'Entregables del proyecto':p.entregables.size,
       'Personas diferentes del período':p.personasVerificadas?p.personas.size:'No disponible',
-      'Etapa actual':p.evaluacion.config?fase(p.evaluacion.config.etapa_actual).nombre:'SIN CONFIGURAR',
-      'Etapa inicial del control':p.evaluacion.config?fase(p.evaluacion.config.etapa_inicio).nombre:'SIN CONFIGURAR',
+      'Modo de seguimiento':p.evaluacion.automatico?'Documental / sin preconsumo':'Histórico','Etapa actual':p.evaluacion.automatico?p.evaluacion.documental.resumen:p.evaluacion.config?fase(p.evaluacion.config.etapa_actual).nombre:'SIN CONFIGURAR',
+      'Documentos con revisión BIM':p.evaluacion.automatico?p.evaluacion.documental.bim.con:null,'Documentos sin revisión BIM':p.evaluacion.automatico?p.evaluacion.documental.bim.sin:null,'Documentos sin datos de etapa':p.evaluacion.automatico?p.evaluacion.documental.bim.desconocido:null,'HH reales sin vínculo activo (repartidas si hay alcance)':p.desvinculadas,
+      'Etapa inicial del control':p.evaluacion.automatico?'Primera captura (sin preconsumo)':p.evaluacion.config?fase(p.evaluacion.config.etapa_inicio).nombre:'SIN CONFIGURAR',
       'Fecha inicio del control':p.evaluacion.inicio,
       'Horas anteriores asumidas / entregable':p.evaluacion.base,
       'Horas reales acumuladas / entregable':p.evaluacion.promedioReal===null?null:Number(p.evaluacion.promedioReal.toFixed(6)),
@@ -7901,8 +7975,12 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
         preconsumo=info.antes?0:info.base,consumoEquivalente=info.antes||!info.config?null:preconsumo+acumulado;
       return {...e,proyecto:p.nombre,preconsumo,acumulado,acumuladoReal:his?.reales||0,acumuladoEstimado:his?.estimadas||0,
         consumoEquivalente,disponible:consumoEquivalente===null?null:21-consumoEquivalente,
-        etapaActual:info.config?fase(info.config.etapa_actual).nombre:'Sin configurar',
-        etapaInicial:info.config?fase(info.config.etapa_inicio).nombre:'Sin configurar',fechaInicio:info.inicio};
+        etapaActual:info.automatico?(etiquetaHito[etapaDoc(p.nombre,e.codigo)?.etapa]||'Por verificar'):info.config?fase(info.config.etapa_actual).nombre:'Sin configurar',
+        revisionBim:info.automatico?(etapaDoc(p.nombre,e.codigo)?.revision_bim||''):null,
+        abReal:info.automatico?etapaDoc(p.nombre,e.codigo)?.ab_real||null:null,abFuente:info.automatico?etapaDoc(p.nombre,e.codigo)?.ab_fuente||null:null,
+        tieneBim:info.automatico?!!etapaDoc(p.nombre,e.codigo)?.tiene_bim:null,
+        etapaInicial:info.automatico?'Seguimiento real desde primera captura':info.config?fase(info.config.etapa_inicio).nombre:'Sin configurar',
+        automatico:info.automatico,fechaInicio:info.inicio};
     })).sort((a,b)=>a.proyecto.localeCompare(b.proyecto,'es')||(b.consumoEquivalente||0)-(a.consumoEquivalente||0)||a.codigo.localeCompare(b.codigo,'es'));
     // Si la RPC original omite usuario_id, no mostrar 0 como si fuese una cifra comprobada.
     let personalCompleto=validos.every(r=>Boolean(texto(r.usuario_id))),usuariosValidos=validos;
@@ -7923,7 +8001,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     avisoPersonas.textContent=personalCompleto?'':'No se puede contar personal de forma confiable: la función de indicadores no entrega usuario_id. Instala el complemento SQL amp_indicadores_personas_lectura para consultar únicamente los empleados autorizados. No se mostrará un cero falso.';
     $('ampMetaPromedio').textContent=promedio===null?'—':fmt(promedio)+' h';
     const estado=$('ampMetaEstado');estado.className='amp-meta-status'+(promedio===null?'':cumple?' ok':' over');
-    estado.textContent=ipAuxPendientes?'Consultando etapas y filtros':ipEstimadasPendientes?'Consumo provisional':ipEstimadasError?'Total parcial · faltan estimadas':promedio===null?'Sin etapas configuradas':cumple?'Dentro de la meta':'Por encima de la meta';
+    estado.textContent=ipAuxPendientes?'Consultando etapas y filtros':ipEstimadasPendientes?'Consumo provisional':ipEstimadasError?'Total parcial · faltan estimadas':fasesDocumentalesError&&todos.some(p=>p.automatico)?'Etapas BIM pendientes de consultar':promedio===null?'Sin etapas configuradas':cumple?'Dentro de la meta':'Por encima de la meta';
     $('ampMetaDiferencia').textContent=promedio===null?'Meta: 21 h por entregable':(Math.abs(diferencia)<.005?'Exactamente 21 h':(diferencia>0?'+':'−')+fmt(Math.abs(diferencia))+' h frente a las 21 h totales');
     const escala=Math.max(42,(promedio||0)*1.08),barra=$('ampMetaBarra');barra.style.width=String(Math.max(0,Math.min(100,(promedio||0)/escala*100)))+'%';barra.classList.toggle('over',diferencia>0);
     const hBase=aplicables.reduce((a,p)=>a+p.evaluacion.totalBase,0),hReal=aplicables.reduce((a,p)=>a+p.evaluacion.reales,0),hEst=aplicables.reduce((a,p)=>a+p.evaluacion.estimadas,0);
@@ -7939,7 +8017,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
         ok=media!==null&&media<=META_HORAS,
         clase=media===null?'':ok?' ok':' over',
         label=!cantidad?'Sin catálogo':info.antes?'Antes del control':!info.config?'Etapa sin configurar':ok?'En meta':'Sobre meta';
-      return '<tr><td><strong>'+escapeHtml(p.nombre)+'</strong></td><td>'+fmt(p.horas)+' h'+ampHHBreak(p.horas-p.estimadas,p.estimadas)+'</td><td>'+fmt(p.directas)+' h</td><td>'+fmt(p.indirectas-p.pendientes)+' h</td><td>'+cantidad+'</td><td>'+(personalCompleto?p.personas.size:'—')+'</td><td>'+(info.config?escapeHtml(fase(info.config.etapa_actual).nombre):'<span class="amp-hitos-warning">Sin configurar</span>')+'</td><td>'+fmt(info.base)+' h</td><td>'+(info.promedioReal===null?'—':fmt((info.promedioReal||0)+(info.promedioEstimado||0))+' h'+ampHHBreak(info.promedioReal,info.promedioEstimado))+'</td><td><strong>'+(media===null?'—':fmt(media)+' h')+'</strong></td><td>'+(info.disponible===null?'—':fmt(info.disponible)+' h')+'</td><td><span class="amp-meta-pill'+clase+'">'+label+'</span></td></tr>';
+      return '<tr><td><strong>'+escapeHtml(p.nombre)+'</strong></td><td>'+fmt(p.horas)+' h'+ampHHBreak(p.horas-p.estimadas,p.estimadas)+'</td><td>'+fmt(p.directas)+' h</td><td>'+fmt(p.indirectas-p.pendientes)+' h</td><td>'+cantidad+'</td><td>'+(personalCompleto?p.personas.size:'—')+'</td><td>'+(info.automatico?'<strong style="color:#60a5fa">'+escapeHtml(info.documental.resumen)+'</strong><small style="display:block;margin-top:4px">BIM: '+info.documental.bim.con+' / '+cantidad+' · Automático</small>':info.config?escapeHtml(fase(info.config.etapa_actual).nombre):'<span class="amp-hitos-warning">Sin configurar</span>')+'</td><td>'+fmt(info.base)+' h'+(info.automatico?'<small style="display:block;color:#60a5fa">Sin supuestos</small>':'')+'</td><td>'+(info.promedioReal===null?'—':fmt((info.promedioReal||0)+(info.promedioEstimado||0))+' h'+ampHHBreak(info.promedioReal,info.promedioEstimado))+'</td><td><strong>'+(media===null?'—':fmt(media)+' h')+'</strong></td><td>'+(info.disponible===null?'—':fmt(info.disponible)+' h')+'</td><td><span class="amp-meta-pill'+clase+'">'+label+'</span></td></tr>';
     }).join('')||'<tr><td class="amp-meta-row-empty" colspan="12">No hay capturas válidas en la selección.</td></tr>';
     renderDetalle();
     const excluidas=base.length-validos.length;
@@ -7947,11 +8025,11 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       horasHistoricas=aplicables.reduce((sum,p)=>sum+p.evaluacion.reales,0),estimadasHistoricas=aplicables.reduce((sum,p)=>sum+p.evaluacion.estimadas,0),
       saldo=(21*entregables)-consumoGlobal;
     $('ampHitosMetricas').innerHTML='<span>Etapas anteriores dadas por consumidas: <strong>'+fmt(presupuestoAsumido)+' h</strong></span><span>Horas reales acumuladas desde el inicio: <strong>'+fmt(horasHistoricas)+' h</strong></span><span class="amp-hh-est">Horas estimadas acumuladas: <strong>'+fmt(estimadasHistoricas)+' h</strong></span><span>Presupuesto restante: <strong>'+fmt(saldo)+' h</strong></span>';
-    $('ampMetaNota').textContent='Horas del período (proyectos seleccionados): '+fmt(horas)+' h (directas '+fmt(directas)+' h e indirectas '+fmt(indirectas-pendientes)+' h repartidas). '+'El presupuesto ajustado solo considera los proyectos con etapa configurada. '+
+    $('ampMetaNota').textContent='Horas del período (proyectos seleccionados): '+fmt(horas)+' h (directas '+fmt(directas)+' h e indirectas '+fmt(indirectas-pendientes)+' h repartidas). '+'Los históricos conservan las horas previas asumidas. Los proyectos documentales usan exclusivamente HH reales + estimadas desde su primera captura; avanzar R1/R2/R3/AB no aumenta el consumo. Las etapas y revisiones BIM mostradas son las últimas sincronizadas en Entregables, no una reconstrucción histórica por fecha. '+
       'El presupuesto de 21 h es POR PROYECTO COMPLETO Y POR ENTREGABLE, no una meta nueva cada mes. Consumo equivalente: '+fmt(presupuestoAsumido)+' h de etapas previas asumidas + '+fmt(horasHistoricas)+' h REALES + '+fmt(estimadasHistoricas)+' h ESTIMADAS acumuladas hasta el cierre del período = '+fmt(consumoGlobal)+' h ÷ '+entregables+' entregables = '+(promedio===null?'—':fmt(promedio)+' h')+' por entregable. '+
       (pendientes?fmt(pendientes)+' h del período sin catálogo no se pudieron repartir. ':'')+
       (excluidas?excluidas+' capturas excluidas por criterios administrativos. ':'')+
-      'Las estimadas aprobadas se contabilizan al domingo de cierre semanal; se reducen automáticamente al registrar horas reales. Las estimadas generales cuentan en el proyecto y no se duplican en entregables. El sistema no crea capturas ficticias en Supabase.'+(ipEstimadasPendientes?' Consultando las estimadas: consumo provisional.':ipEstimadasError?' ATENCIÓN: las estimadas no están disponibles; los totales son parciales.':'')+(ipAuxPendientes?' Configuración de etapas y criterios en consulta.':'');
+      'Las estimadas aprobadas se contabilizan al domingo de cierre semanal; se reducen automáticamente al registrar horas reales. Las estimadas generales cuentan en el proyecto y no se duplican en entregables. El sistema no crea capturas ficticias en Supabase.'+(ipEstimadasPendientes?' Consultando las estimadas: consumo provisional.':ipEstimadasError?' ATENCIÓN: las estimadas no están disponibles; los totales son parciales.':'')+(ipAuxPendientes?' Configuración de etapas y criterios en consulta.':'')+(fasesDocumentalesError?' No se pudo leer la etapa documental: '+fasesDocumentalesError+'; se muestran horas sin suponer revisiones.':'');
     actualizarUIEtapas();
   };
   document.addEventListener('DOMContentLoaded',init);
