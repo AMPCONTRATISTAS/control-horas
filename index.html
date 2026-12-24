@@ -1162,7 +1162,7 @@ html[data-amp-theme="dark"] .amp-hitos-warning{color:#fdba74!important}
 .amp-meta-table:not(.amp-meta-detail-table) td:nth-child(11)::before{content:'Disponible / entregable'}
 .amp-meta-table:not(.amp-meta-detail-table) td:nth-child(12)::before{content:'Vs. 21 h'}
 .amp-meta-detail-table td:nth-child(7)::before{content:'Etapas previas asumidas'}
-.amp-meta-detail-table td:nth-child(8)::before{content:'Real acumulado'}
+.amp-meta-detail-table td:nth-child(8)::before{content:'Real + estimado acumulado'}
 .amp-meta-detail-table td:nth-child(9)::before{content:'Consumo equivalente'}
 .amp-meta-detail-table td:nth-child(10)::before{content:'Disponible'}
 .amp-meta-detail-table td:nth-child(11)::before{content:'Vs. 21 h'}
@@ -1449,7 +1449,12 @@ html[data-amp-theme="dark"] #amp38EditarModal .amp38-alerta{background:#422006;c
 html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c406b;color:#dbeafe;border-color:#3973b7}
 @media(max-width:650px){#amp38EditarModal .amp3-formgrid{grid-template-columns:1fr}#amp38EditarModal .amp38-footer button{flex:1 1 130px}#amp38EditarModal .amp3-modal-card{padding:15px}}
 </style>
-<style>#ampVacaciones .vac-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#ampVacaciones .vac-head h2{margin:0;font-size:26px}#ampVacaciones p{font-size:14px;line-height:1.5;color:var(--text-muted,#64748b)}#ampVacaciones .vac-panel{border:1px solid #cbd5e1;border-radius:12px;padding:18px;margin:16px 0}#ampVacaciones h3{margin:0 0 10px}#ampVacaciones .vac-info{font-size:14px;line-height:1.6;margin:12px 0;color:var(--text-muted,#475569)}#ampVacaciones summary{cursor:pointer;font-weight:700}#vacPersonaLabel{display:block;max-width:450px}#vacKpis .summary-card:first-child{border-color:#60a5fa}html[data-amp-theme="dark"] #ampVacaciones .vac-panel{border-color:#475569}@media(max-width:700px){#ampVacaciones .vac-panel{padding:12px}}</style><style>.vc-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.vc-toolbar input,.vc-toolbar select{width:auto;flex:1;min-width:130px}.vc-scroll{overflow:auto;margin-top:12px}.vc-grid{display:grid;grid-template-columns:repeat(7,minmax(105px,1fr));gap:4px;min-width:760px}.vc-day,.vc-empty{min-height:108px;border:1px solid #cbd5e1;border-radius:7px;padding:7px;background:transparent;color:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;font-weight:400}.vc-day:hover{border-color:#2563eb}.vc-day.vc-now{border:2px solid #2563eb}.vc-day.vc-selected{outline:2px solid #2563eb;outline-offset:-2px}.vc-week{text-align:center;font-weight:700;padding:6px}.vc-name{display:block;border-radius:4px;padding:4px 6px;font-size:12px;overflow-wrap:anywhere;color:#fff}.vc-date{font-weight:700}.vc-holiday{font-size:11px;color:#b45309}.vc-count{font-size:11px;color:inherit}.vc-empty{opacity:.35}html[data-amp-theme="dark"] .vc-day,html[data-amp-theme="dark"] .vc-empty{border-color:#475569}html[data-amp-theme="dark"] .vc-holiday{color:#fcd34d}</style></head>
+<style>#ampVacaciones .vac-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}#ampVacaciones .vac-head h2{margin:0;font-size:26px}#ampVacaciones p{font-size:14px;line-height:1.5;color:var(--text-muted,#64748b)}#ampVacaciones .vac-panel{border:1px solid #cbd5e1;border-radius:12px;padding:18px;margin:16px 0}#ampVacaciones h3{margin:0 0 10px}#ampVacaciones .vac-info{font-size:14px;line-height:1.6;margin:12px 0;color:var(--text-muted,#475569)}#ampVacaciones summary{cursor:pointer;font-weight:700}#vacPersonaLabel{display:block;max-width:450px}#vacKpis .summary-card:first-child{border-color:#60a5fa}html[data-amp-theme="dark"] #ampVacaciones .vac-panel{border-color:#475569}@media(max-width:700px){#ampVacaciones .vac-panel{padding:12px}}</style><style>.vc-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.vc-toolbar input,.vc-toolbar select{width:auto;flex:1;min-width:130px}.vc-scroll{overflow:auto;margin-top:12px}.vc-grid{display:grid;grid-template-columns:repeat(7,minmax(105px,1fr));gap:4px;min-width:760px}.vc-day,.vc-empty{min-height:108px;border:1px solid #cbd5e1;border-radius:7px;padding:7px;background:transparent;color:inherit;text-align:left;display:flex;flex-direction:column;gap:4px;font-weight:400}.vc-day:hover{border-color:#2563eb}.vc-day.vc-now{border:2px solid #2563eb}.vc-day.vc-selected{outline:2px solid #2563eb;outline-offset:-2px}.vc-week{text-align:center;font-weight:700;padding:6px}.vc-name{display:block;border-radius:4px;padding:4px 6px;font-size:12px;overflow-wrap:anywhere;color:#fff}.vc-date{font-weight:700}.vc-holiday{font-size:11px;color:#b45309}.vc-count{font-size:11px;color:inherit}.vc-empty{opacity:.35}html[data-amp-theme="dark"] .vc-day,html[data-amp-theme="dark"] .vc-empty{border-color:#475569}html[data-amp-theme="dark"] .vc-holiday{color:#fcd34d}</style><style>
+.amp-hh-real{color:#60a5fa!important;font-weight:700}.amp-hh-est{color:#f59e0b!important;font-weight:700}
+.amp-hh-split{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;line-height:1.5;white-space:normal;margin-top:3px}
+.amp-hh-est-row td{background:rgba(245,158,11,.075)}
+@media(prefers-color-scheme:light){.amp-hh-real{color:#1d4ed8!important}.amp-hh-est{color:#b45309!important}}
+</style></head>
 
 <body>
 
@@ -1605,8 +1610,8 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
       <div class="amp-meta-hero" aria-live="polite">
         <div>
           <div class="amp-meta-eyebrow">CONSUMO ACUMULADO POR ENTREGABLE · SEGÚN ETAPA</div>
-          <div class="amp-meta-primary-value" id="ampMetaPromedio">—</div>
-          <div class="amp-meta-primary-caption">horas equivalentes en proyectos con etapa configurada: anteriores asumidas + capturas reales acumuladas</div>
+          <div class="amp-meta-primary-value" id="ampMetaPromedio">—</div><div id="ampMetaHeroOrigen" class="amp-hh-split"></div>
+          <div class="amp-meta-primary-caption">horas equivalentes en proyectos con etapa configurada: anteriores asumidas + horas reales y estimadas acumuladas</div>
         </div>
         <div class="amp-meta-hero-aside">
           <span class="amp-meta-status" id="ampMetaEstado">Sin datos</span>
@@ -1618,7 +1623,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
         </div>
       </div>
       <div class="amp-meta-smallcards">
-        <div class="amp-meta-smallcard"><span>Horas registradas válidas del período</span><strong id="ampMetaHoras">0 h</strong></div>
+        <div class="amp-meta-smallcard"><span>Consumo válido del período</span><strong id="ampMetaHoras">0 h</strong><div id="ampMetaHHOrigen"></div><small id="ampMetaHHEstAviso" class="amp-hh-est"></small></div>
         <div class="amp-meta-smallcard"><span>Entregables con etapa configurada</span><strong id="ampMetaEntregables">0</strong></div>
         <div class="amp-meta-smallcard"><span>Personas diferentes</span><strong id="ampMetaPersonas">—</strong></div>
       </div>
@@ -1627,7 +1632,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
       <div class="amp-meta-table-heading"><h3>Promedio por proyecto</h3><div class="amp-meta-proyectos-actions"><span id="ampMetaContador">—</span><button type="button" class="btn-secondary" id="ampMetaExcelProyectos" title="Exportar tabla de proyectos con el período y filtros actuales">Exportar proyectos a Excel</button></div></div>
       <div class="amp-meta-table-wrap">
         <table class="amp-meta-table">
-          <thead><tr><th>Proyecto</th><th>Horas del período</th><th>Directas</th><th>Indirectas</th><th>Entregables del proyecto</th><th>Personas</th><th>Etapa actual</th><th>Previas asumidas / plano</th><th>Real acumulado / plano</th><th>Consumo equivalente / plano</th><th>Disponible / plano</th><th>Vs. 21 h</th></tr></thead>
+          <thead><tr><th>Proyecto</th><th>Horas del período</th><th>Directas</th><th>Indirectas</th><th>Entregables del proyecto</th><th>Personas</th><th>Etapa actual</th><th>Previas asumidas / plano</th><th>Real + estimado acumulado / plano</th><th>Consumo equivalente / plano</th><th>Disponible / plano</th><th>Vs. 21 h</th></tr></thead>
           <tbody id="ampMetaFilas"><tr><td colspan="12">Selecciona un período para consultar el promedio.</td></tr></tbody>
         </table>
       </div>
@@ -1640,11 +1645,11 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
         </div>
         <div class="amp-meta-table-wrap amp-meta-detalle-scroll">
           <table class="amp-meta-table amp-meta-detail-table">
-            <thead><tr><th>Proyecto</th><th>Entregable</th><th>Personas que registraron horas</th><th>Directas período</th><th>Indirectas período</th><th>Total período</th><th>Previas asumidas</th><th>Real acumulado</th><th>Consumo equivalente</th><th>Disponible</th><th>Vs. 21 h</th></tr></thead>
+            <thead><tr><th>Proyecto</th><th>Entregable</th><th>Personas que registraron horas</th><th>Directas período</th><th>Indirectas período</th><th>Total período</th><th>Previas asumidas</th><th>Real + estimado acumulado</th><th>Consumo equivalente</th><th>Disponible</th><th>Vs. 21 h</th></tr></thead>
             <tbody id="ampMetaDetalleFilas"><tr><td colspan="11">Selecciona un período.</td></tr></tbody>
           </table>
         </div>
-        <p class="amp-meta-note">La columna de personas muestra únicamente quién registró <strong>horas directas en el período</strong>. Las indirectas se reparten entre todo el catálogo. La columna <strong>Real acumulado</strong> incluye capturas desde la fecha de inicio del control hasta el final del período seleccionado. <strong>Previas asumidas</strong> representa horas presupuestarias de revisiones no capturadas, no horas registradas. No modifica Supabase ni duplica capturas.</p>
+        <p class="amp-meta-note">La columna de personas muestra únicamente quién registró <strong>horas directas en el período</strong>. Las indirectas se reparten entre todo el catálogo. La columna <strong>Real + estimado acumulado</strong> incluye capturas desde la fecha de inicio del control hasta el final del período seleccionado. <strong>Previas asumidas</strong> representa horas presupuestarias de revisiones no capturadas, no horas registradas. No modifica Supabase ni duplica capturas.</p>
       </details>
     </div>
     <details class="amp-meta-advanced" id="ampMetaAvanzado">
@@ -1792,7 +1797,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
 <div class="amp3-shell amp3-report" id="amp3ResumenNuevo">
  <div class="amp3-head"><div><h2>Centro de control · Ingeniería eléctrica</h2><p>Lectura gerencial de las capturas reales, horas extras y compromisos; sin sustituir tu resumen y auditorías existentes.</p></div><div class="amp3-actions"><button type="button" class="btn-secondary" id="amp33RecargarCentro">↻ Actualizar datos</button><button type="button" class="btn-secondary" id="amp3ReporteDireccion">Exportar reporte de dirección (Excel)</button></div></div>
  <div id="amp3ResumenEstado" class="amp3-msg">Cargando información del resumen autorizado...</div>
- <div class="amp3-kpis amp3-kpis-4"><div><small>Horas del filtro actual</small><strong id="amp3RTotal">—</strong><span>Directas e indirectas, ordinarias y extras</span></div><div><small>Horas extra registradas</small><strong id="amp3RExtras">—</strong><span>Incluidas en el total, sin sumarlas otra vez</span></div><div><small>Personas con captura</small><strong id="amp3RPersonas">—</strong><span>Según el período y filtros</span></div><div><small>Entregables con horas</small><strong id="amp3REntregables">—</strong><span>Proyecto + código sin duplicar</span></div></div>
+ <div class="amp3-kpis amp3-kpis-4"><div><small>Consumo total del filtro actual</small><strong id="amp3RTotal">—</strong><div id="amp3HHOrigen"></div><small id="amp3HHEstAviso" class="amp-hh-est"></small></div><div><small>Horas extra registradas</small><strong id="amp3RExtras">—</strong><span>Incluidas en el total, sin sumarlas otra vez</span></div><div><small>Personas con captura</small><strong id="amp3RPersonas">—</strong><span>Según el período y filtros</span></div><div><small>Entregables con horas</small><strong id="amp3REntregables">—</strong><span>Proyecto + código sin duplicar</span></div></div>
  <div class="amp3-split"><div class="amp3-panel"><div class="amp3-head"><div><h3>Resumen por clasificación</h3><p>Las horas extras no son otra categoría productiva.</p></div></div><div id="amp3Clasificacion" class="amp3-donut-wrap"><div class="amp3-donut"></div><div id="amp3ClasLeyenda"></div></div></div>
  <div class="amp3-panel"><div class="amp3-head"><div><h3>Horas extra por persona y semana</h3><p>Horas capturadas, no necesariamente aprobadas para nómina. Selecciona a una persona para ver en qué trabajó; la semana elegida aquí tiene prioridad sobre el período del resumen.</p></div></div>
  <div class="amp3-toolbar"><label>Semana<select id="amp3ExtraSemana"><option value="">Todas las semanas</option></select></label><button type="button" id="amp3ExtraExcel" class="btn-secondary">Exportar extras con detalle (Excel)</button></div>
@@ -1806,7 +1811,7 @@ html[data-amp-theme="dark"] #ampV3Compromisos .amp38-btn-editar{background:#1c40
   </section>
   <section id="resumenAdminCard" class="card tab-view-hidden">
 
-<h2>📊 Resumen de administrador · Horas hombre de ingeniería</h2><div class="card" id="raPermisosPanel" style="display:none;background:#f1f5f9"><h3>Acceso exclusivo al resumen de horas</h3><p>Solo las cuentas maestras pueden conceder o revocar este acceso. No concede permisos de entregables.</p><div class="admin-filter-row"><select id="raNuevoRevisor"><option value="">Seleccionar empleado</option></select><button type="button" class="btn-primary" onclick="raGuardarRevisor(true)">Dar acceso al resumen</button></div><div id="raListaRevisores"></div></div><p id="raEstado" style="color:#64748b">Selecciona los filtros para analizar las horas del equipo.</p><div class="ra-filters"><label>Periodo<select id="raFiltroTipo"><option value="semana">Semana</option><option value="mes">Mes</option><option value="anio">Año</option></select></label><label id="raFiltroPeriodoLabel">Semana<select id="raSemana"></select></label><label>Persona<select id="raPersona"></select></label><label>Proyecto<select id="raProyecto"></select></label><label>Actividad<select id="raActividad"></select></label><label>Entregable<select id="raEntregable"></select></label><label>Cumple objetivo<select id="raCumple"></select></label></div><div class="buttons"><button type="button" class="btn-secondary" onclick="raLimpiar()">Limpiar filtros</button><button type="button" class="btn-primary" onclick="cargarResumenAdmin()">Actualizar datos</button><button type="button" class="btn-primary" onclick="raExportar()">Exportar Excel</button></div><div class="ra-kpis"><div><small>Horas registradas</small><strong id="raHoras">0</strong></div><div><small>Personas con captura</small><strong id="raActivos">0</strong></div><div><small>Sin captura (periodo)</small><strong id="raSin">0</strong></div><div><small>Asignaciones registradas</small><strong id="raRegistros">0</strong></div></div><div class="ra-grid"><div class="chart-card"><h3>Horas por proyecto</h3><div class="ra-chart"><canvas id="raChartProyecto"></canvas></div></div><div class="chart-card"><h3>Horas por semana</h3><div class="ra-chart"><canvas id="raChartSemana"></canvas></div></div><div class="chart-card"><h3>Distribución por proyecto</h3><div class="ra-chart"><canvas id="raChartDona"></canvas></div></div><div class="chart-card"><h3>Cumplimiento de objetivos</h3><div class="ra-chart"><canvas id="raChartCumple"></canvas></div></div><div class="chart-card" style="grid-column:1/-1"><h3>Horas registradas por persona</h3><p class="chart-note">Incluye empleados activos sin captura. Usa los filtros superiores; pulsa una barra para seleccionar a la persona.</p><div class="ra-chart" id="raPersonaChartWrap" style="height:440px"><canvas id="raChartPersona"></canvas></div></div></div><section class="card" style="margin-top:18px;background:#f8fafc"><h3>Auditoría de captura · Todos los empleados</h3><div class="ra-filters"><label>Periodo<select id="raPeriodoTipo"><option value="semana">Semana</option><option value="mes">Mes</option><option value="anio">Año</option></select></label><label id="raAuditoriaPeriodoLabel">Semana / mes / año<select id="raPeriodoValor"></select></label><label>Mostrar<select id="raEstadoCaptura"><option value="todos">Todos</option><option value="sin">Sin registros</option><option value="incumple">No alcanzaron el objetivo</option><option value="cumple">Cumplieron</option></select></label></div><p id="raObjetivoInfo" style="color:#475569"></p><div class="buttons"><button class="btn-primary" type="button" onclick="raCopiarSin()">Copiar nombres sin captura</button><button class="btn-secondary" type="button" onclick="raCopiarAuditoria()">Copiar tabla de horas</button><button class="btn-primary" type="button" onclick="raExportarAuditoria()">Exportar auditoría Excel</button></div><div class="table-container" style="max-height:450px;overflow:auto"><table class="ra-table"><thead><tr><th>Empleado</th><th>Periodo</th><th>Horas registradas</th><th>Vacaciones / permisos / asuetos (h)</th><th>Objetivo (h)</th><th>Diferencia</th><th>Resultado</th></tr></thead><tbody id="raAuditoriaBody"></tbody></table></div></section><h3>Horas acumuladas por entregable</h3><p class="chart-note">Las capturas múltiples se reparten en registros individuales. Aquí se suman las horas reales de cada entregable sin multiplicarlas. Respeta los filtros de persona, proyecto y período.</p><div class="table-container" style="max-height:430px;overflow:auto"><table class="ra-table"><thead><tr><th>Proyecto</th><th>Entregable</th><th>Asignaciones</th><th>Horas acumuladas</th></tr></thead><tbody id="raEntregablesAcumulados"></tbody></table></div><h3>Control de captura por persona y semana</h3><div class="table-container" style="max-height:400px;overflow:auto"><table class="ra-table"><thead><tr><th>Persona</th><th>Semana</th><th>Horas</th><th>Asignaciones</th><th>Estado</th></tr></thead><tbody id="raControl"></tbody></table></div><h3>Detalle de registros filtrados</h3><div class="table-container" style="max-height:460px;overflow:auto"><table class="ra-table"><thead><tr><th>Fecha</th><th>Persona</th><th>Semana</th><th>Proyecto</th><th>Actividad</th><th>Entregable</th><th>Horas</th><th>Objetivo</th></tr></thead><tbody id="raDetalle"></tbody></table></div></section>
+<h2>📊 Resumen de administrador · Horas hombre de ingeniería</h2><div class="card" id="raPermisosPanel" style="display:none;background:#f1f5f9"><h3>Acceso exclusivo al resumen de horas</h3><p>Solo las cuentas maestras pueden conceder o revocar este acceso. No concede permisos de entregables.</p><div class="admin-filter-row"><select id="raNuevoRevisor"><option value="">Seleccionar empleado</option></select><button type="button" class="btn-primary" onclick="raGuardarRevisor(true)">Dar acceso al resumen</button></div><div id="raListaRevisores"></div></div><p id="raEstado" style="color:#64748b">Selecciona los filtros para analizar las horas del equipo.</p><div class="ra-filters"><label>Periodo<select id="raFiltroTipo"><option value="semana">Semana</option><option value="mes">Mes</option><option value="anio">Año</option></select></label><label id="raFiltroPeriodoLabel">Semana<select id="raSemana"></select></label><label>Persona<select id="raPersona"></select></label><label>Proyecto<select id="raProyecto"></select></label><label>Actividad<select id="raActividad"></select></label><label>Entregable<select id="raEntregable"></select></label><label>Cumple objetivo<select id="raCumple"></select></label><label>Origen<select id="raOrigen" onchange="raCambiarFiltro()"><option value="">Reales + estimadas</option><option value="real">Solo reales</option><option value="estimada">Solo estimadas</option></select></label></div><div class="buttons"><button type="button" class="btn-secondary" onclick="raLimpiar()">Limpiar filtros</button><button type="button" class="btn-primary" onclick="cargarResumenAdmin()">Actualizar datos</button><button type="button" class="btn-primary" onclick="raExportar()">Exportar Excel</button></div><div class="ra-kpis"><div><small>Consumo total (reales + estimadas)</small><strong id="raHoras">0</strong><div id="raHHOrigen"></div></div><div><small>Personas con captura</small><strong id="raActivos">0</strong></div><div><small>Sin captura (periodo)</small><strong id="raSin">0</strong></div><div><small>Asignaciones registradas</small><strong id="raRegistros">0</strong></div></div><div class="ra-grid"><div class="chart-card"><h3>Horas por proyecto</h3><div class="ra-chart"><canvas id="raChartProyecto"></canvas></div></div><div class="chart-card"><h3>Horas por semana</h3><div class="ra-chart"><canvas id="raChartSemana"></canvas></div></div><div class="chart-card"><h3>Distribución por proyecto</h3><div class="ra-chart"><canvas id="raChartDona"></canvas></div></div><div class="chart-card"><h3>Cumplimiento de objetivos</h3><div class="ra-chart"><canvas id="raChartCumple"></canvas></div></div><div class="chart-card" style="grid-column:1/-1"><h3>Consumo por persona · reales y estimadas</h3><p class="chart-note">Incluye empleados activos sin captura. Usa los filtros superiores; pulsa una barra para seleccionar a la persona.</p><div class="ra-chart" id="raPersonaChartWrap" style="height:440px"><canvas id="raChartPersona"></canvas></div></div></div><section class="card" style="margin-top:18px;background:#f8fafc"><h3>Auditoría de captura · Todos los empleados</h3><div class="ra-filters"><label>Periodo<select id="raPeriodoTipo"><option value="semana">Semana</option><option value="mes">Mes</option><option value="anio">Año</option></select></label><label id="raAuditoriaPeriodoLabel">Semana / mes / año<select id="raPeriodoValor"></select></label><label>Mostrar<select id="raEstadoCaptura"><option value="todos">Todos</option><option value="sin">Sin registros</option><option value="incumple">No alcanzaron el objetivo</option><option value="cumple">Cumplieron</option></select></label></div><p id="raObjetivoInfo" style="color:#475569"></p><div class="buttons"><button class="btn-primary" type="button" onclick="raCopiarSin()">Copiar nombres sin captura</button><button class="btn-secondary" type="button" onclick="raCopiarAuditoria()">Copiar tabla de horas</button><button class="btn-primary" type="button" onclick="raExportarAuditoria()">Exportar auditoría Excel</button></div><div class="table-container" style="max-height:450px;overflow:auto"><table class="ra-table"><thead><tr><th>Empleado</th><th>Periodo</th><th>Horas registradas</th><th>Vacaciones / permisos / asuetos (h)</th><th>Objetivo (h)</th><th>Diferencia</th><th>Resultado</th></tr></thead><tbody id="raAuditoriaBody"></tbody></table></div></section><h3>Horas acumuladas por entregable</h3><p class="chart-note">Las capturas múltiples se reparten en registros individuales. Aquí se suman las horas reales de cada entregable sin multiplicarlas. Respeta los filtros de persona, proyecto y período.</p><div class="table-container" style="max-height:430px;overflow:auto"><table class="ra-table"><thead><tr><th>Proyecto</th><th>Entregable</th><th>Asignaciones</th><th>Horas acumuladas</th></tr></thead><tbody id="raEntregablesAcumulados"></tbody></table></div><h3>Control de captura por persona y semana</h3><div class="table-container" style="max-height:400px;overflow:auto"><table class="ra-table"><thead><tr><th>Persona</th><th>Semana</th><th>Horas</th><th>Asignaciones</th><th>Estado</th></tr></thead><tbody id="raControl"></tbody></table></div><h3>Detalle de registros filtrados</h3><div class="table-container" style="max-height:460px;overflow:auto"><table class="ra-table"><thead><tr><th>Fecha</th><th>Persona</th><th>Semana</th><th>Proyecto</th><th>Actividad</th><th>Entregable</th><th>Horas</th><th>Origen / objetivo</th></tr></thead><tbody id="raDetalle"></tbody></table></div></section>
    <!-- Módulo independiente: la calculadora vive en un iframe para aislar sus estilos y JavaScript de Control de Horas. -->
   <section id="calculadoraElectricaSection" class="card tab-view-hidden" aria-label="Calculadora eléctrica beta">
     <div class="calculator-beta-banner" role="status">
@@ -6866,16 +6871,31 @@ async function actualizarPermisoResumen(){
  puedeVerResumenHoras=!error&&data===true;
  const b=document.getElementById('tabResumenAdmin');if(b)b.style.display=puedeVerResumenHoras?'inline-flex':'none';
 }
+let raEstimadas=[],raErrorEstimadas='',ipEstimadasError='';
+const ampHHEs=r=>r?.es_estimada===true;
+const ampHHSplit=rows=>rows.reduce((o,r)=>{o[ampHHEs(r)?'estimadas':'reales']+=Number(r.horas)||0;return o},{reales:0,estimadas:0});
+const ampHHFmt=n=>Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ampHHBreak=(reales,estimadas)=>'<div class="amp-hh-split"><span class="amp-hh-real">Reales: '+ampHHFmt(reales)+' h</span><span class="amp-hh-est">Estimadas: '+ampHHFmt(estimadas)+' h</span></div>';
+async function ampHHFetch(vista){
+ try{
+  const {data,error}=await supabaseClient.rpc('amp_horas_estimadas_v44',{p_vista:vista});
+  if(error)throw error;
+  if(!Array.isArray(data)||data.some(r=>!ampHHEs(r)||!r.usuario_id||!r.proyecto||!r.fecha||!Number.isFinite(Number(r.horas))||Number(r.horas)<=0))throw new Error('Respuesta inválida de HH estimadas.');
+  return {rows:data.map(r=>({...r,semana:raPeriodoSemana(r.fecha),id:'EST:'+JSON.stringify([r.semana_inicio,r.usuario_id,r.proyecto_id,r.entregable_id])})),error:''};
+ }catch(e){return {rows:[],error:e.message||String(e)};}
+}
+const raCombined=()=>[...raDatos,...raEstimadas];
+const raReportPeople=()=>[...new Map([...raEmpleados,...raEstimadas.map(r=>({usuario_id:r.usuario_id,NOMBRE:r.nombre}))].map(e=>[e.usuario_id,e])).values()];
 let raDatos=[],raEmpleados=[],raCharts={};let raSeleccion={};
 const raId=id=>document.getElementById(id);
 const raTexto=x=>String(x??'').trim();
 const raEsc=x=>raTexto(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function raNombre(id){let e=raEmpleados.find(x=>x.usuario_id===id);return e?(e.NOMBRE||e.nombre||e.email||id):id;}
+function raNombre(id){let e=raEmpleados.find(x=>x.usuario_id===id);return e?(e.NOMBRE||e.nombre||e.email||id):(raEstimadas.find(r=>r.usuario_id===id)?.nombre||id);}
 function raSetOpciones(id,values){let el=raId(id),old=el.value;el.innerHTML='<option value="">Todos</option>'+[...new Set(values.map(raTexto).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es')).map(v=>'<option value="'+raEsc(v)+'">'+raEsc(v)+'</option>').join('');el.value=[...el.options].some(o=>o.value===old)?old:'';}
 async function cargarResumenAdmin(){if(!puedeVerResumenHoras)return;raId('raEstado').textContent='Cargando registros autorizados...';try{await cargarEmpleadosParaPermisos();const {data:catalogoActivo,error:errorActivos}=await supabaseClient.from('EMPLEADOS').select('id,NOMBRE,ACTIVO').eq('ACTIVO',true).order('NOMBRE');
 if(errorActivos)throw new Error('No se pudo consultar el catálogo de empleados activos: '+errorActivos.message);
 raEmpleados=(catalogoActivo||[]).filter(e=>e.id).map(e=>({...e,usuario_id:String(e.id)}));
-await raCargarRevisores();let all=[],from=0;for(let i=0;i<100;i++){let {data,error}=await supabaseClient.from('horas').select('id,usuario_id,fecha,proyecto,actividad,entregable,horas,semana,cumple_objetivo').order('id',{ascending:true}).range(from,from+999);if(error)throw error;all.push(...(data||[]));if(!data||data.length<1000)break;from+=1000;}raDatos=all;raActualizarPeriodoPrincipal();raId('raEstado').textContent=all.length+' registros disponibles según tus permisos de Supabase.';raRender();raPeriodoOpciones();}catch(e){raId('raEstado').textContent='No fue posible cargar el resumen: '+e.message+' — revisa la política RLS de lectura administrativa.';}}
+await raCargarRevisores();let all=[],from=0;for(let i=0;i<100;i++){let {data,error}=await supabaseClient.from('horas').select('id,usuario_id,fecha,proyecto,actividad,entregable,horas,semana,cumple_objetivo').order('id',{ascending:true}).range(from,from+999);if(error)throw error;all.push(...(data||[]));if(!data||data.length<1000)break;from+=1000;}raDatos=all;const est=await ampHHFetch('resumen');raEstimadas=est.rows;raErrorEstimadas=est.error;raActualizarPeriodoPrincipal();raId('raEstado').textContent=all.length+' capturas reales · '+raEstimadas.length+' partidas estimadas aprobadas'+(est.error?' · ATENCIÓN: no se pudieron consultar las estimadas; los totales son parciales. '+est.error:'. Las estimadas no son capturas.');raRender();raPeriodoOpciones();}catch(e){raId('raEstado').textContent='No fue posible cargar el resumen: '+e.message+' — revisa la política RLS de lectura administrativa.';}}
 const raMeses=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 function raEtiquetaPeriodo(tipo,p){if(tipo==='mes' && /^\d{4}-\d{2}$/.test(p)){let m=Number(p.slice(5))-1;return p.slice(0,4)+'-'+(raMeses[m]||p.slice(5));}return p;}
 function raPeriodoRegistro(r,tipo){if(tipo==='semana')return raTexto(r.semana)||raPeriodoSemana(r.fecha);if(tipo==='mes')return raTexto(r.fecha).slice(0,7);return raTexto(r.fecha).slice(0,4);}
@@ -6887,35 +6907,45 @@ function raActualizarFiltrosDependientes(){
  const periodo=raId('raSemana').value;
  // La lista de personas se calcula a partir de capturas reales del periodo elegido.
  // Los otros filtros también se respetan, sin que la persona seleccionada se filtre a sí misma.
- const personasDisponibles=raEmpleados.filter(e=>!raId('raProyecto').value&&!raId('raActividad').value&&!raId('raEntregable').value&&!raId('raCumple').value || raDatos.some(r=>r.usuario_id===e.usuario_id&&(!periodo||raPeriodoRegistro(r,tipo)===periodo)&&ids.every(other=>other==='raPersona'||!raId(other).value||raTexto(r[filtros[other]])===raId(other).value))).map(e=>e.usuario_id);
+ const personasDisponibles=raReportPeople().filter(e=>!raId('raProyecto').value&&!raId('raActividad').value&&!raId('raEntregable').value&&!raId('raCumple').value || raCombined().some(r=>r.usuario_id===e.usuario_id&&(!periodo||raPeriodoRegistro(r,tipo)===periodo)&&ids.every(other=>other==='raPersona'||!raId(other).value||raTexto(r[filtros[other]])===raId(other).value))).map(e=>e.usuario_id);
  raSetOpciones('raPersona',personasDisponibles);
  [...raId('raPersona').options].forEach(o=>{if(o.value)o.textContent=raNombre(o.value)});
  for(const id of ids){
    if(id==='raPersona')continue;
-   const subset=raDatos.filter(r=>(!periodo||raPeriodoRegistro(r,tipo)===periodo)&&ids.every(other=>other===id||!raId(other).value||raTexto(r[filtros[other]])===raId(other).value));
+   const subset=raCombined().filter(r=>(!periodo||raPeriodoRegistro(r,tipo)===periodo)&&ids.every(other=>other===id||!raId(other).value||raTexto(r[filtros[other]])===raId(other).value));
    raSetOpciones(id,subset.map(r=>r[filtros[id]]));
  }
 }
-function raActualizarPeriodoPrincipal(){const tipo=raId('raFiltroTipo').value;raId('raFiltroPeriodoLabel').firstChild.textContent=tipo==='anio'?'Año':tipo==='mes'?'Mes':'Semana';raRellenarPeriodos('raSemana',tipo,raDatos.map(r=>raPeriodoRegistro(r,tipo)),true);raActualizarFiltrosDependientes();raRender();}
+function raActualizarPeriodoPrincipal(){const tipo=raId('raFiltroTipo').value;raId('raFiltroPeriodoLabel').firstChild.textContent=tipo==='anio'?'Año':tipo==='mes'?'Mes':'Semana';raRellenarPeriodos('raSemana',tipo,raCombined().map(r=>raPeriodoRegistro(r,tipo)),true);raActualizarFiltrosDependientes();raRender();}
 function raCambiarFiltro(){raSeleccion={};raActualizarFiltrosDependientes();raRender();}
-function raFiltrados(){const tipo=raId('raFiltroTipo').value,periodo=raId('raSemana').value;let fields={raPersona:'usuario_id',raProyecto:'proyecto',raActividad:'actividad',raEntregable:'entregable',raCumple:'cumple_objetivo'};return raDatos.filter(r=>(!periodo||raPeriodoRegistro(r,tipo)===periodo)&&Object.entries(fields).every(([id,k])=>!raId(id).value||raTexto(r[k])===raId(id).value)&&Object.entries(raSeleccion).every(([k,v])=>!v||raTexto(r[k])===v));}
+function raFiltrados(){const tipo=raId('raFiltroTipo').value,periodo=raId('raSemana').value;let fields={raPersona:'usuario_id',raProyecto:'proyecto',raActividad:'actividad',raEntregable:'entregable',raCumple:'cumple_objetivo'};return raCombined().filter(r=>(!raId('raOrigen').value||(raId('raOrigen').value==='estimada')===ampHHEs(r))&&(!periodo||raPeriodoRegistro(r,tipo)===periodo)&&Object.entries(fields).every(([id,k])=>!raId(id).value||raTexto(r[k])===raId(id).value)&&Object.entries(raSeleccion).every(([k,v])=>!v||raTexto(r[k])===v));}
 function raAgrupar(rows,key){let m=new Map();rows.forEach(r=>{let k=raTexto(r[key])||'(En blanco)';m.set(k,(m.get(k)||0)+Number(r.horas||0));});return [...m].sort((a,b)=>b[1]-a[1]);}
-function raGrafico(id,type,rows,key){if(raCharts[id])raCharts[id].destroy();let entries=raAgrupar(rows,key);if(type==='line')entries.sort((a,b)=>a[0].localeCompare(b[0]));let labels=entries.map(x=>x[0]),values=entries.map(x=>x[1]);raCharts[id]=new Chart(raId(id),{type,data:{labels,datasets:[{label:'Horas',data:values,backgroundColor:type==='doughnut'?['#1d4ed8','#0891b2','#7c3aed','#db2777','#ea580c','#059669','#64748b']:'#2563eb',borderColor:'#2563eb',borderWidth:type==='line'?2:0,tension:.35,fill:false}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:id==='raChartCumple'?'y':'x',plugins:{legend:{display:type==='doughnut'}},onClick:(ev,els)=>{if(!els.length)return;let v=labels[els[0].index];raSeleccion[key]=raSeleccion[key]===v?'':v;raRender();},scales:type==='doughnut'?{}:{y:{beginAtZero:true}}}});}
+function raGrafico(id,type,rows,key){
+ if(raCharts[id])raCharts[id].destroy();
+ const entries=raAgrupar(rows,key);if(type==='line')entries.sort((a,b)=>a[0].localeCompare(b[0]));
+ const labels=entries.map(x=>x[0]),real=Object.fromEntries(raAgrupar(rows.filter(r=>!ampHHEs(r)),key)),est=Object.fromEntries(raAgrupar(rows.filter(ampHHEs),key));
+ const mk=(label,vals,color)=>({label,data:labels.map(k=>vals[k]||0),backgroundColor:color,borderColor:color,borderWidth:type==='line'?2:0,tension:.35,fill:false});
+ // El gráfico circular usa sectores por proyecto y origen, sin duplicar HH.
+ let actualLabels=labels,datasets=[mk('Reales',real,'#2563eb'),mk('Estimadas',est,'#f59e0b')],groups=labels;
+ if(type==='doughnut'){const parts=labels.flatMap(k=>[{k,origen:'Reales',v:real[k]||0,c:'#2563eb'},{k,origen:'Estimadas',v:est[k]||0,c:'#f59e0b'}]).filter(x=>x.v>0);actualLabels=parts.map(x=>x.k+' · '+x.origen);groups=parts.map(x=>x.k);datasets=[{label:'Consumo HH',data:parts.map(x=>x.v),backgroundColor:parts.map(x=>x.c),borderWidth:1}];}
+ raCharts[id]=new Chart(raId(id),{type,data:{labels:actualLabels,datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true}},onClick:(ev,els)=>{if(!els.length)return;let v=groups[els[0].index];raSeleccion[key]=raSeleccion[key]===v?'':v;raRender();},scales:type==='doughnut'?{}:{x:{stacked:type==='bar'},y:{beginAtZero:true,stacked:type==='bar'}}}});
+}
 function raHoyLocal(){const partes=new Intl.DateTimeFormat('en-US',{timeZone:'America/Monterrey',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v=t=>partes.find(p=>p.type===t)?.value||'';return `${v('year')}-${v('month')}-${v('day')}`;}
 function raSemanaInicio(codigo){const m=/^(\d{2})S(\d{2})$/.exec(codigo||'');if(!m)return null;const y=2000+Number(m[1]),w=Number(m[2]);const jan4=new Date(Date.UTC(y,0,4));const monday=(jan4.getUTCDay()+6)%7;const d=new Date(jan4);d.setUTCDate(d.getUTCDate()-monday+(w-1)*7);return d;}
 function raSemanaCerrada(codigo){const inicio=raSemanaInicio(codigo);if(!inicio)return false;const fin=new Date(inicio);fin.setUTCDate(fin.getUTCDate()+5);return fin.toISOString().slice(0,10)<raHoyLocal();}
 function raEstadoSemana(horas,n,semana){const meta=raHorasSemanaAnio(2000+Number(semana.slice(0,2)));return horas+0.00001>=meta?'COMPLETO':!raSemanaCerrada(semana)?'EN CURSO':n===0?'SIN CAPTURA':'INCOMPLETO';}
-function raGraficoPersonas(rows,people){const id='raChartPersona';if(raCharts[id])raCharts[id].destroy();const values=people.map(e=>({id:e.usuario_id,name:raNombre(e.usuario_id),h:rows.filter(r=>r.usuario_id===e.usuario_id).reduce((a,r)=>a+Number(r.horas||0),0)})).sort((a,b)=>b.h-a.h||a.name.localeCompare(b.name,'es'));raId('raPersonaChartWrap').style.height=Math.max(300,values.length*27+70)+'px';raCharts[id]=new Chart(raId(id),{type:'bar',data:{labels:values.map(x=>x.name),datasets:[{label:'Horas registradas',data:values.map(x=>x.h),backgroundColor:'#2563eb'}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true}},onClick:(ev,els)=>{if(!els.length)return;raId('raPersona').value=values[els[0].index].id;raSeleccion={};raActualizarFiltrosDependientes();raRender();}}});}
+function raGraficoPersonas(rows,people){const id='raChartPersona';if(raCharts[id])raCharts[id].destroy();const values=people.map(e=>({id:e.usuario_id,name:raNombre(e.usuario_id),...ampHHSplit(rows.filter(r=>r.usuario_id===e.usuario_id))})).sort((a,b)=>(b.reales+b.estimadas)-(a.reales+a.estimadas)||a.name.localeCompare(b.name,'es'));raId('raPersonaChartWrap').style.height=Math.max(300,values.length*27+70)+'px';raCharts[id]=new Chart(raId(id),{type:'bar',data:{labels:values.map(x=>x.name),datasets:[{label:'Reales',data:values.map(x=>x.reales),backgroundColor:'#2563eb'},{label:'Estimadas',data:values.map(x=>x.estimadas),backgroundColor:'#f59e0b'}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:true}},scales:{x:{beginAtZero:true,stacked:true},y:{stacked:true}},onClick:(ev,els)=>{if(!els.length)return;raId('raPersona').value=values[els[0].index].id;raSeleccion={};raActualizarFiltrosDependientes();raRender();}}});}
 // Horas reales por entregable, sumadas en centésimas para evitar errores flotantes.
 function raResumenPorEntregable(rows) {
  const mapa = new Map();
  for(const r of rows) {
-  const proyecto = raTexto(r.proyecto), entregable = raTexto(r.entregable);
+  const proyecto = raTexto(r.proyecto), entregable = raTexto(r.entregable)||(ampHHEs(r)?"HH generales estimadas":"");
   if(!entregable) continue;
   const clave = JSON.stringify([proyecto, entregable]);
-  if(!mapa.has(clave)) mapa.set(clave, {proyecto,entregable,asignaciones:0,centimos:0});
+  if(!mapa.has(clave)) mapa.set(clave, {proyecto,entregable,asignaciones:0,centimos:0,reales:0,estimadas:0});
   const item=mapa.get(clave);
-  item.asignaciones++;
+  if(!ampHHEs(r))item.asignaciones++;
+  item[ampHHEs(r)?"estimadas":"reales"]+=Math.round(Number(r.horas||0)*100);
   item.centimos += Math.round(Number(r.horas||0)*100);
  }
  return [...mapa.values()].sort((a,b)=>a.proyecto.localeCompare(b.proyecto,'es')||a.entregable.localeCompare(b.entregable,'es'));
@@ -6925,16 +6955,17 @@ function raRender(){
  const rows=raFiltrados(),tipo=raId('raFiltroTipo').value,periodo=raId('raSemana').value;
  const people=raEmpleados.filter(e=>!raId('raPersona').value||e.usuario_id===raId('raPersona').value);
  raId('raHoras').textContent=rows.reduce((a,r)=>a+Number(r.horas||0),0).toLocaleString('es-MX',{maximumFractionDigits:2})+' h';
- raId('raActivos').textContent=new Set(rows.map(r=>r.usuario_id)).size;
- raId('raRegistros').textContent=rows.length;
+ const originFilter=raId('raOrigen').value;raId('raOrigen').value='';const realRows=raFiltrados().filter(r=>!ampHHEs(r));raId('raOrigen').value=originFilter;const split=ampHHSplit(rows);raId('raHHOrigen').innerHTML=ampHHBreak(split.reales,split.estimadas);
+ raId('raActivos').textContent=new Set(rows.filter(r=>!ampHHEs(r)).map(r=>r.usuario_id)).size;
+ raId('raRegistros').textContent=rows.filter(r=>!ampHHEs(r)).length;
  const presentes=new Set(raDatos.filter(r=>!periodo||raPeriodoRegistro(r,tipo)===periodo).map(r=>r.usuario_id));raId('raSin').textContent=people.filter(e=>!presentes.has(e.usuario_id)).length;
  raGrafico('raChartProyecto','bar',rows,'proyecto');
  raGrafico('raChartSemana','line',rows,'semana');
  raGrafico('raChartDona','doughnut',rows,'proyecto');
- const weeks=tipo==='semana'&&periodo?[periodo]:[...new Set(rows.map(r=>raPeriodoSemana(r.fecha)).filter(Boolean))].sort();
+ const weeks=tipo==='semana'&&periodo?[periodo]:[...new Set(realRows.map(r=>raPeriodoSemana(r.fecha)).filter(Boolean))].sort();
  const control=[];
  for(const w of weeks)for(const e of people){
-  const subset=rows.filter(r=>raPeriodoSemana(r.fecha)===w&&r.usuario_id===e.usuario_id);
+  const subset=realRows.filter(r=>raPeriodoSemana(r.fecha)===w&&r.usuario_id===e.usuario_id);
   const h=subset.reduce((a,r)=>a+Number(r.horas||0),0),n=subset.length;
   control.push({id:e.usuario_id,w,h,n,estado:raEstadoSemana(h,n,w)});
  }
@@ -6942,21 +6973,21 @@ function raRender(){
  const counts=estados.map(x=>control.filter(r=>r.estado===x).length);
  if(raCharts.raChartCumple)raCharts.raChartCumple.destroy();
  raCharts.raChartCumple=new Chart(raId('raChartCumple'),{type:'bar',data:{labels:estados,datasets:[{label:'Personas / semanas',data:counts,backgroundColor:['#16a34a','#f59e0b','#dc2626','#2563eb']}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{beginAtZero:true}}}});
- raGraficoPersonas(rows,people);
+ raGraficoPersonas(rows,raReportPeople().filter(e=>!raId('raPersona').value||e.usuario_id===raId('raPersona').value));
  raId('raControl').innerHTML=control.slice(0,5000).map(x=>'<tr data-user="'+raEsc(x.id)+'" data-week="'+raEsc(x.w)+'"><td>'+raEsc(raNombre(x.id))+'</td><td>'+raEsc(x.w)+'</td><td>'+x.h.toFixed(2)+'</td><td>'+x.n+'</td><td>'+raEsc(x.estado)+'</td></tr>').join('')||'<tr><td colspan="5">Sin semanas disponibles</td></tr>';
  const agrupados = raResumenPorEntregable(rows);
- raId('raEntregablesAcumulados').innerHTML=agrupados.slice(0,3000).map(x=>'<tr><td>'+raEsc(x.proyecto)+'</td><td>'+raEsc(x.entregable)+'</td><td>'+x.asignaciones+'</td><td>'+(x.centimos/100).toFixed(2)+' h</td></tr>').join('')||'<tr><td colspan="4">Sin entregables asociados para los filtros seleccionados</td></tr>';
- raId('raDetalle').innerHTML=rows.slice(0,1500).map(r=>'<tr><td>'+raEsc(r.fecha)+'</td><td>'+raEsc(raNombre(r.usuario_id))+'</td><td>'+raEsc(raPeriodoSemana(r.fecha))+'</td><td>'+raEsc(r.proyecto)+'</td><td>'+raEsc(r.actividad)+'</td><td>'+raEsc(r.entregable)+'</td><td>'+Number(r.horas||0).toFixed(2)+'</td><td>'+raEsc(r.cumple_objetivo)+'</td></tr>').join('');
+ raId('raEntregablesAcumulados').innerHTML=agrupados.slice(0,3000).map(x=>'<tr><td>'+raEsc(x.proyecto)+'</td><td>'+raEsc(x.entregable)+'</td><td>'+x.asignaciones+'</td><td>'+(x.centimos/100).toFixed(2)+' h'+ampHHBreak(x.reales/100,x.estimadas/100)+'</td></tr>').join('')||'<tr><td colspan="4">Sin entregables asociados para los filtros seleccionados</td></tr>';
+ raId('raDetalle').innerHTML=rows.slice().sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))||Number(ampHHEs(b))-Number(ampHHEs(a))).slice(0,1500).map(r=>'<tr'+(ampHHEs(r)?' class="amp-hh-est-row"':'')+'><td>'+raEsc(r.fecha)+'</td><td>'+raEsc(raNombre(r.usuario_id))+'</td><td>'+raEsc(raPeriodoSemana(r.fecha))+'</td><td>'+raEsc(r.proyecto)+'</td><td>'+raEsc(r.actividad)+'</td><td>'+raEsc(r.entregable)+'</td><td>'+'<span class="'+(ampHHEs(r)?'amp-hh-est':'amp-hh-real')+'">'+Number(r.horas||0).toFixed(2)+'</span></td><td>'+ (ampHHEs(r)?'Estimada · no es captura':'Real · '+raEsc(r.cumple_objetivo))+'</td></tr>').join('');
 }
 
-function raLimpiar(){['raSemana','raPersona','raProyecto','raActividad','raEntregable','raCumple'].forEach(id=>raId(id).value='');raSeleccion={};raActualizarFiltrosDependientes();raRender();}
+function raLimpiar(){['raSemana','raPersona','raProyecto','raActividad','raEntregable','raCumple','raOrigen'].forEach(id=>raId(id).value='');raSeleccion={};raActualizarFiltrosDependientes();raRender();}
 function raExportar(){
  const filtrados=raFiltrados();
- const rows=filtrados.map(r=>({...r,nombre:raNombre(r.usuario_id)}));
+ const rows=filtrados.map(r=>({...r,nombre:raNombre(r.usuario_id),origen:ampHHEs(r)?'Estimada':'Real'}));
  if(!rows.length)return alert('No hay registros para exportar');
  const wb=XLSX.utils.book_new();
  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Horas filtradas');
- const resumen=raResumenPorEntregable(filtrados).map(x=>({Proyecto:x.proyecto,Entregable:x.entregable,Asignaciones:x.asignaciones,'Horas acumuladas':x.centimos/100}));
+ const resumen=raResumenPorEntregable(filtrados).map(x=>({Proyecto:x.proyecto,Entregable:x.entregable,Asignaciones:x.asignaciones,'HH reales':x.reales/100,'HH estimadas':x.estimadas/100,'Horas acumuladas':x.centimos/100}));
  XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(resumen.length?resumen:[{'Sin entregables':'Sin registros asociados'}]),'Horas por entregable');
  XLSX.writeFile(wb,'AMP_resumen_horas.xlsx');
 }
@@ -7025,7 +7056,7 @@ const ipHorasSemana=y=>y>=2030?40:y===2029?42:y===2028?44:y===2027?46:48;
 function ipCapacidadMes(m){const y=Number(m.slice(0,4)),mo=Number(m.slice(5,7));return ipHorasSemana(y)*new Date(y,mo,0).getDate()/7;}
 function ipMesesEntre(a,b){if(!a||!b||a>b)return [];let out=[],[y,m]=a.split('-').map(Number);for(let n=0;n<240&&`${y}-${String(m).padStart(2,'0')}`<=b;n++){out.push(`${y}-${String(m).padStart(2,'0')}`);if(++m>12){m=1;y++;}}return out;}
 async function ipPermiso(){if(!usuarioActual){ipPuedeVer=false;ipEsAdmin=false;ipEl('tabIndicadores').style.display='none';return;}try{const {data,error}=await supabaseClient.rpc('amp_indicadores_acceso');if(error)throw error;ipPuedeVer=!!data?.permitido;ipEsAdmin=!!data?.admin;}catch(e){ipPuedeVer=false;ipEsAdmin=false;console.warn('Indicadores sin permisos configurados:',e.message);}ipEl('tabIndicadores').style.display=ipPuedeVer?'inline-flex':'none';}
-async function ipCargar(){if(!ipPuedeVer)return;ipEl('ipEstado').textContent='Cargando datos y catálogo autorizados...';try{const {data,error}=await supabaseClient.rpc('amp_indicadores_datos');if(error)throw error;ipDatos=data?.horas||[];ipProyectos=data?.proyectos||[];ipCatalogo=data?.entregables||[];ipPlanes=data?.planes||[];ipHistoria=data?.historial||[];ipUsuarios=data?.usuarios||[];ipEsAdmin=!!data?.admin;ipEl('ipAdmin').style.display=ipEsAdmin?'block':'none';if(typeof window.ampMetaCargarPersonas==='function')await window.ampMetaCargarPersonas();await ipCargarCriterios();if(typeof window.ampHitosGlobalCargar==='function')await window.ampHitosGlobalCargar();if(typeof window.ampHitosCargar==='function')await window.ampHitosCargar();ipPoblar();ipRender();ipEl('ipEstado').textContent=`${ipDatos.length} capturas y ${ipCatalogo.length} entregables autorizados. Meta: 21 horas por entregable.`;}catch(e){ipEl('ipEstado').textContent='No se pudieron cargar indicadores: '+e.message+'. Ejecuta el SQL de instalación y comprueba los permisos.';}}
+async function ipCargar(){if(!ipPuedeVer)return;ipEl('ipEstado').textContent='Cargando datos y catálogo autorizados...';try{const {data,error}=await supabaseClient.rpc('amp_indicadores_datos');if(error)throw error;const est=await ampHHFetch('indicadores');ipEstimadasError=est.error;ipDatos=[...(data?.horas||[]),...est.rows];ipProyectos=data?.proyectos||[];ipCatalogo=data?.entregables||[];ipPlanes=data?.planes||[];ipHistoria=data?.historial||[];ipUsuarios=data?.usuarios||[];ipEsAdmin=!!data?.admin;ipEl('ipAdmin').style.display=ipEsAdmin?'block':'none';if(typeof window.ampMetaCargarPersonas==='function')await window.ampMetaCargarPersonas();await ipCargarCriterios();if(typeof window.ampHitosGlobalCargar==='function')await window.ampHitosGlobalCargar();if(typeof window.ampHitosCargar==='function')await window.ampHitosCargar();ipPoblar();ipRender();ipEl('ipEstado').textContent=`${ipDatos.filter(r=>!ampHHEs(r)).length} capturas reales · ${est.rows.length} partidas estimadas aprobadas · ${ipCatalogo.length} entregables autorizados. Meta: 21 h/entregable.`+(est.error?' ⚠ No se pudieron cargar las estimadas; totales parciales. '+est.error:'');}catch(e){ipEl('ipEstado').textContent='No se pudieron cargar indicadores: '+e.message+'. Ejecuta el SQL de instalación y comprueba los permisos.';}}
 
 /* Selector visual sincronizado con la selección múltiple nativa que usan los indicadores. */
 let ipInformePoblado=false;
@@ -7062,11 +7093,11 @@ function ipInformeAbrir(cerrar){
 }
 function ipPoblar(){const proyectos=[...new Set([...ipProyectos,...ipCatalogo.map(x=>x.proyecto),...ipDatos.map(x=>x.proyecto),...ipPlanes.map(x=>x.proyecto)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'es'));for(const id of ['ipProyecto','ipAdminProyecto','ipPermProyecto']){const el=ipEl(id),old=el.value;el.innerHTML=(id==='ipProyecto'&&ipEsAdmin?'<option value="">Departamento completo</option>':'')+proyectos.map(p=>`<option value="${ipHtml(p)}">${ipHtml(p)}</option>`).join('');if([...el.options].some(o=>o.value===old))el.value=old;}const informe=ipEl('ipInformeProyecto'),seleccionados=[...informe.selectedOptions].map(o=>o.value);informe.innerHTML=proyectos.map(p=>`<option value="${ipHtml(p)}">${ipHtml(p)}</option>`).join('');[...informe.options].forEach(o=>o.selected=ipInformePoblado?seleccionados.includes(o.value):true);ipInformePoblado=true;ipInformeActualizarSelector();const cp=ipEl('ipConfigProyecto'),oldcp=cp.value;cp.innerHTML=proyectos.map(p=>`<option value="${ipHtml(p)}">${ipHtml(p)}</option>`).join('');if(proyectos.includes(oldcp))cp.value=oldcp;ipConfigRender();ipEl('ipPermEmpleado').innerHTML='<option value="">Seleccionar empleado</option>'+ipUsuarios.map(u=>`<option value="${ipHtml(u.id)}">${ipHtml(u.nombre)} · ${ipHtml(u.correo)}</option>`).join('');const meses=[...new Set(ipDatos.map(ipMes).filter(Boolean))].sort();if(meses.length){if(!ipEl('ipDesde').value)ipEl('ipDesde').value=meses[0];if(!ipEl('ipHasta').value)ipEl('ipHasta').value=meses[meses.length-1];if(!ipEl('ipInformeMes').value)ipEl('ipInformeMes').value=meses[meses.length-1];}ipAdminRender();}
 function ipFiltrado(){const p=ipEl('ipProyecto').value,modo=ipEl('ipModo').value,a=ipEl('ipDesde').value,b=modo==='mes'?a:ipEl('ipHasta').value;const rows=ipDatos.filter(r=>(!p||r.proyecto===p)&&(modo==='total'||(ipMes(r)>=a&&ipMes(r)<=b)));const proy=[...new Set([...ipProyectos,...ipCatalogo.map(x=>x.proyecto),...ipDatos.map(x=>x.proyecto),...ipPlanes.map(x=>x.proyecto)].filter(x=>!p||x===p))];return {rows,proy,modo,a,b};}
-function ipStats(rows,proyecto,alcance,capacidad){const rr=rows.filter(r=>r.proyecto===proyecto),direct=rr.filter(r=>ipTipo(r)&&ipClean(r.entregable)),horas=rr.reduce((s,r)=>s+ipNum(r.horas),0),hDirect=direct.reduce((s,r)=>s+ipNum(r.horas),0),trabajados=new Set(direct.map(r=>ipUpper(r.entregable))).size,fechas=rr.map(r=>r.fecha).sort();return {proyecto,alcance,trabajados,horas,hDirect,indirect:horas-hDirect,alc:alcance?horas/alcance:null,trab:trabajados?horas/trabajados:null,fuerza:capacidad?horas/capacidad:null,primera:fechas[0]||'—',ultima:fechas[fechas.length-1]||'—'};}
+function ipStats(rows,proyecto,alcance,capacidad){const rr=rows.filter(r=>r.proyecto===proyecto),direct=rr.filter(r=>!ampHHEs(r)&&ipTipo(r)&&ipClean(r.entregable)),horas=rr.reduce((s,r)=>s+ipNum(r.horas),0),hDirect=direct.reduce((s,r)=>s+ipNum(r.horas),0),split=ampHHSplit(rr),trabajados=new Set(direct.map(r=>ipUpper(r.entregable))).size,fechas=rr.map(r=>r.fecha).sort();return {proyecto,alcance,trabajados,horas,reales:split.reales,estimadas:split.estimadas,hDirect,indirect:split.reales-hDirect,alc:alcance?horas/alcance:null,trab:trabajados?horas/trabajados:null,fuerza:capacidad?split.reales/capacidad:null,primera:fechas[0]||'—',ultima:fechas[fechas.length-1]||'—'};}
 function ipKpi(label,value,sub=''){return `<div class="ip-kpi"><small>${ipHtml(label)}</small><strong>${ipHtml(value)}</strong><span>${ipHtml(sub)}</span></div>`;}
-function ipRender(){if(!ipPuedeVer)return;const {rows,proy,modo,a,b}=ipFiltrado();const allMonths=[...new Set(rows.map(ipMes).filter(Boolean))].sort();const months=modo==='total'?(allMonths.length?ipMesesEntre(allMonths[0],allMonths[allMonths.length-1]):[]):ipMesesEntre(a,b),capacity=months.reduce((s,m)=>s+ipCapacidadMes(m),0);const cat=ipCatalogo.filter(e=>proy.includes(e.proyecto));const stats=proy.map(p=>ipStats(rows,p,new Set(cat.filter(e=>e.proyecto===p).map(e=>ipUpper(e.nombre))).size,capacity));ipVista=stats;const hrs=stats.reduce((s,x)=>s+x.horas,0),dir=stats.reduce((s,x)=>s+x.hDirect,0),ind=hrs-dir,alc=stats.reduce((s,x)=>s+x.alcance,0),trab=stats.reduce((s,x)=>s+x.trabajados,0);const fte=capacity?hrs/capacity:null;const planHoras=alc*21;const allDates=rows.map(r=>r.fecha).sort();const planes=ipPlanes.filter(p=>proy.includes(p.proyecto));const need=planes.length===1&&ipNum(planes[0].meses_actuales)>0?planHoras/(ipNum(planes[0].meses_actuales)*208):null;ipEl('ipKpis').innerHTML=[ipKpi('Entregables del alcance',ipFmt(alc,0),'Únicos, sin duplicar emisiones'),ipKpi('Entregables trabajados',ipFmt(trab,0),'Suma por proyecto; no duplicados'),ipKpi('Horas totales',ipFmt(hrs)+' h','Meta del alcance: '+ipFmt(planHoras)+' h'),ipKpi('Horas por entregable planeado',alc?ipFmt(hrs/alc)+' h':'—','Horas registradas ÷ todos los entregables previstos; 0 h si todavía no hay capturas'),ipKpi('Horas por entregable con actividad',trab?ipFmt(hrs/trab)+' h':'—','Horas registradas ÷ entregables con captura; no equivale al tiempo individual real'),ipKpi('Horas sin entregable asociado',ipFmt(ind)+' h',hrs?ipFmt(ind/hrs*100)+'% de las horas; no implica improductividad':'Sin horas capturadas'),ipKpi('Personal equivalente de jornada completa',fte===null?'—':ipFmt(fte)+' personas','Horas capturadas ÷ capacidad laboral del período; no es el número de empleados'),ipKpi('Consumo del presupuesto',planHoras?ipFmt(hrs/planHoras*100)+'%':'—','Meta 21 h × alcance'),ipKpi('Primera / última captura',allDates.length?allDates[0]+' / '+allDates[allDates.length-1]:'—','Fechas de las horas seleccionadas'),ipKpi('Personal objetivo planificado',need===null?'—':ipFmt(need)+' personas',planes.length===1?'Usa duración actualizada; aproximación 2026':'Disponible al seleccionar un proyecto')].join('');ipEl('ipNota').textContent='Las horas sin entregable, incluidas capturas PLANOS/SUBMITTALS/MEMORIAS/AS BUILT sin código, se clasifican como indirectas. Las revisiones del mismo código no duplican el alcance. El indicador mensual sobre alcance mide consumo de presupuesto, no entregables terminados. Los meses sin capturas muestran cero. La fuerza de trabajo equivale a horas capturadas / capacidad de jornada del período (sin descontar vacaciones ni festivos).';
-const meses=months.map(m=>{const rr=rows.filter(r=>ipMes(r)===m),tot=rr.reduce((s,r)=>s+ipNum(r.horas),0),dd=rr.filter(r=>ipTipo(r)&&ipClean(r.entregable)).reduce((s,r)=>s+ipNum(r.horas),0),tt=proy.reduce((s,p)=>s+new Set(rr.filter(r=>r.proyecto===p&&ipTipo(r)&&ipClean(r.entregable)).map(r=>ipUpper(r.entregable))).size,0);return {mes:m,total:tot,directo:dd,indirecto:tot-dd,trabajados:tt,alc:alc?tot/alc:null,trab:tt?tot/tt:null,fte:tot/ipCapacidadMes(m)};});ipEl('ipMeses').innerHTML=meses.map(m=>`<tr><td>${ipHtml(m.mes)}</td><td>${ipFmt(m.total)}</td><td>${ipFmt(m.directo)}</td><td>${ipFmt(m.indirecto)}</td><td>${m.trabajados}</td><td>${m.alc===null?'—':ipFmt(m.alc)}</td><td>${m.trab===null?'—':ipFmt(m.trab)}</td><td>${ipFmt(m.fte)}</td></tr>`).join('')||'<tr><td colspan="8">Sin capturas en el período</td></tr>';ipEl('ipProyectos').innerHTML=stats.map(x=>`<tr data-proyecto="${ipHtml(x.proyecto)}" class="${ipEl('ipProyecto').value===x.proyecto?'ip-selected':''}" title="Seleccionar proyecto y actualizar indicadores"><td>${ipHtml(x.proyecto)}</td><td>${x.alcance}</td><td>${x.trabajados}</td><td>${ipFmt(x.hDirect)}</td><td>${ipFmt(x.indirect)}</td><td>${ipFmt(x.horas)}</td><td>${x.alc===null?'—':ipFmt(x.alc)}</td><td>${x.trab===null?'—':ipFmt(x.trab)}</td><td>${x.fuerza===null?'—':ipFmt(x.fuerza)}</td><td>${ipHtml(x.primera)}</td><td>${ipHtml(x.ultima)}</td></tr>`).join('')||'<tr><td colspan="11">Sin proyectos disponibles</td></tr>';
-ipInformeRender();if(typeof Chart!=='undefined'){for(const id of ['ipChartMes','ipChartHoras']){if(ipGraficas[id])ipGraficas[id].destroy();}ipGraficas.ipChartMes=new Chart(ipEl('ipChartMes'),{type:'line',data:{labels:meses.map(m=>m.mes),datasets:[{label:'h / entregable de alcance',data:meses.map(m=>m.alc),borderColor:'#2563eb',tension:.25},{label:'Meta 21 h (presupuesto total)',data:meses.map(()=>21),borderColor:'#dc2626',borderDash:[6,5],pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false}});ipGraficas.ipChartHoras=new Chart(ipEl('ipChartHoras'),{type:ipEl('ipGraficaTipo').value,data:{labels:meses.map(m=>m.mes),datasets:[{label:'Directas',data:meses.map(m=>m.directo),backgroundColor:'#2563eb'},{label:'Indirectas',data:meses.map(m=>m.indirecto),backgroundColor:'#f59e0b'}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:false},y:{stacked:false}}}});}}
+function ipRender(){if(!ipPuedeVer)return;const {rows,proy,modo,a,b}=ipFiltrado();const allMonths=[...new Set(rows.map(ipMes).filter(Boolean))].sort();const months=modo==='total'?(allMonths.length?ipMesesEntre(allMonths[0],allMonths[allMonths.length-1]):[]):ipMesesEntre(a,b),capacity=months.reduce((s,m)=>s+ipCapacidadMes(m),0);const cat=ipCatalogo.filter(e=>proy.includes(e.proyecto));const stats=proy.map(p=>ipStats(rows,p,new Set(cat.filter(e=>e.proyecto===p).map(e=>ipUpper(e.nombre))).size,capacity));ipVista=stats;const hrs=stats.reduce((s,x)=>s+x.horas,0),dir=stats.reduce((s,x)=>s+x.hDirect,0),ind=stats.reduce((s,x)=>s+x.indirect,0),alc=stats.reduce((s,x)=>s+x.alcance,0),trab=stats.reduce((s,x)=>s+x.trabajados,0);const fte=capacity?ampHHSplit(rows).reales/capacity:null;const planHoras=alc*21;const allDates=rows.map(r=>r.fecha).sort();const planes=ipPlanes.filter(p=>proy.includes(p.proyecto));const need=planes.length===1&&ipNum(planes[0].meses_actuales)>0?planHoras/(ipNum(planes[0].meses_actuales)*208):null;ipEl('ipKpis').innerHTML=[ipKpi('Entregables del alcance',ipFmt(alc,0),'Únicos, sin duplicar emisiones'),ipKpi('Entregables trabajados',ipFmt(trab,0),'Suma por proyecto; no duplicados'),ipKpi('Consumo total',ipFmt(hrs)+' h','Meta del alcance: '+ipFmt(planHoras)+' h')+ampHHBreak(ampHHSplit(rows).reales,ampHHSplit(rows).estimadas),ipKpi('Horas por entregable planeado',alc?ipFmt(hrs/alc)+' h':'—','Horas registradas ÷ todos los entregables previstos; 0 h si todavía no hay capturas'),ipKpi('Horas por entregable con actividad',trab?ipFmt(hrs/trab)+' h':'—','Horas registradas ÷ entregables con captura; no equivale al tiempo individual real'),ipKpi('Horas sin entregable asociado',ipFmt(ind)+' h',hrs?ipFmt(ind/hrs*100)+'% de las horas; no implica improductividad':'Sin horas capturadas'),ipKpi('Personal equivalente de jornada completa',capacity?ipFmt(ampHHSplit(rows).reales/capacity)+' personas':'—','Horas reales ÷ capacidad laboral del período; no es el número de empleados'),ipKpi('Consumo del presupuesto',planHoras?ipFmt(hrs/planHoras*100)+'%':'—','Meta 21 h × alcance'),ipKpi('Primera / última captura',allDates.length?allDates[0]+' / '+allDates[allDates.length-1]:'—','Fechas de las horas seleccionadas'),ipKpi('Personal objetivo planificado',need===null?'—':ipFmt(need)+' personas',planes.length===1?'Usa duración actualizada; aproximación 2026':'Disponible al seleccionar un proyecto')].join('');ipEl('ipNota').textContent='El consumo considera HH reales más las estimadas aprobadas en Entregables; las directas e indirectas se refieren a capturas reales. Las horas sin entregable, incluidas capturas PLANOS/SUBMITTALS/MEMORIAS/AS BUILT sin código, se clasifican como indirectas. Las revisiones del mismo código no duplican el alcance. El indicador mensual sobre alcance mide consumo de presupuesto, no entregables terminados. Los meses sin capturas muestran cero. La fuerza de trabajo equivale a horas capturadas / capacidad de jornada del período (sin descontar vacaciones ni festivos).';
+const meses=months.map(m=>{const rr=rows.filter(r=>ipMes(r)===m),tot=rr.reduce((s,r)=>s+ipNum(r.horas),0),dd=rr.filter(r=>!ampHHEs(r)&&ipTipo(r)&&ipClean(r.entregable)).reduce((s,r)=>s+ipNum(r.horas),0),tt=proy.reduce((s,p)=>s+new Set(rr.filter(r=>r.proyecto===p&&ipTipo(r)&&ipClean(r.entregable)).map(r=>ipUpper(r.entregable))).size,0);const sp=ampHHSplit(rr);return {mes:m,total:tot,reales:sp.reales,estimadas:sp.estimadas,directo:dd,indirecto:sp.reales-dd,trabajados:tt,alc:alc?tot/alc:null,trab:tt?tot/tt:null,fte:sp.reales/ipCapacidadMes(m)};});ipEl('ipMeses').innerHTML=meses.map(m=>`<tr><td>${ipHtml(m.mes)}</td><td>${ipFmt(m.total)}${ampHHBreak(m.reales,m.estimadas)}</td><td>${ipFmt(m.directo)}</td><td>${ipFmt(m.indirecto)}</td><td>${m.trabajados}</td><td>${m.alc===null?'—':ipFmt(m.alc)}</td><td>${m.trab===null?'—':ipFmt(m.trab)}</td><td>${ipFmt(m.fte)}</td></tr>`).join('')||'<tr><td colspan="8">Sin capturas en el período</td></tr>';ipEl('ipProyectos').innerHTML=stats.map(x=>`<tr data-proyecto="${ipHtml(x.proyecto)}" class="${ipEl('ipProyecto').value===x.proyecto?'ip-selected':''}" title="Seleccionar proyecto y actualizar indicadores"><td>${ipHtml(x.proyecto)}</td><td>${x.alcance}</td><td>${x.trabajados}</td><td>${ipFmt(x.hDirect)}</td><td>${ipFmt(x.indirect)}</td><td>${ipFmt(x.horas)}${ampHHBreak(x.reales,x.estimadas)}</td><td>${x.alc===null?'—':ipFmt(x.alc)}</td><td>${x.trab===null?'—':ipFmt(x.trab)}</td><td>${x.fuerza===null?'—':ipFmt(x.fuerza)}</td><td>${ipHtml(x.primera)}</td><td>${ipHtml(x.ultima)}</td></tr>`).join('')||'<tr><td colspan="11">Sin proyectos disponibles</td></tr>';
+ipInformeRender();if(typeof Chart!=='undefined'){for(const id of ['ipChartMes','ipChartHoras']){if(ipGraficas[id])ipGraficas[id].destroy();}ipGraficas.ipChartMes=new Chart(ipEl('ipChartMes'),{type:'line',data:{labels:meses.map(m=>m.mes),datasets:[{label:'h / entregable de alcance',data:meses.map(m=>m.alc),borderColor:'#2563eb',tension:.25},{label:'Meta 21 h (presupuesto total)',data:meses.map(()=>21),borderColor:'#dc2626',borderDash:[6,5],pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false}});ipGraficas.ipChartHoras=new Chart(ipEl('ipChartHoras'),{type:ipEl('ipGraficaTipo').value,data:{labels:meses.map(m=>m.mes),datasets:[{label:'Reales',data:meses.map(m=>m.reales),backgroundColor:'#2563eb',borderColor:'#2563eb'},{label:'Estimadas',data:meses.map(m=>m.estimadas),backgroundColor:'#f59e0b',borderColor:'#f59e0b'}]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{stacked:false},y:{stacked:false}}}});}}
 function ipPeriodoIncluye(r,tipo,fecha){const f=ipClean(r.fecha).slice(0,10);if(tipo==='anio')return f.slice(0,4)===fecha;if(tipo==='mes')return f.slice(0,7)===fecha;if(!/^\d{4}-W\d{2}$/.test(fecha)||!/^\d{4}-\d{2}-\d{2}$/.test(f))return false;const [y,w]=fecha.split('-W').map(Number),d=new Date(Date.UTC(y,0,4));d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7+(w-1)*7);const x=new Date(f+'T00:00:00Z'),fin=new Date(d);fin.setUTCDate(d.getUTCDate()+7);return x>=d&&x<fin;}
 function ipConfigVigente(p,mes){return ipCriterios.filter(c=>ipUpper(c.proyecto)===ipUpper(p)&&c.desde<=mes).sort((a,b)=>b.desde.localeCompare(a.desde))[0]||null;}
 function ipExclusionVigente(mes){return ipExclusiones.filter(x=>x.desde<=mes).sort((a,b)=>b.desde.localeCompare(a.desde))[0]||{proyectos:['INTERNO AMP','APOYO AJP'],actividades:['VACACIONES','ASUETO','PERMISOS']};}
@@ -7074,7 +7105,7 @@ function ipAlcanceVigente(p,mes){const catalogo=[...new Set(ipCatalogo.filter(e=
 function ipInformeRender(){const tipo=ipEl('ipInformeTipo').value,fecha=ipEl('ipInformeMes').value,proys=[...ipEl('ipInformeProyecto').selectedOptions].map(o=>o.value),fechaValida=tipo==='anio'?/^\d{4}$/.test(fecha):tipo==='semana'?/^\d{4}-W\d{2}$/.test(fecha):/^\d{4}-\d{2}$/.test(fecha);const rows=fechaValida?ipDatos.filter(r=>proys.some(p=>ipUpper(p)===ipUpper(r.proyecto))&&ipPeriodoIncluye(r,tipo,fecha)):[];const total=rows.reduce((a,r)=>a+ipNum(r.horas),0),directas=rows.filter(r=>ipTipo(r)&&ipClean(r.entregable)).reduce((a,r)=>a+ipNum(r.horas),0);const meses=tipo==='anio'?Array.from({length:12},(_,i)=>`${fecha}-${String(i+1).padStart(2,'0')}`):tipo==='semana'?(()=>{const [y,w]=fecha.split('-W').map(Number),d=new Date(Date.UTC(y,0,4));d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7+(w-1)*7);return [...new Set(Array.from({length:7},(_,i)=>{const z=new Date(d);z.setUTCDate(z.getUTCDate()+i);return z.toISOString().slice(0,7)}))]})():[fecha];let horasValidas=0,alcancePonderado=0;const porMes=[];for(const mes of meses){const ex=ipExclusionVigente(mes),pp=proys.filter(p=>!ex.proyectos.some(x=>ipUpper(x)===ipUpper(p)));const mRows=rows.filter(r=>ipMes(r)===mes&&!ex.proyectos.some(x=>ipUpper(x)===ipUpper(r.proyecto))&&!ex.actividades.some(x=>ipUpper(x)===ipUpper(r.actividad)));const h=mRows.reduce((a,r)=>a+ipNum(r.horas),0),n=pp.reduce((a,p)=>a+ipAlcanceVigente(p,mes),0);horasValidas+=h;porMes.push({mes,h,n});alcancePonderado+=n;}
 // Para períodos con cambios de alcance, el denominador se pondera por los días de cada mes dentro del período.
 let alcance=0;if(tipo==='mes')alcance=porMes[0]?.n||0;else if(tipo==='anio')alcance=porMes.reduce((a,x)=>a+x.n,0)/12;else alcance=porMes.reduce((a,x)=>a+x.n,0)/Math.max(1,porMes.length);
-const promedio=alcance?ipFmt(horasValidas/alcance)+' h':'No disponible',nombre=proys.length===1?proys[0]:`${proys.length} proyectos`,periodo=tipo==='anio'?'año':tipo==='semana'?'semana':'mes';ipEl('ipInformeKpis').innerHTML=[ipKpi('Horas totales registradas',ipFmt(total)+' h','Todas las capturas de los proyectos seleccionados'),ipKpi('Horas válidas para productividad',ipFmt(horasValidas)+' h','Sin actividades ni proyectos excluidos'),ipKpi('Horas directas a entregables',ipFmt(directas)+' h','Capturas asociadas a entregables; incluye las excluidas en el total directo'),ipKpi('Entregables vigentes',ipFmt(alcance,alcance%1?2:0),'Alcance configurado según vigencia; promedio ponderado si cambió'),ipKpi('Promedio por entregable vigente',promedio,'Horas válidas ÷ entregables vigentes')].join('');const mensaje=`RESUMEN DE HORAS Y ENTREGABLES\nPeríodo: ${fecha} (${periodo})\nProyectos: ${proys.join(', ')}\nHoras totales: ${ipFmt(total)} h\nHoras válidas para productividad: ${ipFmt(horasValidas)} h\nHoras directas a entregables: ${ipFmt(directas)} h\nEntregables vigentes: ${ipFmt(alcance)}\nPromedio: ${promedio}\nSe excluyen proyectos y actividades según configuración vigente.`;ipEl('ipCopiarInforme').dataset.texto=mensaje;ipEl('ipInformeTexto').textContent=`${nombre} · ${fecha}: ${ipFmt(total)} h totales, ${ipFmt(horasValidas)} h válidas y ${ipFmt(directas)} h directas. Promedio ${promedio}. El promedio distribuye las horas válidas entre el alcance vigente; no mide horas reales individuales.`;const e=ipExclusionVigente(meses[meses.length-1]||'9999-12');ipEl('ipInformeExclusiones').textContent='Exclusiones vigentes al cierre: proyectos '+(e.proyectos.join(', ')||'ninguno')+' · actividades '+(e.actividades.join(', ')||'ninguna')+'.';;if(typeof ampMetaRender === "function")ampMetaRender();}
+const promedio=alcance?ipFmt(horasValidas/alcance)+' h':'No disponible',nombre=proys.length===1?proys[0]:`${proys.length} proyectos`,periodo=tipo==='anio'?'año':tipo==='semana'?'semana':'mes';ipEl('ipInformeKpis').innerHTML=[ipKpi('Consumo total',ipFmt(total)+' h','Horas reales más estimadas de los proyectos seleccionados')+ampHHBreak(ampHHSplit(rows).reales,ampHHSplit(rows).estimadas),ipKpi('Horas válidas para productividad',ipFmt(horasValidas)+' h','Sin actividades ni proyectos excluidos'),ipKpi('Horas directas a entregables',ipFmt(directas)+' h','Capturas asociadas a entregables; incluye las excluidas en el total directo'),ipKpi('Entregables vigentes',ipFmt(alcance,alcance%1?2:0),'Alcance configurado según vigencia; promedio ponderado si cambió'),ipKpi('Promedio por entregable vigente',promedio,'Horas válidas ÷ entregables vigentes')].join('');const mensaje=`RESUMEN DE HORAS Y ENTREGABLES\nPeríodo: ${fecha} (${periodo})\nProyectos: ${proys.join(', ')}\nHoras totales: ${ipFmt(total)} h (reales ${ipFmt(ampHHSplit(rows).reales)} h, estimadas ${ipFmt(ampHHSplit(rows).estimadas)} h)\nHoras válidas para productividad: ${ipFmt(horasValidas)} h\nHoras directas a entregables: ${ipFmt(directas)} h\nEntregables vigentes: ${ipFmt(alcance)}\nPromedio: ${promedio}\nSe excluyen proyectos y actividades según configuración vigente.`;ipEl('ipCopiarInforme').dataset.texto=mensaje;ipEl('ipInformeTexto').textContent=`${nombre} · ${fecha}: ${ipFmt(total)} h totales, ${ipFmt(horasValidas)} h válidas y ${ipFmt(directas)} h directas. Promedio ${promedio}. El promedio distribuye las horas válidas entre el alcance vigente; no mide horas reales individuales.`;const e=ipExclusionVigente(meses[meses.length-1]||'9999-12');ipEl('ipInformeExclusiones').textContent='Exclusiones vigentes al cierre: proyectos '+(e.proyectos.join(', ')||'ninguno')+' · actividades '+(e.actividades.join(', ')||'ninguna')+'.';;if(typeof ampMetaRender === "function")ampMetaRender();}
 function ipInformeTipoCambiar(){
  const tipo=ipEl('ipInformeTipo').value,el=ipEl('ipInformeMes'),actual=el.value;
  let fecha=new Date(),mesActual=`${fecha.getFullYear()}-${String(fecha.getMonth()+1).padStart(2,'0')}`;
@@ -7129,6 +7160,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
   const actividadesDirectasAntiguas=new Set(['PLANOS','SUBMITTALS','MEMORIAS','AS BUILT']);
   // Consulta la regla central de la pestaña Administración siempre que esté cargada.
   function esDirecta(r){
+    if(ampHHEs(r))return entregableOk(r.entregable);
     if(!entregableOk(r.entregable)||esIndirectaActividad(r.actividad))return false;
     const lista=typeof actividades!=='undefined'&&Array.isArray(actividades)?actividades:[];
     const regla=lista.find(x=>key(x.nombre)===key(r.actividad));
@@ -7257,11 +7289,12 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     const historicos=typeof ipDatos==='undefined'?[]:ipDatos.filter(r=>key(r.proyecto)===key(p.nombre)&&texto(r.fecha).slice(0,10)>=inicio&&texto(r.fecha).slice(0,10)<=cierre&&noExcluidaHistorica(r));
     const mapa=repartir(historicos,[p.nombre]).get(key(p.nombre));
     const n=p.entregables.size;
-    const reales=n?(mapa.horas-mapa.pendientes):0;
+    const reales=n?(mapa.horas-mapa.pendientes-mapa.estimadas):0;
+    const estimadas=n?mapa.estimadas:0,promedioEstimado=n?estimadas/n:null;
     const promedioReal=n?reales/n:null;
-    const equivalente=n&&!antes&&cfg?base+(promedioReal||0):null;
+    const equivalente=n&&!antes&&cfg?base+(promedioReal||0)+(promedioEstimado||0):null;
     const disponible=equivalente===null?null:21-equivalente;
-    return {config:cfg,inicio,base,reales,promedioReal,equivalente,disponible,
+    return {config:cfg,inicio,base,reales,estimadas,promedioReal,promedioEstimado,equivalente,disponible,
       totalBase:n*base,totalEquivalente:equivalente===null?0:equivalente*n,antes,
       fin:cierre,entregables:mapa.entregables};
   }
@@ -7552,7 +7585,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       const {data,error}=await supabaseClient.rpc('amp_indicadores_personas_lectura');
       if(error)throw error;
       if(!Array.isArray(data))throw new Error('La respuesta no tiene el formato esperado.');
-      datosPersonas.rows=data;
+      datosPersonas.rows=[...data,...ipDatos.filter(ampHHEs)];
     }catch(e){datosPersonas.error=e?.message||String(e);console.warn('Faltan identificadores de empleados en indicadores:',datosPersonas.error);}
   };
   function periodoValido(tipo,fecha){return tipo==='total'||(tipo==='anio'?/^\d{4}$/:tipo==='semana'?/^\d{4}-W\d{2}$/:/^\d{4}-\d{2}$/).test(fecha);}
@@ -7584,7 +7617,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     ultimoFiltroSelector=periodo;
     if(typeof ipInformeActualizarSelector==='function')ipInformeActualizarSelector();
     const advertencia=$('ampMetaPeriodoProyectos');
-    if(advertencia)advertencia.textContent=nombres.length?nombres.length+' proyecto'+(nombres.length===1?'':'s')+' con horas registradas en el período. Solo estos pueden seleccionarse.':'No hay proyectos con horas registradas en este período.';
+    if(advertencia)advertencia.textContent=nombres.length?nombres.length+' proyecto'+(nombres.length===1?'':'s')+' con consumo real o estimado en el período. Solo estos pueden seleccionarse.':'No hay proyectos con horas registradas en este período.';
   }
   window.ampMetaActualizarProyectos=actualizarProyectosDelPeriodo;
   // El alcance es el catálogo completo disponible más entregables históricos del proyecto.
@@ -7602,8 +7635,8 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
   function repartir(rows,proyectos){
     const salida=new Map(proyectos.map(nombre=>{
       const catalogo=obtenerAlcanceCompleto(nombre);
-      const entregables=new Map([...catalogo].map(([id,codigo])=>[id,{codigo,directas:0,indirectas:0,total:0,autores:new Map(),autoresCompletos:false}]));
-      return [key(nombre),{nombre,horas:0,directas:0,indirectas:0,pendientes:0,entregables,capturas:0,personas:new Set()}];
+      const entregables=new Map([...catalogo].map(([id,codigo])=>[id,{codigo,directas:0,indirectas:0,estimadas:0,reales:0,total:0,autores:new Map(),autoresCompletos:false}]));
+      return [key(nombre),{nombre,horas:0,directas:0,indirectas:0,estimadas:0,estimadasGenerales:0,pendientes:0,entregables,capturas:0,personas:new Set()}];
     }));
     for(const r of rows){
       const p=salida.get(key(r.proyecto));if(!p)continue;
@@ -7611,10 +7644,19 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       if(!Number.isFinite(h)||h<0)continue;
       p.horas+=h;p.capturas++;
       const uid=texto(r.usuario_id);if(uid)p.personas.add(uid);
+      if(ampHHEs(r)){
+        p.estimadas+=h;
+        if(entregableOk(r.entregable)){
+          const cod=key(r.entregable);
+          if(!p.entregables.has(cod))p.entregables.set(cod,{codigo:texto(r.entregable),directas:0,indirectas:0,estimadas:0,reales:0,total:0,autores:new Map(),autoresCompletos:false});
+          p.entregables.get(cod).estimadas+=h;
+        }else p.estimadasGenerales+=h;
+        continue;
+      }
       if(esDirecta(r)){
         p.directas+=h;
         const cod=key(r.entregable);
-        if(!p.entregables.has(cod))p.entregables.set(cod,{codigo:texto(r.entregable),directas:0,indirectas:0,total:0,autores:new Map(),autoresCompletos:false});
+        if(!p.entregables.has(cod))p.entregables.set(cod,{codigo:texto(r.entregable),directas:0,indirectas:0,estimadas:0,reales:0,total:0,autores:new Map(),autoresCompletos:false});
         p.entregables.get(cod).directas+=h;
       }else{p.indirectas+=h;}
     }
@@ -7623,7 +7665,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       if(n){
         // Nunca se reparte sólo entre los entregables con captura del período.
         const cuota=p.indirectas/n;
-        for(const e of p.entregables.values()){e.indirectas=cuota;e.total=e.directas+cuota;}
+        for(const e of p.entregables.values()){e.indirectas=cuota;e.reales=e.directas+cuota;e.total=e.reales+e.estimadas;}
       }else p.pendientes=p.indirectas;
     }
     return salida;
@@ -7632,11 +7674,11 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
   // Solo usa h directas del mismo proyecto, código y período; no asigna las indirectas a ningún autor.
   function enlazarAutores(proyectos,validos,enPeriodo,noExcluido){
     const fuenteSQL=Array.isArray(datosPersonas.rows)?datosPersonas.rows.filter(r=>
-      enPeriodo(r)&&noExcluido(r)&&esDirecta(r)&&texto(r.usuario_id)&&
+      !ampHHEs(r)&&enPeriodo(r)&&noExcluido(r)&&esDirecta(r)&&texto(r.usuario_id)&&
       r.entregable!==undefined&&r.horas!==undefined&&Number.isFinite(Number(r.horas))):[];
     const haySQL=fuenteSQL.length>0;
     // Con datos históricos que ya traen usuario_id, el listado sigue disponible aunque aún no se actualice el SQL.
-    const fuente=haySQL?fuenteSQL:validos.filter(r=>esDirecta(r)&&texto(r.usuario_id));
+    const fuente=haySQL?fuenteSQL:validos.filter(r=>!ampHHEs(r)&&esDirecta(r)&&texto(r.usuario_id));
     detallePersonasDisponible=haySQL||fuente.length>0;
     for(const r of fuente){
       const proyecto=proyectos.get(key(r.proyecto));
@@ -7670,7 +7712,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     const filas=desgloseActual.filter(e=>!busqueda||key(e.proyecto).includes(busqueda)||key(e.codigo).includes(busqueda)||[...e.autores.values()].some(a=>key(a.nombre).includes(busqueda)));
     $('ampMetaDetalleFilas').innerHTML=filas.map(e=>{
       const eq=e.consumoEquivalente,resto=e.disponible,dif=eq===null?null:eq-META_HORAS;
-      return '<tr><td>'+escapeHtml(e.proyecto)+'</td><td><strong>'+escapeHtml(e.codigo)+'</strong></td><td class="amp-meta-authors-cell">'+resumenAutores(e)+'</td><td>'+fmt(e.directas)+' h</td><td>'+fmt(e.indirectas)+' h</td><td>'+fmt(e.total)+' h</td><td>'+fmt(e.preconsumo)+' h</td><td>'+fmt(e.acumulado)+' h</td><td><strong>'+(eq===null?'—':fmt(eq)+' h')+'</strong></td><td>'+(resto===null?'—':fmt(resto)+' h')+'</td><td><span class="amp-meta-pill'+(dif===null?'':dif<=.00000001?' ok':' over')+'">'+(dif===null?'Sin etapa vigente':dif<=.00000001?'En meta':'+'+fmt(dif)+' h')+'</span></td></tr>';
+      return '<tr><td>'+escapeHtml(e.proyecto)+'</td><td><strong>'+escapeHtml(e.codigo)+'</strong></td><td class="amp-meta-authors-cell">'+resumenAutores(e)+'</td><td>'+fmt(e.directas)+' h</td><td>'+fmt(e.indirectas)+' h</td><td>'+fmt(e.total)+' h'+ampHHBreak(e.reales,e.estimadas)+'</td><td>'+fmt(e.preconsumo)+' h</td><td>'+fmt(e.acumulado)+' h'+ampHHBreak(e.acumuladoReal,e.acumuladoEstimado)+'</td><td><strong>'+(eq===null?'—':fmt(eq)+' h')+'</strong></td><td>'+(resto===null?'—':fmt(resto)+' h')+'</td><td><span class="amp-meta-pill'+(dif===null?'':dif<=.00000001?' ok':' over')+'">'+(dif===null?'Sin etapa vigente':dif<=.00000001?'En meta':'+'+fmt(dif)+' h')+'</span></td></tr>';
     }).join('')||'<tr><td colspan="11">Sin entregables coincidentes.</td></tr>';
   }
   function exportarDetalle(){
@@ -7680,11 +7722,11 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       'Personas con capturas directas en período':resumenAutores(e,true),'Número personas (directas)':e.autores.size,
       'Horas directas período':Number(e.directas.toFixed(6)),
       'Horas indirectas período':Number(e.indirectas.toFixed(6)),
-      'Total período':Number(e.total.toFixed(6)),
+      'Horas reales período':Number(e.reales.toFixed(6)),'Horas estimadas período':Number(e.estimadas.toFixed(6)),'Total período':Number(e.total.toFixed(6)),
       'Etapa actual':e.etapaActual,'Etapa inicial seguimiento':e.etapaInicial,
       'Fecha inicio de seguimiento':e.fechaInicio,
       'Horas etapas anteriores asumidas':e.preconsumo,
-      'Horas reales acumuladas por entregable':Number(e.acumulado.toFixed(6)),
+      'Horas reales acumuladas por entregable':Number(e.acumuladoReal.toFixed(6)),'Horas estimadas acumuladas por entregable':Number(e.acumuladoEstimado.toFixed(6)),
       'Consumo presupuestario equivalente':e.consumoEquivalente===null?null:Number(e.consumoEquivalente.toFixed(6)),
       'Horas disponibles hasta 21 h':e.disponible===null?null:Number(e.disponible.toFixed(6)),
       'Meta horas':META_HORAS}));
@@ -7697,7 +7739,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     const archivo=XLSX.utils.book_new();
     const periodo=$('ampMetaTipo').value,fecha=$('ampMetaFecha').value;
     const filas=resumenProyectosActual.map(p=>({
-      'Proyecto':p.nombre,'Horas válidas del período':Number(p.horas.toFixed(6)),
+      'Proyecto':p.nombre,'Horas válidas del período':Number(p.horas.toFixed(6)),'Horas reales período':Number((p.horas-p.estimadas).toFixed(6)),'Horas estimadas período':Number(p.estimadas.toFixed(6)),'Horas estimadas generales período':Number(p.estimadasGenerales.toFixed(6)),
       'Horas directas período':Number(p.directas.toFixed(6)),
       'Horas indirectas repartidas período':Number((p.indirectas-p.pendientes).toFixed(6)),
       'Horas sin alcance':Number(p.pendientes.toFixed(6)),
@@ -7708,6 +7750,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       'Fecha inicio del control':p.evaluacion.inicio,
       'Horas anteriores asumidas / entregable':p.evaluacion.base,
       'Horas reales acumuladas / entregable':p.evaluacion.promedioReal===null?null:Number(p.evaluacion.promedioReal.toFixed(6)),
+      'Horas estimadas acumuladas / entregable':p.evaluacion.promedioEstimado===null?null:Number(p.evaluacion.promedioEstimado.toFixed(6)),
       'Consumo equivalente / entregable':p.evaluacion.equivalente===null?null:Number(p.evaluacion.equivalente.toFixed(6)),
       'Horas disponibles / entregable':p.evaluacion.disponible===null?null:Number(p.evaluacion.disponible.toFixed(6)),
       'Presupuesto total horas proyecto':21*p.entregables.size,
@@ -7715,7 +7758,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       'Estado':!p.entregables.size?'Sin entregables':p.evaluacion.antes?'Anterior al inicio del control':!p.evaluacion.config?'Etapa sin configurar':p.evaluacion.disponible>=-.000001?'En meta':'Sobre meta'
     }));
     const hoja=XLSX.utils.json_to_sheet(filas);hoja['!cols']=Object.keys(filas[0]).map((x,i)=>({wch:i===0?30:Math.max(20,Math.min(48,x.length+3))}));
-    hoja['!autofilter']={ref:'A1:Q'+(filas.length+1)};
+    hoja['!autofilter']={ref:hoja['!ref']};
     XLSX.utils.book_append_sheet(archivo,hoja,'Proyectos y etapas');
     const condiciones=[
       {Concepto:'Tipo período',Valor:periodo},{Concepto:'Período seleccionado',Valor:periodo==='total'?'Histórico completo':fecha},
@@ -7723,7 +7766,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
       {Concepto:'Etapas',Valor:ETAPAS.map(e=>e.id+'='+fmt(e.horas)+' h').join('; ')+' por entregable (configuración global).'},
       {Concepto:'Preconsumo',Valor:'Se presupuestan como consumidas las etapas ANTERIORES A LA ETAPA DE INICIO DEL CONTROL (una sola vez).'},
       {Concepto:'Horas reales',Valor:'Acumuladas desde la fecha inicio de seguimiento hasta el fin del período elegido, directas al entregable e indirectas distribuidas al catálogo completo.'},
-      {Concepto:'Consumo equivalente',Valor:'Horas presupuestarias previas por entregable + horas reales acumuladas por entregable.'},
+      {Concepto:'Consumo equivalente',Valor:'Horas presupuestarias previas por entregable + horas reales y estimadas acumuladas por entregable.'},
       {Concepto:'Disponibilidad',Valor:'21 h - consumo equivalente. Un valor negativo refleja sobreconsumo.'}
     ];
     const contexto=XLSX.utils.json_to_sheet(condiciones);contexto['!cols']=[{wch:28},{wch:110}];
@@ -7792,7 +7835,7 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     desgloseActual=proyectosConDatos.flatMap(p=>[...p.entregables.values()].map(e=>{
       const info=p.evaluacion,his=info.entregables.get(key(e.codigo)),acumulado=his?.total||0,
         preconsumo=info.antes?0:info.base,consumoEquivalente=info.antes||!info.config?null:preconsumo+acumulado;
-      return {...e,proyecto:p.nombre,preconsumo,acumulado,
+      return {...e,proyecto:p.nombre,preconsumo,acumulado,acumuladoReal:his?.reales||0,acumuladoEstimado:his?.estimadas||0,
         consumoEquivalente,disponible:consumoEquivalente===null?null:21-consumoEquivalente,
         etapaActual:info.config?fase(info.config.etapa_actual).nombre:'Sin configurar',
         etapaInicial:info.config?fase(info.config.etapa_inicio).nombre:'Sin configurar',fechaInicio:info.inicio};
@@ -7809,7 +7852,8 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     for(const p of porProyecto.values())p.personas=new Set();
     if(personalCompleto)for(const r of usuariosValidos){const uid=texto(r.usuario_id),p=porProyecto.get(key(r.proyecto));if(uid&&p){p.personas.add(uid);personasGlobal.add(uid);}}
     resumenProyectosActual=proyectosConDatos.map(p=>({...p,personasVerificadas:personalCompleto}));
-    $('ampMetaHoras').textContent=fmt(horas)+' h';$('ampMetaEntregables').textContent=fmt(entregables,0);
+    const estimadas=todos.reduce((a,p)=>a+p.estimadas,0),generales=todos.reduce((a,p)=>a+p.estimadasGenerales,0);
+    $('ampMetaHoras').textContent=fmt(horas)+' h';$('ampMetaHHOrigen').innerHTML=ampHHBreak(horas-estimadas,estimadas);$('ampMetaHHEstAviso').textContent=ipEstimadasError?'No se pudieron consultar las estimadas: total parcial.':'';$('ampMetaEntregables').textContent=fmt(entregables,0);
     $('ampMetaPersonas').textContent=personalCompleto?fmt(personasGlobal.size,0):'—';
     const avisoPersonas=$('ampMetaPersonasAviso');avisoPersonas.hidden=personalCompleto;
     avisoPersonas.textContent=personalCompleto?'':'No se puede contar personal de forma confiable: la función de indicadores no entrega usuario_id. Instala el complemento SQL amp_indicadores_personas_lectura para consultar únicamente los empleados autorizados. No se mostrará un cero falso.';
@@ -7818,28 +7862,32 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     estado.textContent=promedio===null?'Sin etapas configuradas':cumple?'Dentro de la meta':'Por encima de la meta';
     $('ampMetaDiferencia').textContent=promedio===null?'Meta: 21 h por entregable':(Math.abs(diferencia)<.005?'Exactamente 21 h':(diferencia>0?'+':'−')+fmt(Math.abs(diferencia))+' h frente a las 21 h totales');
     const escala=Math.max(42,(promedio||0)*1.08),barra=$('ampMetaBarra');barra.style.width=String(Math.max(0,Math.min(100,(promedio||0)/escala*100)))+'%';barra.classList.toggle('over',diferencia>0);
+    const hBase=aplicables.reduce((a,p)=>a+p.evaluacion.totalBase,0),hReal=aplicables.reduce((a,p)=>a+p.evaluacion.reales,0),hEst=aplicables.reduce((a,p)=>a+p.evaluacion.estimadas,0);
+    const pctBase=consumoGlobal?100*hBase/consumoGlobal:0,pctReal=consumoGlobal?100*(hBase+hReal)/consumoGlobal:0;
+    barra.style.background=consumoGlobal?'linear-gradient(to right,#94a3b8 0% '+pctBase+'%,#2563eb '+pctBase+'% '+pctReal+'%,#f59e0b '+pctReal+'% 100%)':'';
+    $('ampMetaHeroOrigen').innerHTML='<span style="color:#94a3b8">Previas asumidas: '+fmt(entregables?hBase/entregables:0)+' h</span>'+ampHHBreak(entregables?hReal/entregables:0,entregables?hEst/entregables:0);
     const track=document.querySelector('.amp-meta-meter-target');if(track)track.style.left=String(META_HORAS/escala*100)+'%';$('ampMetaEscala').textContent='Meta 21 h · escala '+fmt(escala,0)+' h';
-    $('ampMetaContador').textContent=proyectosConDatos.length+' proyecto'+(proyectosConDatos.length===1?'':'s')+' con capturas';
+    $('ampMetaContador').textContent=proyectosConDatos.length+' proyecto'+(proyectosConDatos.length===1?'':'s')+' con consumo';
     const reparto=indirectas-pendientes;
-    $('ampMetaDesglose').innerHTML='<span>Directas: <strong>'+fmt(directas)+' h</strong></span><span>Indirectas repartidas: <strong>'+fmt(reparto)+' h</strong></span>'+(pendientes>0?'<span>Indirectas pendientes (sin entregables): <strong>'+fmt(pendientes)+' h</strong></span>':'');
+    $('ampMetaDesglose').innerHTML='<span>Directas: <strong>'+fmt(directas)+' h</strong></span><span>Indirectas repartidas: <strong>'+fmt(reparto)+' h</strong></span><span class="amp-hh-est">Estimadas generales (sin entregable): '+fmt(generales)+' h</span>'+(pendientes>0?'<span>Indirectas pendientes (sin entregables): <strong>'+fmt(pendientes)+' h</strong></span>':'');
     $('ampMetaFilas').innerHTML=proyectosConDatos.map(p=>{
       const cantidad=p.entregables.size,info=p.evaluacion,media=info.equivalente,
         ok=media!==null&&media<=META_HORAS,
         clase=media===null?'':ok?' ok':' over',
         label=!cantidad?'Sin catálogo':info.antes?'Antes del control':!info.config?'Etapa sin configurar':ok?'En meta':'Sobre meta';
-      return '<tr><td><strong>'+escapeHtml(p.nombre)+'</strong></td><td>'+fmt(p.horas)+' h</td><td>'+fmt(p.directas)+' h</td><td>'+fmt(p.indirectas-p.pendientes)+' h</td><td>'+cantidad+'</td><td>'+(personalCompleto?p.personas.size:'—')+'</td><td>'+(info.config?escapeHtml(fase(info.config.etapa_actual).nombre):'<span class="amp-hitos-warning">Sin configurar</span>')+'</td><td>'+fmt(info.base)+' h</td><td>'+(info.promedioReal===null?'—':fmt(info.promedioReal)+' h')+'</td><td><strong>'+(media===null?'—':fmt(media)+' h')+'</strong></td><td>'+(info.disponible===null?'—':fmt(info.disponible)+' h')+'</td><td><span class="amp-meta-pill'+clase+'">'+label+'</span></td></tr>';
+      return '<tr><td><strong>'+escapeHtml(p.nombre)+'</strong></td><td>'+fmt(p.horas)+' h'+ampHHBreak(p.horas-p.estimadas,p.estimadas)+'</td><td>'+fmt(p.directas)+' h</td><td>'+fmt(p.indirectas-p.pendientes)+' h</td><td>'+cantidad+'</td><td>'+(personalCompleto?p.personas.size:'—')+'</td><td>'+(info.config?escapeHtml(fase(info.config.etapa_actual).nombre):'<span class="amp-hitos-warning">Sin configurar</span>')+'</td><td>'+fmt(info.base)+' h</td><td>'+(info.promedioReal===null?'—':fmt((info.promedioReal||0)+(info.promedioEstimado||0))+' h'+ampHHBreak(info.promedioReal,info.promedioEstimado))+'</td><td><strong>'+(media===null?'—':fmt(media)+' h')+'</strong></td><td>'+(info.disponible===null?'—':fmt(info.disponible)+' h')+'</td><td><span class="amp-meta-pill'+clase+'">'+label+'</span></td></tr>';
     }).join('')||'<tr><td class="amp-meta-row-empty" colspan="12">No hay capturas válidas en la selección.</td></tr>';
     renderDetalle();
     const excluidas=base.length-validos.length;
     const presupuestoAsumido=aplicables.reduce((sum,p)=>sum+p.evaluacion.totalBase,0),
-      horasHistoricas=aplicables.reduce((sum,p)=>sum+p.evaluacion.reales,0),
+      horasHistoricas=aplicables.reduce((sum,p)=>sum+p.evaluacion.reales,0),estimadasHistoricas=aplicables.reduce((sum,p)=>sum+p.evaluacion.estimadas,0),
       saldo=(21*entregables)-consumoGlobal;
-    $('ampHitosMetricas').innerHTML='<span>Etapas anteriores dadas por consumidas: <strong>'+fmt(presupuestoAsumido)+' h</strong></span><span>Horas reales acumuladas desde el inicio: <strong>'+fmt(horasHistoricas)+' h</strong></span><span>Presupuesto restante: <strong>'+fmt(saldo)+' h</strong></span>';
+    $('ampHitosMetricas').innerHTML='<span>Etapas anteriores dadas por consumidas: <strong>'+fmt(presupuestoAsumido)+' h</strong></span><span>Horas reales acumuladas desde el inicio: <strong>'+fmt(horasHistoricas)+' h</strong></span><span class="amp-hh-est">Horas estimadas acumuladas: <strong>'+fmt(estimadasHistoricas)+' h</strong></span><span>Presupuesto restante: <strong>'+fmt(saldo)+' h</strong></span>';
     $('ampMetaNota').textContent='Horas del período (proyectos seleccionados): '+fmt(horas)+' h (directas '+fmt(directas)+' h e indirectas '+fmt(indirectas-pendientes)+' h repartidas). '+'El presupuesto ajustado solo considera los proyectos con etapa configurada. '+
-      'El presupuesto de 21 h es POR PROYECTO COMPLETO Y POR ENTREGABLE, no una meta nueva cada mes. Consumo equivalente: '+fmt(presupuestoAsumido)+' h de etapas previas asumidas + '+fmt(horasHistoricas)+' h REALES acumuladas hasta el cierre del período = '+fmt(consumoGlobal)+' h ÷ '+entregables+' entregables = '+(promedio===null?'—':fmt(promedio)+' h')+' por entregable. '+
+      'El presupuesto de 21 h es POR PROYECTO COMPLETO Y POR ENTREGABLE, no una meta nueva cada mes. Consumo equivalente: '+fmt(presupuestoAsumido)+' h de etapas previas asumidas + '+fmt(horasHistoricas)+' h REALES + '+fmt(estimadasHistoricas)+' h ESTIMADAS acumuladas hasta el cierre del período = '+fmt(consumoGlobal)+' h ÷ '+entregables+' entregables = '+(promedio===null?'—':fmt(promedio)+' h')+' por entregable. '+
       (pendientes?fmt(pendientes)+' h del período sin catálogo no se pudieron repartir. ':'')+
       (excluidas?excluidas+' capturas excluidas por criterios administrativos. ':'')+
-      'El sistema no crea horas ficticias en Supabase: el preconsumo solo afecta al presupuesto.';
+      'Las estimadas aprobadas se contabilizan al domingo de cierre semanal; se reducen automáticamente al registrar horas reales. Las estimadas generales cuentan en el proyecto y no se duplican en entregables. El sistema no crea capturas ficticias en Supabase.'+(ipEstimadasError?' ATENCIÓN: las estimadas no están disponibles; los totales son parciales.':'');
     actualizarUIEtapas();
   };
   document.addEventListener('DOMContentLoaded',init);
@@ -8732,7 +8780,7 @@ function filteredExtras(){const ids=extraIdSet();return filteredRows().filter(r=
 function currentExtraWeek(){const val=$('amp3ExtraSemana')?.value;if(val)return val;const p=$('raSemana')?.value;if($('raFiltroTipo')?.value==='semana'&&p)return p;return '';}
 // La semana elegida aquí tiene prioridad sobre el período del resumen general.
 function amp35BaseRows(){
- if(!$('amp3ExtraSemana')?.value)return filteredRows();
+ if(!$('amp3ExtraSemana')?.value)return filteredRows().filter(r=>!ampHHEs(r));
  const fields={raPersona:'usuario_id',raProyecto:'proyecto',raActividad:'actividad',raEntregable:'entregable',raCumple:'cumple_objetivo'};
  return raDatos.filter(r=>Object.entries(fields).every(([id,k])=>!$(id)?.value||String(r[k]??'').trim()===$(id).value)&&Object.entries(raSeleccion).every(([k,v])=>!v||String(r[k]??'').trim()===v));
 }
@@ -8789,17 +8837,17 @@ function amp35ExportExtras(){
  }else{downloadCSV('AMP_Horas_Extra_Detalle_'+today()+'.csv',detalle);}
 }
 function budgetMap(){const m=new Map();for(const e of entregables){const p=e.proyectos?.nombre;if(p&&!m.has(p))m.set(p,new Set());if(p)m.get(p).add(e.nombre)}return m;}
-function projectionObjects(){const consumption=new Map(),cnt=budgetMap(),saved=new Map(proyRows.map(x=>[x.proyecto,x]));for(const r of raDatos)consumption.set(r.proyecto,n(consumption.get(r.proyecto))+n(r.horas));
+function projectionObjects(){const consumption=new Map(),cnt=budgetMap(),saved=new Map(proyRows.map(x=>[x.proyecto,x]));const origin=new Map();for(const r of raCombined()){consumption.set(r.proyecto,n(consumption.get(r.proyecto))+n(r.horas));const x=origin.get(r.proyecto)||{reales:0,estimadas:0};x[ampHHEs(r)?'estimadas':'reales']+=n(r.horas);origin.set(r.proyecto,x);}
  const allNames=new Set([...consumption.keys(),...cnt.keys(),...saved.keys()]);
  // Si un filtro de proyecto está activo, mostramos solo dicho proyecto en la tabla.
  const filtered=$('raProyecto')?.value||'';
  return [...allNames].filter(x=>x&&(!filtered||filtered===x)).sort((a,b)=>a.localeCompare(b,'es')).map(p=>{
  const catalogo=cnt.get(p)?.size||0,base=catalogo?catalogo*21:null,cons=consumption.get(p)||0,row=saved.get(p)||null;
  const etc=row?Number(row.horas_restantes):null,eac=etc===null?null:cons+etc,margin=base===null||eac===null?null:base-eac;
- return {Proyecto:p,Entregables:catalogo,Presupuesto_base_21h:base,Consumido_h:cons,Avance_declarado:row?.avance_declarado??null,ETC_h:etc,Proyeccion_cierre:eac,Margen_h:margin,Actualizado:row?.actualizado_en||''};
+ return {Proyecto:p,Entregables:catalogo,Presupuesto_base_21h:base,Consumido_h:cons,Consumido_real_h:origin.get(p)?.reales||0,Consumido_estimado_h:origin.get(p)?.estimadas||0,Avance_declarado:row?.avance_declarado??null,ETC_h:etc,Proyeccion_cierre:eac,Margen_h:margin,Actualizado:row?.actualizado_en||''};
  });}
 function renderProjections(){if(!$('amp3TablaProyeccion'))return;const rows=projectionObjects();
- $('amp3TablaProyeccion').innerHTML=rows.map((p,i)=>'<tr><td><b>'+esc(p.Proyecto)+'</b></td><td>'+p.Entregables+'</td><td>'+(p.Presupuesto_base_21h===null?'—':fmt(p.Presupuesto_base_21h)+' h')+'</td><td>'+fmt(p.Consumido_h)+' h</td>'+
+ $('amp3TablaProyeccion').innerHTML=rows.map((p,i)=>'<tr><td><b>'+esc(p.Proyecto)+'</b></td><td>'+p.Entregables+'</td><td>'+(p.Presupuesto_base_21h===null?'—':fmt(p.Presupuesto_base_21h)+' h')+'</td><td>'+fmt(p.Consumido_h)+' h'+ampHHBreak(p.Consumido_real_h,p.Consumido_estimado_h)+'</td>'+
  '<td>'+(director()?'<input type="number" data-progress="'+i+'" min="0" max="100" step="1" value="'+(p.Avance_declarado??'')+'" placeholder="—" aria-label="Avance declarado de '+esc(p.Proyecto)+'">':p.Avance_declarado==null?'—':fmt(p.Avance_declarado)+'%')+'</td>'+
  '<td>'+(director()?'<input type="number" data-etc="'+i+'" min="0" max="10000000" step="0.01" value="'+(p.ETC_h??'')+'" placeholder="Estimar" aria-label="Horas pendientes de '+esc(p.Proyecto)+'">':p.ETC_h===null?'Por estimar':fmt(p.ETC_h)+' h')+'</td>'+
  '<td>'+(p.Proyeccion_cierre===null?'Por estimar':fmt(p.Proyeccion_cierre)+' h')+'</td>'+
@@ -8814,8 +8862,8 @@ async function updateProjection(ev){const b=ev.target.closest('button[data-save-
  b.disabled=true;const {error}=await supabaseClient.from('amp_proyecciones_v3').upsert({proyecto:p.Proyecto,horas_restantes:Number(etc),avance_declarado:av===''?null:Number(av),actualizado_por:current().id,actualizado_en:new Date().toISOString()},{onConflict:'proyecto'});
  b.disabled=false;if(error){alert('No se pudo guardar el ETC: '+error.message);return;}
  const {data,error:fetchErr}=await supabaseClient.from('amp_proyecciones_v3').select('*');if(!fetchErr)proyRows=data||[];renderProjections();msg('amp3ResumenEstado','Estimación restante de '+p.Proyecto+' guardada en Supabase.','ok');}
-function renderClassification(){const all=filteredRows();let counts={direct:0,rework:0,indirect:0};for(const r of all){const h=n(r.horas),rework=/retrabaj|correcci[oó]n/i.test(r.actividad||'');if(rework&&r.entregable)counts.rework+=h;else if(r.entregable)counts.direct+=h;else counts.indirect+=h;}
- const tot=counts.direct+counts.rework+counts.indirect,parts=[{name:'Con entregable',n:counts.direct,color:'#3479e6'},{name:'Correcciones / retrabajo',n:counts.rework,color:'#f6ac4b'},{name:'Sin entregable',n:counts.indirect,color:'#16a79b'}];
+function renderClassification(){const all=filteredRows();let counts={direct:0,rework:0,indirect:0,estimadas:0};for(const r of all){if(ampHHEs(r)){counts.estimadas+=n(r.horas);continue;}const h=n(r.horas),rework=/retrabaj|correcci[oó]n/i.test(r.actividad||'');if(rework&&r.entregable)counts.rework+=h;else if(r.entregable)counts.direct+=h;else counts.indirect+=h;}
+ const tot=counts.direct+counts.rework+counts.indirect+counts.estimadas,parts=[{name:'Con entregable',n:counts.direct,color:'#3479e6'},{name:'Correcciones / retrabajo',n:counts.rework,color:'#64748b'},{name:'Sin entregable',n:counts.indirect,color:'#16a79b'},{name:'HH estimadas',n:counts.estimadas,color:'#f59e0b'}];
  let start=0;const seg=[];for(const p of parts){const end=start+(tot?p.n/tot*100:0);if(p.n)seg.push(p.color+' '+start+'% '+end+'%');start=end;}
  $('amp3Clasificacion').querySelector('.amp3-donut').style.background=tot?'conic-gradient('+seg.join(',')+')':'#dbe3ee';
  $('amp3ClasLeyenda').innerHTML=parts.map(p=>'<div class="amp3-legend-line"><span class="amp3-dot" style="background:'+p.color+'"></span><span>'+esc(p.name)+'</span><b>'+fmt(p.n)+' h</b></div>').join('')+'<p class="amp3-sub">Clasificación visual por presencia de entregable y actividad. No sustituye las reglas financieras de indirectos.</p>';
@@ -8830,9 +8878,9 @@ function renderWorkload(){const el=$('amp3CargaPersonas');if(!el)return;
 }
 function renderExecutive(){if(!$('amp3ResumenNuevo')||!director()||!puedeVerResumenHoras)return;
  const all=filteredRows(),extras=filteredExtras(),ids=new Set(all.filter(r=>r.entregable).map(r=>JSON.stringify([r.proyecto,r.entregable])));
- $('amp3RTotal').textContent=fmt(all.reduce((s,r)=>s+n(r.horas),0))+' h';
+ $('amp3RTotal').textContent=fmt(all.reduce((s,r)=>s+n(r.horas),0))+' h';const split=ampHHSplit(all);$('amp3HHOrigen').innerHTML=ampHHBreak(split.reales,split.estimadas);$('amp3HHEstAviso').textContent=raErrorEstimadas?'No se pudieron consultar las estimadas: total parcial.':'';
  $('amp3RExtras').textContent=extraInstalado?fmt(extras.reduce((s,r)=>s+n(r.horas),0))+' h':'Sin instalar';
- $('amp3RPersonas').textContent=new Set(all.map(r=>r.usuario_id)).size;
+ $('amp3RPersonas').textContent=new Set(all.filter(r=>!ampHHEs(r)).map(r=>r.usuario_id)).size;
  $('amp3REntregables').textContent=ids.size;
  renderExtras();renderClassification();renderProjections();
  if(compInstalado){const ac=compRows.filter(c=>['pendiente','en_curso'].includes(c.estado));$('amp3RAc').textContent=ac.length;$('amp3RVenc').textContent=ac.filter(c=>dueDays(c.fecha_objetivo)<0).length;$('amp3RCom').textContent=compRows.filter(c=>c.estado==='terminado').length;}
@@ -8840,11 +8888,11 @@ function renderExecutive(){if(!$('amp3ResumenNuevo')||!director()||!puedeVerResu
  renderWorkload();}
 function workbookReport(){if(!director())return;if(typeof XLSX==='undefined'){alert('La librería de Excel no cargó. Revisa la conexión.');return;}
  const extraIds=extraIdSet();const wb=XLSX.utils.book_new(),addSheet=(name,data)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data.length?data:[{Sin_datos:'Sin registros'}]),name);
- const rows=filteredRows(),personMap=new Map();for(const r of rows){const uid=r.usuario_id,rec=personMap.get(uid)||{Persona:raNombre(uid),Horas:0,Horas_extra:0,Entregables:new Set(),Registros:0};rec.Horas+=n(r.horas);rec.Registros++;if(extraIds.has(String(r.id)))rec.Horas_extra+=n(r.horas);if(r.entregable)rec.Entregables.add(JSON.stringify([r.proyecto,r.entregable]));personMap.set(uid,rec)}
- addSheet('Personas',[...personMap.values()].map(x=>({Persona:x.Persona,Horas:x.Horas.toFixed(2),Horas_extra:x.Horas_extra.toFixed(2),Entregables:x.Entregables.size,Registros:x.Registros})));
+ const rows=filteredRows(),personMap=new Map();for(const r of rows){const uid=r.usuario_id,rec=personMap.get(uid)||{Persona:raNombre(uid),Horas:0,Horas_reales:0,Horas_estimadas:0,Horas_extra:0,Entregables:new Set(),Registros:0};rec.Horas+=n(r.horas);rec[ampHHEs(r)?"Horas_estimadas":"Horas_reales"]+=n(r.horas);if(!ampHHEs(r))rec.Registros++;if(extraIds.has(String(r.id)))rec.Horas_extra+=n(r.horas);if(r.entregable)rec.Entregables.add(JSON.stringify([r.proyecto,r.entregable]));personMap.set(uid,rec)}
+ addSheet('Personas',[...personMap.values()].map(x=>({Persona:x.Persona,Horas:x.Horas.toFixed(2),Horas_reales:x.Horas_reales.toFixed(2),Horas_estimadas:x.Horas_estimadas.toFixed(2),Horas_extra:x.Horas_extra.toFixed(2),Entregables:x.Entregables.size,Registros:x.Registros})));
  addSheet('Horas_extra',allExtraExport());addSheet('Extras_detalle',amp35DetalleExport());addSheet('Proyeccion',projectionObjects());
  addSheet('Compromisos',compRows.map(c=>({Responsable:employeeName(c.usuario_id),Proyecto:c.proyecto,Actividad:c.actividad,Entregable:c.entregable,Asignacion:c.fecha_asignacion,Objetivo:c.fecha_objetivo,Estado:c.estado,Avance:c.avance,Fecha_cumplimiento:c.fecha_cumplimiento,Estimacion_h:c.horas_estimadas})));
- addSheet('Horas_detalle',rows.map(r=>({Fecha:r.fecha,Persona:raNombre(r.usuario_id),Proyecto:r.proyecto,Actividad:r.actividad,Entregable:r.entregable,Horas:r.horas,Extra:extraIds.has(String(r.id))?'Sí':'No',Semana:raPeriodoSemana(r.fecha)})));
+ addSheet('Horas_detalle',rows.map(r=>({Fecha:r.fecha,Persona:raNombre(r.usuario_id),Proyecto:r.proyecto,Actividad:r.actividad,Entregable:r.entregable,Horas:r.horas,Origen:ampHHEs(r)?"Estimada":"Real",Extra:extraIds.has(String(r.id))?'Sí':'No',Semana:raPeriodoSemana(r.fecha)})));
  XLSX.writeFile(wb,'AMP_Informe_Direccion_'+today()+'.xlsx');}
 // ------- Vinculación y configuración de la experiencia -----
 function init(){
