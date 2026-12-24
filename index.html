@@ -6890,7 +6890,7 @@ const ampHHFmt=n=>Number(n||0).toLocaleString('es-MX',{minimumFractionDigits:2,m
 const ampHHBreak=(reales,estimadas)=>'<div class="amp-hh-split"><span class="amp-hh-real">Reales: '+ampHHFmt(reales)+' h</span><span class="amp-hh-est">Estimadas: '+ampHHFmt(estimadas)+' h</span></div>';
 async function ampHHFetch(vista){
  try{
-  const {data,error}=await ampHHRpc('amp_horas_estimadas_v44',{p_vista:vista},25000);
+  const {data,error}=await ampHHRpc('amp_horas_estimadas_v44',{p_vista:vista},70000);
   if(error)throw error;
   if(!Array.isArray(data)||data.some(r=>!ampHHEs(r)||!r.usuario_id||!r.proyecto||!r.fecha||!Number.isFinite(Number(r.horas))||Number(r.horas)<=0))throw new Error('Respuesta inválida de HH estimadas.');
   return {rows:data.map(r=>({...r,semana:raPeriodoSemana(r.fecha),id:'EST:'+JSON.stringify([r.semana_inicio,r.usuario_id,r.proyecto_id,r.entregable_id])})),error:''};
@@ -7708,9 +7708,9 @@ ipEl('ipCopiarInforme').addEventListener('click',async()=>{const t=ipEl('ipCopia
     const registros=typeof ipDatos!=='undefined'&&Array.isArray(ipDatos)?ipDatos:[];
     if(!registros.length)return;
     try{
-      const {data,error}=await ampHHRpc('amp_indicadores_personas_lectura',{},15000);
+      const {data,error}=await ampHHRpc(ipEsAdmin?'amp_indicadores_personas_admin_v4':'amp_indicadores_personas_lectura',{},70000);
       if(error)throw error;
-      if(!Array.isArray(data))throw new Error('La respuesta no tiene el formato esperado.');
+      if(!Array.isArray(data)||data.some(r=>!texto(r.usuario_id)))throw new Error('La respuesta no contiene identificadores completos.');
       datosPersonas.rows=[...data,...ipDatos.filter(ampHHEs)];
     }catch(e){datosPersonas.error=e?.message||String(e);console.warn('Faltan identificadores de empleados en indicadores:',datosPersonas.error);}
   };
